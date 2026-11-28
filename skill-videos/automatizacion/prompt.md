@@ -32,15 +32,15 @@ de whisper tirada a la basura.
 
 ### El guion es MÁS CORTO que el que dice la skill
 
-La skill pide **190-230 palabras** porque está calculada para la voz local `ef_dora`, que va a 3,4
+La skill pide **140-165 palabras** porque está calculada para la voz local `ef_dora`, que va a 3,4
 palabras por segundo. **Esta voz no.** Medido en vídeos reales (24/11), Gemini con la dirección de
 documental va **entre 2,75 y 3,1 palabras por segundo**: las pausas entre frases, que son las que
 hacen que suene a documental y no a robot, se comen segundos.
 
-Así que para este canal el guion es de **160 a 190 palabras**. Con 150 se queda en 50 s y con 210
-pasa de 70; las dos cosas obligan a rehacer la voz, que a las 4:30 de la mañana es tiempo tirado.
+Así que para este canal el guion es de **120 a 140 palabras** (vídeos de ~45 s desde el 28/11). Con 110 se queda corto y con 155
+pasa de 50; las dos cosas obligan a rehacer la voz, que a las 4:30 de la mañana es tiempo tirado.
 
-Si aun así el script avisa de que la voz no dura entre 54 y 69 segundos, ajusta el guion y vuelve a
+Si aun así el script avisa de que la voz no dura entre 40 y 50 segundos, ajusta el guion y vuelve a
 lanzarlo, igual que dice el paso 2 de la skill.
 
 Dos cosas del guion, por cómo funciona esta voz:
@@ -65,7 +65,7 @@ sigue roto, para y di claramente en el último mensaje qué ha fallado.
 - **El estilo no se toca.** `motor/estilo3d.js` se queda como está. Solo cambias `escena.js` y las
   zonas marcadas de `index.html`.
 - **Nada de `Math.random()` ni de la hora del reloj** en el código del vídeo.
-- **1080×1920 a 60 fps**, y la voz entre 54 y 69 segundos.
+- **1080×1920 a 60 fps**, y la voz entre 40 y 50 segundos (~45 s).
 - **Ninguna coma en pantalla.** Los subtítulos se escriben SIEMPRE con `node subtitulos.mjs`, nunca
   a mano: ya quita las comas solo. Y las palabras clave (`.clave`) tampoco llevan comas.
 - Los avisos de `npx hyperframes check` que la skill llama normales (`outside_safe_zone` y
@@ -80,7 +80,7 @@ sigue roto, para y di claramente en el último mensaje qué ha fallado.
 ## El montaje que retiene (cambio del 27/11)
 
 Lo detalla la skill en los pasos 3 y 4; lo importante, resumido:
-- **18-24 planos en un minuto, ninguno quieto.** Acercarse, barrido, meterse dentro o plano aéreo.
+- **14-18 planos en ~45 s, ninguno quieto.** Acercarse, barrido, meterse dentro o plano aéreo.
 - **Cuando la voz nombra un objeto, una cifra o un sitio → plano de ese objeto SIN personajes.**
 - **Exageraciones visuales** que refuerzan lo que se dice (el suelo que se agrieta, el gigante tejiendo).
 - **Todo de colores vivos y lo importante en un color chillón**; rayos de luz si hay ventanas.
@@ -146,14 +146,14 @@ El render va con el procesador, así que cada fotograma cuesta. Para no gastar e
 
 | Archivo | Qué es |
 |---|---|
-| `guion.md` | El guion con sus notas y de dónde sale cada dato (160–190 palabras de voz) |
+| `guion.md` | El guion con sus notas y de dónde sale cada dato (120–140 palabras de voz) |
 | `guion.txt` | Solo el texto que dice la voz, sin títulos ni tablas |
 | `assets/voz.wav` | La voz (la pone `voz.sh`, mira abajo) |
 | `assets/transcript.json` | El segundo de cada palabra (lo pone `voz.sh` también) |
 | `plan.md` | La tabla del paso 3, con los segundos de la transcripción |
 | `escena.js` e `index.html` | El vídeo montado |
 | `sfx.json` | Los efectos de sonido (los mete `node sfx.mjs`) |
-| `video.mp4` | **El vídeo, 1080×1920 a 60 fps, entre 55 y 70 s** |
+| `video.mp4` | **El vídeo, 1080×1920 a 60 fps, entre 41 y 51 s** |
 | `portada.jpg` | La portada, 1080×1920 en vertical (mira abajo) |
 | `resumen.json` | Lo que necesita YouTube (mira abajo). **Es un JSON, no un texto suelto:** lo lee un script |
 

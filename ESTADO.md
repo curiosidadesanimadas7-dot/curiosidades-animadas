@@ -14,7 +14,7 @@
 
 Cada día a las **4:30 de Madrid** (a veces unos minutos tarde), GitHub Actions enciende un ordenador y:
 
-1. Hace **un short** vertical de 55-70 s con la skill `videos-historia-ilustrada` (Claude monta el
+1. Hace **un short** vertical de ~45 s (40-50) con la skill `videos-historia-ilustrada` (Claude monta el
    vídeo; Gemini pone la voz).
 2. Lo **sube a YouTube en privado y programado** a la hora de `horario.json`, con título,
    descripción, hashtags y portada. **Solo si la generación terminó bien.**
@@ -35,7 +35,7 @@ El vídeo no sale a las 4:30: sale solo a su hora (por ejemplo, el miércoles a 
 | **Modelo de Claude** | `claude-sonnet-5-5` (en `generar.sh`) | Con Opus se acabó el límite del plan Pro a mitad de vídeo |
 | **Cómo entra Claude** | Plan Pro de Rubén, con `CLAUDE_CODE_OAUTH_TOKEN` (sale de `claude setup-token`) | No gasta créditos de API. **El límite del Pro es uno para toda la cuenta** |
 | **La voz** | Gemini `gemini-3.8-flash-tts`, voz **Charon** | Kokoro sonaba robótica y ElevenLabs costaba 22 $/mes |
-| **Largo del guion** | **160-190 palabras** | Medido: Charon va a 2,75-3,1 palabras/s |
+| **Duración** | **~45 s: guion de 120-140 palabras**, voz 40-50 s (cambio del 28/11; antes 55-70 s y 160-190 palabras) | Retención: más gente lo ve entero y se repite en bucle; render un 25 % más corto. Charon va a 2,75-3,1 palabras/s. Revisar en YouTube Studio |
 | **Temas** | **Curiosidades que de verdad flipen** según la semana temática, o **una noticia TOCHA** si la hay. Nada de libro de texto (cambio del 26/11) | Rubén: «el de hoy es un tostón». Claude busca y comprueba con **WebSearch/WebFetch** (permitidos en `generar.sh`) |
 | **Semana temática** | Lun videojuegos · Mar historia · Mié tecnología · Jue ciencia · Vie la curiosidad más bestia · Sáb cuerpo/«¿qué pasa si…?» · Dom dinero y el mundo. **Una noticia TOCHA (últimas 48 h, en todas partes, comprobable) manda sobre cualquier día**; un tema fijado manda sobre todo. Revisar con datos de YouTube Studio a las 4 semanas (≈ 24/12) | Datos públicos: viernes, mejor día para Shorts; lunes y martes, algo mejor para videojuegos; en educación el día casi no importa |
 | **Tema fijado a mano** | `canales/curiosidades-animadas-idea.md`: si existe, manda; `dia.sh` lo borra cuando el vídeo sale bien | Para que Rubén elija el tema de un día concreto |
@@ -44,7 +44,7 @@ El vídeo no sale a las 4:30: sale solo a su hora (por ejemplo, el miércoles a 
 | **Formas de contar** | A) historia real como thriller (historia), B) mini-historia con personajes que demuestra el dato, lo inventado se dice en la descripción (curiosidades, ciencia, videojuegos), C) explicación directa con números (actualidad, tecnología, cuerpo). Se mezclan con lo de antes. `guion.md` apunta cuál se usó | Ejemplos de Rubén del 26/11: Comandante Porqué (espía Garbo), Timeless moments (tren con neumáticos), rjavie (contraseñas) |
 | **Miniatura** | `portada.jpg` **vertical 1080×1920**, fotograma con cara expresiva y el texto grande arriba (gancho blanco + clave amarilla) | La de 1280×720 se subía («Portada puesta») pero en los Shorts no se veía (26/11) |
 | **Cuándo se pone la miniatura** | `subir.mjs` espera ~12 min después de subir y luego llama a `thumbnails.set` (hasta 3 intentos) | En los Shorts, YouTube solo se queda la portada si el vídeo ya está procesado. El permiso `youtube.upload` no deja leer el estado (403), así que la espera es fija. 27/11: puse a mano la portada de los vídeos del 26 y 27. **Sin confirmar que YouTube la muestre en los Shorts**; si no, se pone en YouTube Studio desde el ordenador |
-| **Montaje (27/11)** | 18-24 planos por minuto, ninguno quieto; plano SIN personajes cuando la voz nombra un objeto o una cifra; exageraciones visuales; todo vivo con lo importante en un color chillón; rayos de luz falsos (conos transparentes) | Prompt de Rubén (hecho con Gemini a partir de un vídeo de referencia). Se quitó lo de Midjourney/Kling/ElevenLabs: aquí todo es three.js y Gemini |
+| **Montaje (27/11)** | 14-18 planos en ~45 s (cada 2-3,5 s), ninguno quieto; plano SIN personajes cuando la voz nombra un objeto o una cifra; exageraciones visuales; todo vivo con lo importante en un color chillón; rayos de luz falsos (conos transparentes) | Prompt de Rubén (hecho con Gemini a partir de un vídeo de referencia). Se quitó lo de Midjourney/Kling/ElevenLabs: aquí todo es three.js y Gemini |
 | **Subtítulos** | 1-3 palabras por golpe, 58 px, borde negro grueso (`subtitulos.mjs`) | Antes 2-5 palabras a 46 px |
 | **Efectos de sonido** | `sfx.json` + `node sfx.mjs` (biblioteca de Pixabay de media-use: uso comercial, sin créditos). Whoosh en cortes, golpe en impactos, pop, tictac… a volumen 0,3, por debajo de la voz | Probado el 27/11 con un render corto: se oyen sin tapar la voz |
 | **Forma B en 5 actos** | Gancho + dato → burla + regla → prueba extrema → a lo grande + error → caos, porqué y cierre en bucle. No se fuerza en historia real ni en noticias | Mismo prompt |

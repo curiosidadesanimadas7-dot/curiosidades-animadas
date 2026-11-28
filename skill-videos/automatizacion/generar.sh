@@ -159,6 +159,6 @@ W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 
 H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$PROYECTO/video.mp4")
 aviso "Vídeo listo: $PROYECTO/video.mp4 — ${W}×${H}, $(printf '%.1f' "$D") s"
 [ "$W" = 1080 ] && [ "$H" = 1920 ] || morir "No mide 1080×1920 (mide ${W}×${H})."
-awk -v d="$D" 'BEGIN{ exit !(d >= 54 && d <= 71) }' || morir "Dura $(printf '%.1f' "$D") s y tiene que durar entre 55 y 70."
+awk -v d="$D" 'BEGIN{ exit !(d >= 40 && d <= 52) }' || morir "Dura $(printf '%.1f' "$D") s y tiene que durar entre 41 y 51."
 
 aviso "Hecho. El vídeo está en $PROYECTO/video.mp4"

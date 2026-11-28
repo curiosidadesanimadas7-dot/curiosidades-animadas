@@ -1,13 +1,13 @@
 ---
 name: videos-historia-ilustrada
-description: De una idea a un vídeo vertical de 55 a 70 segundos, contado como una historia con personajes 3D de dibujo animado en un mundo 3D pintado con líneas de tinta, con voz, subtítulos y palabras clave, hecho con HyperFrames y three.js y listo para Instagram o TikTok. Úsala cuando pidas «hazme un vídeo de…», «un reel o un short que explique…» o quieras convertir una idea, una noticia o un texto en un vídeo de 1080×1920.
+description: De una idea a un vídeo vertical de unos 45 segundos (40 a 50), contado como una historia con personajes 3D de dibujo animado en un mundo 3D pintado con líneas de tinta, con voz, subtítulos y palabras clave, hecho con HyperFrames y three.js y listo para Instagram o TikTok. Úsala cuando pidas «hazme un vídeo de…», «un reel o un short que explique…» o quieras convertir una idea, una noticia o un texto en un vídeo de 1080×1920.
 ---
 
 Hecha por Alex Rodríguez · IA para empresas · alexrg.com
 
 # Vídeos de historia ilustrada
 
-Con esta skill, Claude convierte una idea en un vídeo vertical de 55 a 70 segundos. Unos personajes 3D de dibujo animado viven lo que cuenta una voz, dentro de un mundo 3D de colores vivos con líneas de tinta. Los subtítulos acompañan toda la voz y, de vez en cuando, una palabra clave grande salta en pantalla. Todo se construye con código (three.js para el 3D y GSAP para el texto) y se convierte en vídeo con HyperFrames.
+Con esta skill, Claude convierte una idea en un vídeo vertical de unos 45 segundos. Unos personajes 3D de dibujo animado viven lo que cuenta una voz, dentro de un mundo 3D de colores vivos con líneas de tinta. Los subtítulos acompañan toda la voz y, de vez en cuando, una palabra clave grande salta en pantalla. Todo se construye con código (three.js para el 3D y GSAP para el texto) y se convierte en vídeo con HyperFrames.
 
 ## El estilo
 
@@ -44,7 +44,7 @@ Ve en orden. Sobre todo, no empieces a montar sin tener la voz: todo se cuadra c
 
 ### 1. Guion
 
-- **Entre 190 y 230 palabras.** La voz `ef_dora` va a unas 3,4 palabras por segundo, así que salen de 55 a 68 segundos.
+- **Entre 140 y 165 palabras.** La voz `ef_dora` va a unas 3,4 palabras por segundo, así que salen de 41 a 49 segundos.
 - **Frases cortas,** como si se lo contaras a un amigo, y de tú.
 - **La primera frase tiene que hacer que alguien se pare.** Un ejemplo: «Este panadero tiene una máquina que amasa sola, y trabaja más que antes».
 - **Uno o dos sitios y de uno a tres personajes** (una panadería, un taller, una oficina…). La voz cuenta y el dibujo lo enseña. No digas con la voz lo que ya se ve.
@@ -77,11 +77,11 @@ Guárdalo como `guion.md`, con el texto que va a decir la voz.
    ```sh
    ffprobe -v error -show_entries format=duration -of csv=p=0 assets/voz.wav
    ```
-   Tiene que durar entre 54 y 69 segundos. Si no, ajusta el guion y vuelve al punto 2. El vídeo dura lo que la voz y un segundo más.
+   Tiene que durar entre 40 y 50 segundos. Si no, ajusta el guion y vuelve al punto 2. El vídeo dura lo que la voz y un segundo más.
 
 ### 3. Plan
 
-Antes de escribir código, haz una tabla en `plan.md` con **una fila por plano: de 18 a 24 planos en un minuto** (cada 2 a 3,5 s):
+Antes de escribir código, haz una tabla en `plan.md` con **una fila por plano: de 14 a 18 planos en ~45 s** (cada 2 a 3,5 s):
 
 | Segundo | Lo que dice la voz | Tipo | Plano y movimiento | Lo que pasa | Luz | Palabra clave | Sonido |
 |---|---|---|---|---|---|---|---|
@@ -91,7 +91,7 @@ Antes de escribir código, haz una tabla en `plan.md` con **una fila por plano: 
 - **Usa los segundos de la transcripción,** no los que te imaginas.
 - **En el primer fotograma ya se ve todo:** el sitio, el personaje y de qué va. Nada de empezar en negro.
 - **Cámara, como en los shorts del estilo:**
-  - **Planos de 2 a 3,5 s (18-24 en un minuto), y ninguno quieto.** Cada plano lleva uno de estos movimientos: acercarse despacio (lo normal), barrido rápido para descubrir algo, **meterse dentro** de algo (una puerta, una pantalla, el objeto) hasta que es el siguiente decorado, o **plano aéreo** moviéndose para enseñar escala (una ciudad, una carretera, el mapa). En la palabra más fuerte de la frase, se acerca rápido durante un segundo.
+  - **Planos de 2 a 3,5 s (14-18 en ~45 s), y ninguno quieto.** Cada plano lleva uno de estos movimientos: acercarse despacio (lo normal), barrido rápido para descubrir algo, **meterse dentro** de algo (una puerta, una pantalla, el objeto) hasta que es el siguiente decorado, o **plano aéreo** moviéndose para enseñar escala (una ciudad, una carretera, el mapa). En la palabra más fuerte de la frase, se acerca rápido durante un segundo.
   - Dentro del mismo sitio, de un plano a otro se pasa deslizando la cámara (0,6–1,3 s), no cortando. Solo si el salto es pequeño (como mucho media pantalla y un 40 % más cerca o más lejos).
   - Corte en los saltos grandes. Al cambiar de sitio o de luz, fundido de 0,25 s.
   - Flash blanco justo después de la primera frase.
@@ -131,7 +131,7 @@ Pídele a Claude que monte el plan siguiendo la skill `hyperframes` y esta plant
 2. **Subtítulos.** Ejecuta `node subtitulos.mjs` (salen de 1 a 3 palabras, al golpe de la voz). Lee `assets/transcript.json` y escribe los subtítulos entre las marcas `SUBTITULOS`. Si `guion.txt` tiene las mismas palabras, usa su ortografía. Si avisa de que no coinciden, revisa a mano las tildes y los nombres.
    **Efectos de sonido.** Escribe `sfx.json` con un efecto en cada momento que lo pida y ejecuta `node sfx.mjs`, que copia los sonidos y los mete en `index.html` (entre las marcas `SFX`, por debajo de la voz). Lista de efectos y formato al principio de `sfx.mjs`. Cómo ponerlos:
    - `whoosh` o `whoosh-short` en cada corte con movimiento, barrido o zambullida; `impact-bass-1` en los golpes, las sacudidas y las revelaciones fuertes; `pop` cuando aparece algo o salta una palabra clave importante; `tictac` con un cronómetro o una espera; `sparkle` en un «¡anda!»; `error` en lo que sale mal; `riser` 10 s antes del clímax.
-   - **Entre 12 y 25 efectos en un minuto.** Que acompañen, no que tapen: ninguno encima de una frase importante con más volumen que 0,4.
+   - **Entre 9 y 18 efectos en ~45 s.** Que acompañen, no que tapen: ninguno encima de una frase importante con más volumen que 0,4.
 3. **Palabras clave.** Pon un `<div class="clip clave">` por palabra, como los del ejemplo:
    - `data-start`: cuando la voz dice la palabra, 0,05 s antes.
    - `data-duration`: de 1 a 1,6.
@@ -204,7 +204,7 @@ Te dice:
 - si mide 1080×1920;
 - si va a 60 imágenes por segundo;
 - si tiene sonido;
-- si dura entre 55 y 70 s.
+- si dura entre 41 y 51 s.
 
 Además, guarda la primera imagen y una tira con seis momentos del vídeo para que los mires. Después:
 
@@ -225,7 +225,7 @@ GitHub Actions, 4:30 Madrid → dia.sh → generar.sh → claude -p (los 6 pasos
 
 > **En el modo automático mandan `automatizacion/prompt.md` y el brief del canal**, no lo que dicen
 > los pasos de arriba para la voz y el largo: la voz es **Gemini (Charon) con `voz.sh`** y el guion
-> tiene **160-190 palabras**, porque esa voz va a 2,75-3,1 palabras por segundo.
+> tiene **120-140 palabras** (~45 s), porque esa voz va a 2,75-3,1 palabras por segundo.
 
 | Archivo | Qué hace |
 |---|---|

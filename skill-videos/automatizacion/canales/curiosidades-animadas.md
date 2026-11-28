@@ -3,7 +3,7 @@
 ## De qué va el canal
 
 - **Nombre del canal:** Curiosidades Animadas
-- **De una frase:** curiosidades de todo tipo, explicadas en un minuto con personajes animados.
+- **De una frase:** curiosidades de todo tipo, explicadas en ~45 segundos con personajes animados.
 - **Para quién:** gente joven, de 14 a 25 años. Están en el móvil, pasando vídeos: o les enganchas
   en el primer segundo o se van.
 - **Qué se lleva el que lo ve:** algo que no sabía, que le pasa a él o que ve todos los días, y que
@@ -35,7 +35,7 @@ Una noticia es TOCHA si cumple **todo** esto:
   lanzamiento o la caída de algo que usan todos (WhatsApp, un juego enorme, una consola, la IA),
   un récord o un fenómeno que se ha hecho viral, una ley que les cambia la vida (como los vapers de
   sabores).
-- **Tiene un porqué que contar** en 60 segundos («¿por qué ha pasado esto?», «¿qué significa para
+- **Tiene un porqué que contar** en 45 segundos («¿por qué ha pasado esto?», «¿qué significa para
   ti?»), no solo el titular.
 - **Se puede comprobar:** cada dato en **dos fuentes serias** (WebSearch para encontrarla y WebFetch
   para leerla). Las fuentes, con su fecha, en `guion.md` y en la descripción.
@@ -142,20 +142,20 @@ Ejemplo: «Why They Put Tires on a Train» (Timeless moments, 6,8 M).
   En la descripción, siempre: «La historia real: …» con los datos y «Inventado para la historia: …»
   (los personajes, la apuesta…).
 
-**La forma B va en 5 actos** (cambio del 27/11; los segundos son orientativos para ~60 s):
+**La forma B va en 5 actos** (cambio del 27/11; los segundos son orientativos para ~45 s, sin relleno):
 
-1. **El gancho chocante + un dato hiperconcreto (0-10 s).** Una acción rara o al revés de lo
+1. **El gancho chocante + un dato hiperconcreto (0-7 s).** Una acción rara o al revés de lo
    normal en los 3 primeros segundos, y enseguida una cifra o medida exacta que le da credibilidad
    (corte a plano SIN personajes con ese dato: la nota, el objeto, la báscula).
-2. **La burla + la regla misteriosa (10-21 s).** Otros personajes se ríen o no se lo creen. Aparece
+2. **La burla + la regla misteriosa (8-15 s).** Otros personajes se ríen o no se lo creen. Aparece
    una regla rara con un límite («solo funciona si…», «tiene 2 minutos») → plano del cronómetro o
    de lo que lo controla.
-3. **La prueba extrema y el resultado absurdo (22-36 s).** Se prueba con el caso más bestia (el más
+3. **La prueba extrema y el resultado absurdo (16-27 s).** Se prueba con el caso más bestia (el más
    grande, el más escéptico) y pasa algo que parece imposible, enseñado con una comparación directa
    (el gigante pierde en 2 segundos contra el pequeño).
-4. **A lo grande… y el error humano (37-51 s).** Se extiende a todo el país o el mundo (plano
+4. **A lo grande… y el error humano (28-38 s).** Se extiende a todo el país o el mundo (plano
    aéreo) y entonces alguien mete la pata: «Hasta que un día alguien…».
-5. **El caos, el porqué en una frase y el cierre en bucle (52-64 s).** La consecuencia, rápida; el
+5. **El caos, el porqué en una frase y el cierre en bucle (39-46 s).** La consecuencia, rápida; el
    porqué real explicado en UNA frase sencilla; y el remate repite la regla o la frase del
    principio (así enlaza con el bucle).
 
