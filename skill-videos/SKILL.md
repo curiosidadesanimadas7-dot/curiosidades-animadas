@@ -103,6 +103,8 @@ Antes de escribir código, haz una tabla en `plan.md` con **una fila por plano: 
 - **Exageraciones visuales** que refuerzan lo que dice la voz: alguien muy fuerte entra y el suelo se agrieta bajo sus pies (líneas rojas con `mundo.efecto('impacto')` y grietas de formas finas); alguien que se vuelve inofensivo haciendo algo ridículamente tranquilo (un gigante tejiendo una bufanda); alguien que pierde la paciencia pasa de calma a furia en un corte, con sacudida (`mundo.golpes`).
 - **Color: todo vivo, y lo importante MÁS vivo.** Nada de grises ni de escenas apagadas. El decorado, en colores vivos pero algo más suaves (azules, verdes, arenas), y **el protagonista o el objeto del que se habla, en un color chillón** que no se repite en el resto del plano (rosa chicle, rojo intenso, amarillo eléctrico). Que el ojo vaya solo a él.
 - **Rayos de luz** cuando haya una ventana, una rejilla o una puerta abierta: un cono o un prisma alargado, blanco-amarillento y muy transparente (`MeshBasicMaterial` con `transparent: true`, `opacity` 0,12-0,2, `depthWrite: false`), sin `mundo.marcar` (los rayos no llevan tinta). El motor no se toca.
+- **Qué va en 3D y qué en 2D (cambio del 28/11).** En 3D: personajes, sitios y objetos que la cámara recorre o que se mueven en el mundo. **En 2D, como pegatina encima del vídeo** (capa `.pegatina` de `index.html`): señales (prohibido, peligro, ✔/✘), iconos y símbolos (🍉 📱 💸 🔥), flechas que señalan, cifras grandes, **gráficos y comparaciones de datos**, mapas sencillos y logos genéricos. Una señal o un gráfico hecho con cajas 3D queda raro y la cámara lo corta. Pegatinas: un emoji (`<span class="emo">`) o un `<svg>` plano dibujado a mano con borde `#241726`; entran con un golpe y se balancean solas. Un gráfico de barras en SVG puede animar sus barras con GSAP.
+- **Lo que hay que LEER no se puede salir del cuadro, ni al final del acercamiento.** Si un plano enseña un gráfico, una cifra, un cartel o un texto: `empuje` como mucho 3, encuadre con margen (todo dentro del 10-90 % del ancho) **también en el último fotograma del plano**, y mejor como pegatina 2D, que no se mueve con la cámara. Nada importante en las zonas que tapa YouTube: los 140 px de la derecha (botones) y por debajo de 1400 px (título y descripción).
 - **Encuadre vertical.** En planos medios y primeros planos, la parte de arriba de la cabeza va al 28–35 % de la altura. Así la cara queda por encima de los subtítulos.
 - **Palabras clave.** Una cada 5–8 s (de 8 a 12 en todo el vídeo), de 1 a 3 palabras, con la palabra que resume la frase en amarillo.
 - **Sitios libres.**
@@ -163,15 +165,17 @@ Pídele a Claude que monte el plan siguiendo la skill `hyperframes` y esta plant
 5. **Comprobar.** `npx hyperframes check`. Arregla los errores antes de seguir. Estos avisos son normales en esta plantilla y se dejan:
    - `outside_safe_zone` y `line_unread` en los subtítulos `.sub`: van a la altura de los shorts del estilo y al ritmo de la voz.
    - `contrast_aa_failure` en las palabras clave: el check no cuenta su borde ciruela grueso.
-   - `canvas_content_at_edge`, `timeline_track_too_dense` y `KHR_parallel_shader_compile`.
+   - `canvas_content_at_edge`, `timeline_track_too_dense`, `KHR_parallel_shader_compile` y `font_face_local_only` de la fuente "Emoji" de las pegatinas.
 
    Si avisa de que separes las escenas en varios archivos, no hace falta: un vídeo corto cabe entero en `index.html`.
-6. **Mirar.** Saca una imagen de cada plano con `npx hyperframes snapshot --at 0,4.2,9.8,…` y ponla al lado de los fotogramas de referencia. Comprueba que:
+6. **Mirar.** Saca **dos imágenes de cada plano, una al empezar y otra justo antes del corte** (`npx hyperframes snapshot --at 0,2.9,3.0,5.4,…`), y ponlas al lado de los fotogramas de referencia. Con el acercamiento, lo que se ve al final es menos que al principio: ahí es donde se cortan las cosas. Comprueba que:
    - se ven las líneas de tinta en el mundo;
    - los colores son vivos y nada sale grisáceo ni oscuro;
    - las caras se ven claras;
    - no hay nada desenfocado salvo un barrido (si un deslizamiento sale borroso, va demasiado rápido: alarga `dur` o corta);
    - ningún texto tapa una cara.
+   - **nada importante sale cortado o tapado**: ni el gráfico, ni la cifra, ni el cartel, ni la cara; ningún objeto atraviesa a otro ni a un personaje, y nadie flota ni se hunde en el suelo;
+   - lo que se nombra en ese momento **se ve entero y se entiende sin sonido**.
 
    Para verlo moviéndose mientras trabajas: `npx hyperframes preview`.
 

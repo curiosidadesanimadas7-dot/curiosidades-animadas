@@ -70,7 +70,7 @@ sigue roto, para y di claramente en el último mensaje qué ha fallado.
   a mano: ya quita las comas solo. Y las palabras clave (`.clave`) tampoco llevan comas.
 - Los avisos de `npx hyperframes check` que la skill llama normales (`outside_safe_zone` y
   `line_unread` en `.sub`, `contrast_aa_failure` en `.clave`, `canvas_content_at_edge`,
-  `timeline_track_too_dense`, `KHR_parallel_shader_compile`) **se dejan tal cual**: no son errores.
+  `timeline_track_too_dense`, `KHR_parallel_shader_compile`, y `font_face_local_only` de la fuente "Emoji") **se dejan tal cual**: no son errores.
 - **Mira los fotogramas** de `~/.claude/skills/skill-videos/referencias/fotogramas/` antes de montar,
   para tener el estilo en la cabeza. No copies sus personajes, sus historias ni sus planos, y no los
   uses en el vídeo.
@@ -87,6 +87,10 @@ Lo detalla la skill en los pasos 3 y 4; lo importante, resumido:
 - **Efectos de sonido** con `sfx.json` + `node sfx.mjs`: whoosh en los cortes, golpe en los impactos,
   pop en lo que aparece, tictac en las esperas. Por debajo de la voz.
 - En `plan.md`, la columna **Tipo** (CON PERSONAJES / SOLO OBJETO) y la columna **Sonido**.
+- **Señales, iconos, flechas, cifras y gráficos van en 2D como pegatina** (capa `.pegatina`), no
+  hechos con cajas 3D. Lo que hay que leer, entero en pantalla **también al final del acercamiento**.
+- **Revisa dos snapshots por plano (al empezar y justo antes del corte)** buscando cosas cortadas,
+  tapadas, que se atraviesan o que flotan. Arréglalo antes del render.
 
 ## El principio y el final (lo que más cuenta en YouTube)
 
