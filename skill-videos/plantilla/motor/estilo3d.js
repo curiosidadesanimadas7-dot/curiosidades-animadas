@@ -85,7 +85,7 @@ function lienzo(w, h) {
 function texturaDe(canvas, repetir = null) {
   const t = new THREE.CanvasTexture(canvas);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
+  t.anisotropy = 16;
   if (repetir) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repetir[0], repetir[1]); }
   return t;
 }
@@ -111,7 +111,9 @@ export function pintarSuelo(tipo, color, semilla = 7) {
   const r = azar(semilla);
   const [c, g] = lienzo(512, 512);
   g.fillStyle = color; g.fillRect(0, 0, 512, 512);
-  const junta = "rgba(20,10,20,0.42)";
+  // Juntas algo más suaves y difuminadas (28/11): finas y muy oscuras, «bailaban» con el
+  // acercamiento de la cámara y el suelo temblaba todo el rato (medido: 7 % de píxeles → 0,1 %).
+  const junta = "rgba(20,10,20,0.30)";
   if (tipo === "adoquin") {
     const filas = 8, alto = 512 / filas;
     for (let f = 0; f < filas; f++) {
@@ -120,7 +122,7 @@ export function pintarSuelo(tipo, color, semilla = 7) {
         const w = alto * (1.1 + r() * 0.7);
         g.fillStyle = variar(color, r, 0.085);
         rrect(g, x + 4, f * alto + 4, w - 8, alto - 8, 12); g.fill();
-        g.strokeStyle = junta; g.lineWidth = 6; g.stroke();
+        g.save(); g.filter = "blur(1.5px)"; g.strokeStyle = junta; g.lineWidth = 7; g.stroke(); g.restore();
         x += w;
       }
     }
@@ -129,16 +131,17 @@ export function pintarSuelo(tipo, color, semilla = 7) {
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
       g.fillStyle = variar(color, r, 0.035); g.fillRect(i * s, j * s, s, s);
     }
-    g.strokeStyle = junta; g.lineWidth = 4;
+    g.save(); g.filter = "blur(1.5px)"; g.strokeStyle = junta; g.lineWidth = 6;
     for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, 512); g.stroke(); g.beginPath(); g.moveTo(0, i * s); g.lineTo(512, i * s); g.stroke(); }
+    g.restore();
   } else if (tipo === "madera") {
     const n = 6, s = 512 / n;
     for (let i = 0; i < n; i++) {
       g.fillStyle = variar(color, r, 0.05); g.fillRect(0, i * s, 512, s);
       g.strokeStyle = "rgba(60,30,10,0.18)"; g.lineWidth = 2;
       for (let k = 0; k < 3; k++) { const y = i * s + s * (0.25 + r() * 0.5); g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + 4, 340, y - 4, 512, y); g.stroke(); }
-      g.fillStyle = "rgba(15,8,10,0.85)"; g.fillRect(0, i * s, 512, 4);
-      const corte = r() * 512; g.fillRect(corte, i * s, 4, s);
+      g.save(); g.filter = "blur(1.5px)"; g.fillStyle = "rgba(15,8,10,0.6)"; g.fillRect(0, i * s, 512, 5);
+      const corte = r() * 512; g.fillRect(corte, i * s, 5, s); g.restore();
     }
   } else if (tipo === "cesped") {
     for (let k = 0; k < 26; k++) {
@@ -1173,11 +1176,24 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
         fx.m.quaternion.copy(cam.quaternion);
       }
     }
-    // sombra: cámara ortográfica del sol centrada en lo que mira el plano
+    // sombra: cámara ortográfica del sol centrada en lo que mira el plano.
+    // ESTABLE (28/11): el tamaño se fija por plano (no cambia mientras la cámara se acerca) y el
+    // centro se encaja en la rejilla de texels de la sombra. Antes se recalculaban en cada
+    // fotograma y los bordes de las sombras del suelo temblaban todo el rato.
     const centro = new THREE.Vector3(...e.mira);
-    const S = Math.min(60, Math.max(10, new THREE.Vector3(...e.pos).distanceTo(centro) * 1.3));
+    const kp = mundo.camaraPlanos?.keys?.[e.plano];
+    const base = kp ? new THREE.Vector3(...kp.pos).distanceTo(new THREE.Vector3(...kp.mira)) : new THREE.Vector3(...e.pos).distanceTo(centro);
+    const S = Math.min(60, Math.max(10, Math.ceil(base * 1.3 / 2) * 2));
+    const sol = U.uSol.value;
+    const arriba = Math.abs(sol.y) > 0.99 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
+    const ex = new THREE.Vector3().crossVectors(arriba, sol).normalize();
+    const ey = new THREE.Vector3().crossVectors(sol, ex).normalize();
+    const texel = (2 * S) / TS;
+    const cx = Math.round(centro.dot(ex) / texel) * texel, cy = Math.round(centro.dot(ey) / texel) * texel, cz = centro.dot(sol);
+    centro.copy(ex.multiplyScalar(cx)).add(ey.multiplyScalar(cy)).addScaledVector(sol, cz);
     camSombra.left = -S; camSombra.right = S; camSombra.top = S; camSombra.bottom = -S;
-    camSombra.position.copy(centro).addScaledVector(U.uSol.value, 120);
+    camSombra.up.copy(arriba);
+    camSombra.position.copy(centro).addScaledVector(sol, 120);
     camSombra.lookAt(centro); camSombra.updateMatrixWorld(); camSombra.updateProjectionMatrix();
     U.uSombraMat.value.multiplyMatrices(camSombra.projectionMatrix, camSombra.matrixWorldInverse);
     escena.overrideMaterial = matProf;
