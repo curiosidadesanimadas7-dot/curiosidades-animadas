@@ -70,6 +70,13 @@ export const LUCES = {
     nieblaCerca: 15, nieblaLejos: 260, sol: { az: 110, el: 35 },
     saturacion: 1.25, ventanas: 1, farolas: 1,
   },
+  // espacio (29/11): fondo negro azulado, sol duro y blanco, sombras muy oscuras, sin niebla
+  espacio: {
+    lit: [1.18, 1.08, 0.98], shade: [0.13, 0.13, 0.3],
+    cieloArriba: "#04030c", cieloHorizonte: "#120d2e",
+    nieblaCerca: 4000, nieblaLejos: 8000, sol: { az: 110, el: 22 },
+    saturacion: 1.15, ventanas: 0, farolas: 0,
+  },
 };
 
 // capas: 0 = se ve en color · 1 = entra en la pasada de tinta · 2 = proyecta sombra
@@ -894,6 +901,89 @@ async function modelo(mundo, nombre, op = {}) {
   return g;
 }
 
+// ───────────────────────── el espacio (29/11) ─────────────────────────
+/** Estrellas fijas alrededor de todo (úsalas con luz: "espacio"). */
+function estrellas(mundo, { cantidad = 2500, semilla = 11, radio = 1200 } = {}) {
+  const r = azar(semilla);
+  const pos = [], col = [];
+  for (let i = 0; i < cantidad; i++) {
+    const u = r() * 2 - 1, a = r() * Math.PI * 2, k = Math.sqrt(1 - u * u);
+    pos.push(Math.cos(a) * k * radio, u * radio, Math.sin(a) * k * radio);
+    const b = 0.55 + r() * 0.45, tinte = r();
+    col.push(b * (tinte > 0.85 ? 0.8 : 1), b * 0.95, b * (tinte < 0.15 ? 0.75 : 1.05));
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  const p = new THREE.Points(g, new THREE.PointsMaterial({ size: 3.2, sizeAttenuation: false, vertexColors: true, depthWrite: false }));
+  p.frustumCulled = false; p.renderOrder = -9;
+  mundo.escena.add(p);
+  mundo.animaciones.push(() => { p.position.copy(mundo.camara3d.position); }); // siempre al fondo
+  return p;
+}
+
+function texturaPlaneta(tipo, color, color2, semilla) {
+  const [c, g] = lienzo(1024, 512);
+  const r = azar(semilla);
+  if (tipo === "tierra") {
+    g.fillStyle = "#2f78d6"; g.fillRect(0, 0, 1024, 512);
+    const centros = [[200, 190], [300, 330], [520, 170], [560, 300], [760, 200], [850, 350], [640, 90]];
+    for (const [cx, cy] of centros) for (let i = 0; i < 16; i++) {
+      const x = cx + (r() - 0.5) * 150, y = cy + (r() - 0.5) * 100, rd = 10 + r() * 26;
+      g.fillStyle = r() < 0.18 ? "#c9a25a" : variar("#4fae48", r, 0.08);
+      g.beginPath(); g.arc(x, y, rd, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = "#f4f8ff"; g.fillRect(0, 0, 1024, 26); g.fillRect(0, 486, 1024, 26);
+    g.globalAlpha = 0.4; g.fillStyle = "#ffffff";
+    for (let i = 0; i < 60; i++) { g.beginPath(); g.ellipse(r() * 1024, 40 + r() * 432, 20 + r() * 50, 6 + r() * 10, 0, 0, Math.PI * 2); g.fill(); }
+    g.globalAlpha = 1;
+  } else if (tipo === "gaseoso") {
+    for (let y = 0; y < 512; y += 8 + Math.floor(r() * 26)) {
+      g.fillStyle = variar(r() < 0.5 ? color : color2, r, 0.1); g.fillRect(0, y, 1024, 40);
+    }
+    g.fillStyle = oscurecer(color2, 0.25); g.beginPath(); g.ellipse(640, 330, 60, 30, 0, 0, Math.PI * 2); g.fill();
+  } else {
+    g.fillStyle = color; g.fillRect(0, 0, 1024, 512);
+    for (let i = 0; i < 140; i++) {
+      const x = r() * 1024, y = 30 + r() * 452, rd = 4 + Math.pow(r(), 2) * 40;
+      g.fillStyle = oscurecer(color, 0.12 + r() * 0.12); g.beginPath(); g.arc(x, y, rd, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = variar(color, r, 0.12); g.lineWidth = 2; g.stroke();
+    }
+  }
+  return texturaDe(c);
+}
+
+/**
+ * Planeta, luna o sol. tipo: "tierra" | "gaseoso" (bandas, tipo Júpiter) | "rocoso" (luna, Marte) | "sol".
+ * op: pos, radio, color, color2, anillo (true o [colorAnillo]), giro (vueltas por segundo), inclina (grados)
+ */
+function planeta(mundo, { tipo = "tierra", pos = [0, 0, -60], radio = 10, color = "#d9a066", color2 = "#f3e1c0", anillo = false, giro = 0.01, inclina = 18, semilla = 3 } = {}) {
+  const g = new THREE.Group();
+  if (tipo === "sol") {
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(radio, 64, 32), plano("#fff2b0")));
+    for (const [k, o] of [[1.25, 0.35], [1.6, 0.18], [2.2, 0.08]]) {
+      g.add(new THREE.Mesh(new THREE.SphereGeometry(radio * k, 48, 24), plano("#ffb836", { transparent: true, opacity: o, depthWrite: false, blending: THREE.AdditiveBlending })));
+    }
+    g.position.set(...pos); mundo.escena.add(g); return g;
+  }
+  const cuerpo = malla(new THREE.SphereGeometry(radio, 96, 48),
+    pintura("#ffffff", { mapa: texturaPlaneta(tipo, color, color2, semilla), suave: 0.25, recibe: false, nieblaMax: 0 }));
+  g.add(cuerpo);
+  if (tipo === "tierra") g.add(new THREE.Mesh(new THREE.SphereGeometry(radio * 1.06, 64, 32),
+    new THREE.MeshBasicMaterial({ color: lin("#7fc4ff"), transparent: true, opacity: 0.22, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending })));
+  if (anillo) {
+    const ca = Array.isArray(anillo) ? anillo[0] : "#e8d3a8";
+    const a = malla(new THREE.RingGeometry(radio * 1.35, radio * 2.1, 128), pintura(ca, { doble: true, recibe: false, nieblaMax: 0, suave: 0.4 }));
+    a.rotation.x = -Math.PI / 2; g.add(a);
+  }
+  g.rotation.z = rad(inclina);
+  g.position.set(...pos);
+  marcar(g, "mundo", false);
+  mundo.escena.add(g);
+  mundo.animaciones.push((t) => { cuerpo.rotation.y = t * giro * Math.PI * 2; });
+  return g;
+}
+
 /** Cartel con texto (la cara del texto no se apaga con la sombra, para que se lea). */
 function cartel(mundo, { pos = [0, 0, 0], giro = 0, texto = "CARTEL", ancho = 2, alto = 0.8, fondo = "#f6e7c1", tinta = "#2a1d2a", palo = true } = {}) {
   const g = new THREE.Group();
@@ -1169,6 +1259,8 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
     caja: (op) => caja(mundo, op), cartel: (op) => cartel(mundo, op), nubes: (op) => nubes(mundo, op),
     /** Modelo 3D de verdad (mira modelos/CATALOGO.md). Es async: await mundo.modelo(...). */
     modelo: (nombre, op) => modelo(mundo, nombre, op),
+    /** El espacio: estrellas de fondo y planetas (con luz espacio). */
+    estrellas: (op) => estrellas(mundo, op), planeta: (op) => planeta(mundo, op),
     personaje: (op) => personaje(mundo, op), efecto: (tipo, op) => efecto(mundo, tipo, op),
     pintura, marcar: (obj, tipo, sombra) => { marcar(obj, tipo, sombra); return obj; },
     camara(planos) { mundo.camaraPlanos = crearCamara(planos); return mundo.camaraPlanos; },
