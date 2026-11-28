@@ -64,7 +64,7 @@ jobs:
           claude -p "$(cat encargo.md)" --model claude-sonnet-5-5 --max-turns 3 > resena.md
           test -s resena.md
 
-      - name: Mandarla a tu Gmail (el repo es público: la reseña no va en una issue)
+      - name: Mandarla a tu Gmail (no en una issue, que el repo es público)
         env:
           GMAIL_CORREO: ${{ secrets.GMAIL_CORREO }}
           GMAIL_CLAVE_APP: ${{ secrets.GMAIL_CLAVE_APP }}
