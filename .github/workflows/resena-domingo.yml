@@ -1,5 +1,5 @@
-# La reseña de la semana: cada domingo a las 21:00 de Madrid abre una issue en el repo con
-# los números de la semana y su análisis. GitHub avisa por email al dueño del repo.
+# La reseña de la semana: cada domingo a las 21:00 de Madrid te manda a tu Gmail los números
+# de la semana y su análisis (secretos GMAIL_CORREO y GMAIL_CLAVE_APP).
 #
 # Para lanzarla a mano: Actions → «Reseña del domingo» → Run workflow.
 
@@ -14,7 +14,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
   hora:
@@ -65,13 +64,8 @@ jobs:
           claude -p "$(cat encargo.md)" --model claude-sonnet-5-5 --max-turns 3 > resena.md
           test -s resena.md
 
-      - name: Abrir la issue (te llega por email)
+      - name: Mandarla a tu Gmail (el repo es público: la reseña no va en una issue)
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          {
-            cat resena.md
-            echo; echo '---'
-            echo "<details><summary>Los datos en bruto</summary>"; echo; echo '```json'; cat semana.json; echo '```'; echo "</details>"
-          } > cuerpo.md
-          gh issue create --title "Reseña de la semana · $(date +%d/%m/%Y)" --body-file cuerpo.md
+          GMAIL_CORREO: ${{ secrets.GMAIL_CORREO }}
+          GMAIL_CLAVE_APP: ${{ secrets.GMAIL_CLAVE_APP }}
+        run: python3 skill-videos/automatizacion/mandar_correo.py resena.md semana.json
