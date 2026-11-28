@@ -199,7 +199,8 @@ script, así que la forma es exacta:
   "descripcion": "Cada hora y media, con el estómago vacío, una ola de músculo barre lo que queda.\n¿A ti te suena en clase o en el cine?",
   "etiquetas": ["curiosidades", "cuerpo humano", "estómago"],
   "hashtags": ["#shorts", "#curiosidades", "#cuerpohumano", "#digestion"],
-  "portada": { "gancho": "Tu tripa ruge", "clave": "LIMPIANDO", "segundo": 12.4 }
+  "portada": { "gancho": "Tu tripa ruge", "clave": "LIMPIANDO", "segundo": 12.4 },
+  "forma": "C"
 }
 ```
 
@@ -210,6 +211,7 @@ script, así que la forma es exacta:
 - **`hashtags`**: las reglas del brief, y el script las comprueba y **se planta si no cuadran**: de 3
   a 5, en minúsculas, sin tildes ni eñes, con `#shorts` siempre, y ninguno de relleno.
 - **`portada`**: lo mismo que le pasas a `portada.sh`, apuntado para poder repetirla.
+- **`forma`**: `"A"`, `"B"` o `"C"`, la forma de contarlo que has usado (la usa la reseña de los domingos para ver cuál funciona).
 
 Cuando termines, di en un párrafo corto: el tema, cuánto dura el vídeo, qué pone la portada y si
 `check` y el repaso han salido limpios.

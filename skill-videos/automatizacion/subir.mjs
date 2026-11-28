@@ -181,7 +181,7 @@ if (existsSync(PORTADA)) await ponerPortada(video.id);
 // ── Apuntar el hueco, para que mañana no se pise ─────────────────────────────
 let ledger = [];
 try { ledger = JSON.parse(readFileSync(LEDGER, "utf8")); } catch { ledger = []; }
-ledger.push({ publishAt: cuando.publishAt, videoId: video.id, titulo: cuerpo.snippet.title });
+ledger.push({ publishAt: cuando.publishAt, videoId: video.id, titulo: cuerpo.snippet.title, forma: r.forma || null }); // forma A/B/C: la usa la reseña del domingo
 ledger = ledger.filter((x) => new Date(x.publishAt).getTime() > Date.now() - 30 * 86400000); // 30 días de memoria
 writeFileSync(LEDGER, JSON.stringify(ledger, null, 2) + "\n");
 

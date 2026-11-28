@@ -18,12 +18,18 @@
 // Al terminar te imprime un token largo. Ese token es el que guardas como
 // YT_REFRESH_TOKEN y no caduca mientras no le quites el permiso a la app.
 //
-// El permiso que se pide es el mínimo: subir vídeos y ponerles portada. No puede
-// leer tus datos, ni borrar nada, ni tocar vídeos que ya estén publicados.
+// Permisos que se piden (desde el 28/11): subir vídeos y ponerles portada, y LEER
+// (solo leer) los datos del canal y sus estadísticas para la reseña de los domingos.
+// No puede borrar nada ni cambiar vídeos que ya estén publicados.
+//
+//   node autorizar.mjs --guardar <archivo>   escribe el token en ese archivo en vez de
+//                                            enseñarlo (lo usa renovar-permiso.py)
+//   node autorizar.mjs --abrir               abre el navegador solo
 
 import { createServer } from "node:http";
 import { randomBytes, createHash } from "node:crypto";
 import { writeFileSync, mkdirSync } from "node:fs";
+import { execFile } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -31,7 +37,13 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 
 const ID = process.env.YT_CLIENT_ID;
 const SECRETO = process.env.YT_CLIENT_SECRET;
-const PERMISO = "https://www.googleapis.com/auth/youtube.upload";
+const PERMISO = [
+  "https://www.googleapis.com/auth/youtube.upload",        // subir y poner portada
+  "https://www.googleapis.com/auth/youtube.readonly",      // leer el canal y el estado de los vídeos
+  "https://www.googleapis.com/auth/yt-analytics.readonly", // leer las estadísticas (reseña del domingo)
+].join(" ");
+const argv = process.argv.slice(2);
+const GUARDAR = argv.includes("--guardar") ? argv[argv.indexOf("--guardar") + 1] : null;
 
 if (!ID || !SECRETO) {
   console.error("Faltan YT_CLIENT_ID y YT_CLIENT_SECRET. Mira las instrucciones de arriba.");
@@ -65,6 +77,10 @@ const url =
 console.log("\nAbre esto en el navegador donde tengas la sesión del canal:\n");
 console.log(url + "\n");
 console.log("Esperando a que des permiso...");
+if (argv.includes("--abrir")) {
+  if (process.platform === "win32") execFile("rundll32", ["url.dll,FileProtocolHandler", url]);
+  else execFile(process.platform === "darwin" ? "open" : "xdg-open", [url]);
+}
 
 const codigo = await new Promise((listo, fallo) => {
   const corta = setTimeout(() => fallo(new Error("Se han pasado 5 minutos sin respuesta.")), 300000);
@@ -102,6 +118,11 @@ if (!r.ok || !datos.refresh_token) {
   process.exit(1);
 }
 
+if (GUARDAR) {
+  writeFileSync(GUARDAR, datos.refresh_token);
+  console.log("\nPermiso dado. Token guardado (no se enseña).");
+}
+
 // Se apunta la fecha para poder avisar antes de que caduque. Aquí no va ningún
 // secreto: solo el día en que se dio el permiso.
 try {
@@ -110,6 +131,10 @@ try {
     JSON.stringify({ fecha: new Date().toISOString() }, null, 2) + "\n");
 } catch { /* si no se puede escribir, no pasa nada: solo perdemos el aviso */ }
 
+if (GUARDAR) {
+  // Sin process.exit(): en Windows, cortar en seco con el servidor cerrándose revienta Node.
+  process.exitCode = 0;
+} else {
 console.log("\n────────────────────────────────────────────────────────");
 console.log("Guarda esto. Es la llave de la subida:\n");
 console.log(`YT_REFRESH_TOKEN=${datos.refresh_token}`);
@@ -121,3 +146,4 @@ console.log("  caduca a los 7 DÍAS y habrá que repetir esto. subir.mjs te avis
 console.log("  a partir del quinto día.");
 console.log("  Para que deje de caducar, publica la app (necesita una URL de página");
 console.log("  principal y otra de política de privacidad).\n");
+}
