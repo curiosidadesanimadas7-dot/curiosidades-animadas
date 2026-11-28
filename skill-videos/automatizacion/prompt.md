@@ -89,6 +89,9 @@ Lo detalla la skill en los pasos 3 y 4; lo importante, resumido:
 - En `plan.md`, la columna **Tipo** (CON PERSONAJES / SOLO OBJETO) y la columna **Sonido**.
 - **Señales, iconos, flechas, cifras y gráficos van en 2D como pegatina** (capa `.pegatina`), no
   hechos con cajas 3D. Lo que hay que leer, entero en pantalla **también al final del acercamiento**.
+- **Todo se tiene que reconocer en 1 segundo sin sonido.** Nada de bultos y bolas genéricas: emoji
+  como pegatina si existe, forma característica si es 3D, y **etiqueta 2D** («PIEL», «BACTERIA»)
+  en todo lo microscópico o abstracto. Las etiquetas, enteras dentro de la pantalla.
 - **Revisa dos snapshots por plano (al empezar y justo antes del corte)** buscando cosas cortadas,
   tapadas, que se atraviesan o que flotan. Arréglalo antes del render.
 

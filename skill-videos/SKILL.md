@@ -104,6 +104,11 @@ Antes de escribir código, haz una tabla en `plan.md` con **una fila por plano: 
 - **Color: todo vivo, y lo importante MÁS vivo.** Nada de grises ni de escenas apagadas. El decorado, en colores vivos pero algo más suaves (azules, verdes, arenas), y **el protagonista o el objeto del que se habla, en un color chillón** que no se repite en el resto del plano (rosa chicle, rojo intenso, amarillo eléctrico). Que el ojo vaya solo a él.
 - **Rayos de luz** cuando haya una ventana, una rejilla o una puerta abierta: un cono o un prisma alargado, blanco-amarillento y muy transparente (`MeshBasicMaterial` con `transparent: true`, `opacity` 0,12-0,2, `depthWrite: false`), sin `mundo.marcar` (los rayos no llevan tinta). El motor no se toca.
 - **Qué va en 3D y qué en 2D (cambio del 28/11).** En 3D: personajes, sitios y objetos que la cámara recorre o que se mueven en el mundo. **En 2D, como pegatina encima del vídeo** (capa `.pegatina` de `index.html`): señales (prohibido, peligro, ✔/✘), iconos y símbolos (🍉 📱 💸 🔥), flechas que señalan, cifras grandes, **gráficos y comparaciones de datos**, mapas sencillos y logos genéricos. Una señal o un gráfico hecho con cajas 3D queda raro y la cámara lo corta. Pegatinas: un emoji (`<span class="emo">`) o un `<svg>` plano dibujado a mano con borde `#241726`; entran con un golpe y se balancean solas. Un gráfico de barras en SVG puede animar sus barras con GSAP.
+- **Todo se reconoce en 1 segundo y sin sonido (cambio del 28/11).** Un bulto morado con bolitas o una bola verde con un palo no dicen nada. Antes de construir algo con formas simples, pregúntate: «¿alguien que no oye la voz sabría qué es?». Si no:
+  - **Si existe como emoji, usa la pegatina** (🦠 bacteria, 🧪 líquido, 💊 pastilla, 🔋 batería, 🧠 cerebro, 🫁 pulmones, 🦷 diente, 🍉 sandía, 📱 móvil…), sola o encima del 3D.
+  - **Si es 3D, que tenga su forma característica** y no una bola genérica: una sandía con su corte rojo y pepitas, un móvil con su pantalla y su cámara, una célula con su núcleo visible. Pon un personaje o un objeto conocido al lado para que se entienda el tamaño.
+  - **Lo microscópico o abstracto** (moléculas, células, bacterias, fuerzas) **lleva SIEMPRE una etiqueta 2D** que diga qué es («PIEL», «BACTERIA», «FRICCIÓN»), con una flecha si hay varias cosas, y se llega a ello **desde algo reconocible** (el viaje dentro: primero la mano, luego la piel, luego la célula).
+  - Dos cosas que hay que distinguir no van del mismo color ni del mismo tamaño.
 - **Lo que hay que LEER no se puede salir del cuadro, ni al final del acercamiento.** Si un plano enseña un gráfico, una cifra, un cartel o un texto: `empuje` como mucho 3, encuadre con margen (todo dentro del 10-90 % del ancho) **también en el último fotograma del plano**, y mejor como pegatina 2D, que no se mueve con la cámara. Nada importante en las zonas que tapa YouTube: los 140 px de la derecha (botones) y por debajo de 1400 px (título y descripción).
 - **Encuadre vertical.** En planos medios y primeros planos, la parte de arriba de la cabeza va al 28–35 % de la altura. Así la cara queda por encima de los subtítulos.
 - **Palabras clave.** Una cada 5–8 s (de 8 a 12 en todo el vídeo), de 1 a 3 palabras, con la palabra que resume la frase en amarillo.
@@ -175,7 +180,7 @@ Pídele a Claude que monte el plan siguiendo la skill `hyperframes` y esta plant
    - no hay nada desenfocado salvo un barrido (si un deslizamiento sale borroso, va demasiado rápido: alarga `dur` o corta);
    - ningún texto tapa una cara.
    - **nada importante sale cortado o tapado**: ni el gráfico, ni la cifra, ni el cartel, ni la cara; ningún objeto atraviesa a otro ni a un personaje, y nadie flota ni se hunde en el suelo;
-   - lo que se nombra en ese momento **se ve entero y se entiende sin sonido**.
+   - lo que se nombra en ese momento **se ve entero y se reconoce sin sonido** (si dudas qué es, ponle etiqueta o cámbialo por pegatina), y las etiquetas no se salen por los bordes.
 
    Para verlo moviéndose mientras trabajas: `npx hyperframes preview`.
 
