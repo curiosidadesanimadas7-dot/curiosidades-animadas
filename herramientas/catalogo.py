@@ -1,7 +1,9 @@
-# Regenera modelos/CATALOGO.md (índice) y modelos/catalogo/<tema>.md:  python herramientas/catalogo.py skill-videos/modelos
+# Regenera modelos/CATALOGO.md (índice corto) y modelos/catalogo/<tema>.md (la lista de cada tema).
+#   python herramientas/catalogo.py skill-videos/modelos
+# Al añadir un pack nuevo: ponle descripción en D y métele en un tema de TEMAS.
 import os, sys, json, textwrap, collections
-import os, sys, textwrap
 M = sys.argv[1]
+
 D = {
  "food-kit": "Comida y bebida: fruta, hamburguesas, pizza, latas, tartas, utensilios de cocina.",
  "furniture-kit": "Muebles de casa: cocina (nevera, microondas, fregadero), salón, baño, dormitorio, lámparas, tele.",
@@ -51,27 +53,6 @@ D = {
  "modular-space-kit": "Interior de nave espacial modular: pasillos, salas, puertas.",
  "hexagon-kit": "Casillas hexagonales de juego de mesa o estrategia (VIDEOJUEGOS): terrenos, casas, árboles.",
 }
-import json, collections
-if "objetos" in packs:
-    packs.remove("objetos")
-    cat = json.load(open(os.path.join(M, "objetos", "_categorias.json"), encoding="utf-8"))
-    grupos = collections.defaultdict(list)
-    for n, cs in sorted(cat.items()):
-        prio = ["electronics", "tools", "food", "dishes", "office", "appliances", "lighting", "instrument", "books", "containers", "furniture", "seating", "table", "shelves", "decorative", "industrial", "props"]
-        c = next((x for x in prio if x in cs), cs[0] if cs else "props")
-        grupos[c].append(n)
-    total += len(cat)
-    txt = [f"## objetos ({len(cat)})\n\nObjetos REALES de Poly Haven (CC0): tienen su textura de foto, así que se reconocen al momento (una\nbombilla, un mando, un microscopio, una lupa, un reloj, una cámara…). Medidas reales en metros: usa `alto`\no `ancho` igualmente. Para lo cotidiano, mira aquí PRIMERO.\n"]
-    for c in sorted(grupos, key=lambda x: ES.get(x, x)):
-        txt.append(f"**{ES.get(c, c)}:** " + " ".join(grupos[c]) + "\n")
-    out.append("\n".join(txt))
-for p in packs:
-    n = sorted(f[:-4] for f in os.listdir(os.path.join(M, p)) if f.endswith('.glb'))
-    total += len(n)
-    out.append(f"## {p} ({len(n)})\n\n{D.get(p, '')}\n\n" + "\n".join(textwrap.wrap(" ".join(n), 100)) + "\n")
-open(os.path.join(M, "CATALOGO.md"), "w", encoding="utf-8", newline="\n").write("\n".join(out))
-print(len(packs), "packs", total, "modelos")
-
 
 TEMAS = {
  "espacio": ("Espacio", "cohetes, naves y sondas REALES de la NASA, astronautas, rover, bases en otros planetas, interior de naves",
