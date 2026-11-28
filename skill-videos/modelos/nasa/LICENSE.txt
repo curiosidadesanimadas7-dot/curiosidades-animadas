@@ -1,0 +1,3 @@
+Modelos de NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources). Material de la NASA:
+en general no tiene copyright y se puede usar libremente, también en vídeos. No se pueden usar
+los logotipos de la NASA ni dar a entender que la NASA respalda el canal.

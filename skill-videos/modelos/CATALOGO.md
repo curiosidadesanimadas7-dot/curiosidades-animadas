@@ -53,6 +53,106 @@ o `ancho` igualmente. Para lo cotidiano, mira aquí PRIMERO.
 
 **weapons:** stick_grenade
 
+## brick-kit (296)
+
+Piezas tipo bloques de construcción de juguete, de colores (sin marca).
+
+bevel-hq-brick-1x1 bevel-hq-brick-1x1-round bevel-hq-brick-1x2 bevel-hq-brick-1x4 bevel-hq-brick-1x6
+bevel-hq-brick-1x8 bevel-hq-brick-2x2 bevel-hq-brick-2x4 bevel-hq-brick-2x6 bevel-hq-brick-2x8
+bevel-hq-brick-corner bevel-hq-brick-slope-1x2 bevel-hq-brick-slope-2x2 bevel-hq-brick-slope-2x3
+bevel-hq-brick-slope-2x4 bevel-hq-brick-slope-3x1 bevel-hq-brick-slope-3x2 bevel-hq-brick-slope-
+corner-inside-2x2 bevel-hq-brick-slope-corner-inside-inverted-2x2 bevel-hq-brick-slope-corner-
+outside-2x2 bevel-hq-brick-slope-corner-outside-inverted-2x2 bevel-hq-brick-slope-inverted-1x2
+bevel-hq-brick-slope-inverted-2x2 bevel-hq-plate-1x1 bevel-hq-plate-1x1-round bevel-hq-plate-1x2
+bevel-hq-plate-1x4 bevel-hq-plate-1x6 bevel-hq-plate-1x8 bevel-hq-plate-2x2 bevel-hq-plate-2x4
+bevel-hq-plate-2x6 bevel-hq-plate-2x8 bevel-hq-plate-4x4 bevel-hq-plate-4x6 bevel-hq-plate-4x8
+bevel-hq-plate-corner bevel-lq-brick-1x1 bevel-lq-brick-1x1-round bevel-lq-brick-1x2 bevel-lq-
+brick-1x4 bevel-lq-brick-1x6 bevel-lq-brick-1x8 bevel-lq-brick-2x2 bevel-lq-brick-2x4 bevel-lq-
+brick-2x6 bevel-lq-brick-2x8 bevel-lq-brick-corner bevel-lq-brick-slope-1x2 bevel-lq-brick-slope-2x2
+bevel-lq-brick-slope-2x3 bevel-lq-brick-slope-2x4 bevel-lq-brick-slope-3x1 bevel-lq-brick-slope-3x2
+bevel-lq-brick-slope-corner-inside-2x2 bevel-lq-brick-slope-corner-inside-inverted-2x2 bevel-lq-
+brick-slope-corner-outside-2x2 bevel-lq-brick-slope-corner-outside-inverted-2x2 bevel-lq-brick-
+slope-inverted-1x2 bevel-lq-brick-slope-inverted-2x2 bevel-lq-plate-1x1 bevel-lq-plate-1x1-round
+bevel-lq-plate-1x2 bevel-lq-plate-1x4 bevel-lq-plate-1x6 bevel-lq-plate-1x8 bevel-lq-plate-2x2
+bevel-lq-plate-2x4 bevel-lq-plate-2x6 bevel-lq-plate-2x8 bevel-lq-plate-4x4 bevel-lq-plate-4x6
+bevel-lq-plate-4x8 bevel-lq-plate-corner none-hq-brick-1x1 none-hq-brick-1x1-round none-hq-brick-1x2
+none-hq-brick-1x4 none-hq-brick-1x6 none-hq-brick-1x8 none-hq-brick-2x2 none-hq-brick-2x4 none-hq-
+brick-2x6 none-hq-brick-2x8 none-hq-brick-corner none-hq-brick-slope-1x2 none-hq-brick-slope-2x2
+none-hq-brick-slope-2x3 none-hq-brick-slope-2x4 none-hq-brick-slope-3x1 none-hq-brick-slope-3x2
+none-hq-brick-slope-corner-inside-2x2 none-hq-brick-slope-corner-inside-inverted-2x2 none-hq-brick-
+slope-corner-outside-2x2 none-hq-brick-slope-corner-outside-inverted-2x2 none-hq-brick-slope-
+inverted-1x2 none-hq-brick-slope-inverted-2x2 none-hq-plate-1x1 none-hq-plate-1x1-round none-hq-
+plate-1x2 none-hq-plate-1x4 none-hq-plate-1x6 none-hq-plate-1x8 none-hq-plate-2x2 none-hq-plate-2x4
+none-hq-plate-2x6 none-hq-plate-2x8 none-hq-plate-4x4 none-hq-plate-4x6 none-hq-plate-4x8 none-hq-
+plate-corner none-lq-brick-1x1 none-lq-brick-1x1-round none-lq-brick-1x2 none-lq-brick-1x4 none-lq-
+brick-1x6 none-lq-brick-1x8 none-lq-brick-2x2 none-lq-brick-2x4 none-lq-brick-2x6 none-lq-brick-2x8
+none-lq-brick-corner none-lq-brick-slope-1x2 none-lq-brick-slope-2x2 none-lq-brick-slope-2x3 none-
+lq-brick-slope-2x4 none-lq-brick-slope-3x1 none-lq-brick-slope-3x2 none-lq-brick-slope-corner-
+inside-2x2 none-lq-brick-slope-corner-inside-inverted-2x2 none-lq-brick-slope-corner-outside-2x2
+none-lq-brick-slope-corner-outside-inverted-2x2 none-lq-brick-slope-inverted-1x2 none-lq-brick-
+slope-inverted-2x2 none-lq-plate-1x1 none-lq-plate-1x1-round none-lq-plate-1x2 none-lq-plate-1x4
+none-lq-plate-1x6 none-lq-plate-1x8 none-lq-plate-2x2 none-lq-plate-2x4 none-lq-plate-2x6 none-lq-
+plate-2x8 none-lq-plate-4x4 none-lq-plate-4x6 none-lq-plate-4x8 none-lq-plate-corner round-hq-
+brick-1x1 round-hq-brick-1x1-round round-hq-brick-1x2 round-hq-brick-1x4 round-hq-brick-1x6 round-
+hq-brick-1x8 round-hq-brick-2x2 round-hq-brick-2x4 round-hq-brick-2x6 round-hq-brick-2x8 round-hq-
+brick-corner round-hq-brick-slope-1x2 round-hq-brick-slope-2x2 round-hq-brick-slope-2x3 round-hq-
+brick-slope-2x4 round-hq-brick-slope-3x1 round-hq-brick-slope-3x2 round-hq-brick-slope-corner-
+inside-2x2 round-hq-brick-slope-corner-inside-inverted-2x2 round-hq-brick-slope-corner-outside-2x2
+round-hq-brick-slope-corner-outside-inverted-2x2 round-hq-brick-slope-inverted-1x2 round-hq-brick-
+slope-inverted-2x2 round-hq-plate-1x1 round-hq-plate-1x1-round round-hq-plate-1x2 round-hq-plate-1x4
+round-hq-plate-1x6 round-hq-plate-1x8 round-hq-plate-2x2 round-hq-plate-2x4 round-hq-plate-2x6
+round-hq-plate-2x8 round-hq-plate-4x4 round-hq-plate-4x6 round-hq-plate-4x8 round-hq-plate-corner
+round-lq-brick-1x1 round-lq-brick-1x1-round round-lq-brick-1x2 round-lq-brick-1x4 round-lq-brick-1x6
+round-lq-brick-1x8 round-lq-brick-2x2 round-lq-brick-2x4 round-lq-brick-2x6 round-lq-brick-2x8
+round-lq-brick-corner round-lq-brick-slope-1x2 round-lq-brick-slope-2x2 round-lq-brick-slope-2x3
+round-lq-brick-slope-2x4 round-lq-brick-slope-3x1 round-lq-brick-slope-3x2 round-lq-brick-slope-
+corner-inside-2x2 round-lq-brick-slope-corner-inside-inverted-2x2 round-lq-brick-slope-corner-
+outside-2x2 round-lq-brick-slope-corner-outside-inverted-2x2 round-lq-brick-slope-inverted-1x2
+round-lq-brick-slope-inverted-2x2 round-lq-plate-1x1 round-lq-plate-1x1-round round-lq-plate-1x2
+round-lq-plate-1x4 round-lq-plate-1x6 round-lq-plate-1x8 round-lq-plate-2x2 round-lq-plate-2x4
+round-lq-plate-2x6 round-lq-plate-2x8 round-lq-plate-4x4 round-lq-plate-4x6 round-lq-plate-4x8
+round-lq-plate-corner square-hq-brick-1x1 square-hq-brick-1x1-round square-hq-brick-1x2 square-hq-
+brick-1x4 square-hq-brick-1x6 square-hq-brick-1x8 square-hq-brick-2x2 square-hq-brick-2x4 square-hq-
+brick-2x6 square-hq-brick-2x8 square-hq-brick-corner square-hq-brick-slope-1x2 square-hq-brick-
+slope-2x2 square-hq-brick-slope-2x3 square-hq-brick-slope-2x4 square-hq-brick-slope-3x1 square-hq-
+brick-slope-3x2 square-hq-brick-slope-corner-inside-2x2 square-hq-brick-slope-corner-inside-
+inverted-2x2 square-hq-brick-slope-corner-outside-2x2 square-hq-brick-slope-corner-outside-
+inverted-2x2 square-hq-brick-slope-inverted-1x2 square-hq-brick-slope-inverted-2x2 square-hq-
+plate-1x1 square-hq-plate-1x1-round square-hq-plate-1x2 square-hq-plate-1x4 square-hq-plate-1x6
+square-hq-plate-1x8 square-hq-plate-2x2 square-hq-plate-2x4 square-hq-plate-2x6 square-hq-plate-2x8
+square-hq-plate-4x4 square-hq-plate-4x6 square-hq-plate-4x8 square-hq-plate-corner square-lq-
+brick-1x1 square-lq-brick-1x1-round square-lq-brick-1x2 square-lq-brick-1x4 square-lq-brick-1x6
+square-lq-brick-1x8 square-lq-brick-2x2 square-lq-brick-2x4 square-lq-brick-2x6 square-lq-brick-2x8
+square-lq-brick-corner square-lq-brick-slope-1x2 square-lq-brick-slope-2x2 square-lq-brick-slope-2x3
+square-lq-brick-slope-2x4 square-lq-brick-slope-3x1 square-lq-brick-slope-3x2 square-lq-brick-slope-
+corner-inside-2x2 square-lq-brick-slope-corner-inside-inverted-2x2 square-lq-brick-slope-corner-
+outside-2x2 square-lq-brick-slope-corner-outside-inverted-2x2 square-lq-brick-slope-inverted-1x2
+square-lq-brick-slope-inverted-2x2 square-lq-plate-1x1 square-lq-plate-1x1-round square-lq-plate-1x2
+square-lq-plate-1x4 square-lq-plate-1x6 square-lq-plate-1x8 square-lq-plate-2x2 square-lq-plate-2x4
+square-lq-plate-2x6 square-lq-plate-2x8 square-lq-plate-4x4 square-lq-plate-4x6 square-lq-plate-4x8
+square-lq-plate-corner
+
+## building-kit (79)
+
+Piezas para levantar edificios: paredes, ventanas, tejados, escaleras.
+
+barricade-doorway-a barricade-doorway-b barricade-doorway-c barricade-window-a barricade-window-b
+barricade-window-c border border-corner border-corner-diagonal border-corner-round border-corner-
+small border-high border-high-corner border-high-corner-diagonal border-high-corner-round border-
+high-corner-small column column-thin column-wide detail-pipe door-rotate-round-a door-rotate-round-b
+door-rotate-round-c door-rotate-round-d door-rotate-square-a door-rotate-square-b door-rotate-
+square-c door-rotate-square-d floor floor-corner-diagonal floor-corner-round floor-half floor-
+quarter gutter-vertical gutter-vertical-bottom gutter-vertical-short gutter-vertical-top gutter-
+vertical-wall plating plating-detailed plating-detailed-wide plating-wide roof-flat-center roof-
+flat-corner roof-flat-corner-inner roof-flat-patch roof-flat-patch-large roof-flat-side roof-flat-
+square stairs-center stairs-center-short stairs-closed stairs-closed-short stairs-open stairs-open-
+short stairs-sides stairs-sides-short wall wall-corner wall-corner-column wall-corner-column-bottom
+wall-corner-column-small wall-corner-column-small-bottom wall-corner-diagonal wall-corner-round
+wall-doorway-round wall-doorway-square wall-doorway-wide-round wall-doorway-wide-square wall-half
+wall-low wall-window-round wall-window-round-detailed wall-window-square wall-window-square-detailed
+wall-window-wide-round wall-window-wide-round-detailed wall-window-wide-square wall-window-wide-
+square-detailed
+
 ## car-kit (50)
 
 Coches y vehículos de calle: turismo, taxi, policía, ambulancia, bomberos, camiones, tractores.
@@ -344,6 +444,22 @@ obelisk pillar-small pillar-square pine pine-crooked pine-fall pine-fall-crooked
 carved pumpkin-tall pumpkin-tall-carved road rocks rocks-tall shovel shovel-dirt stone-wall stone-
 wall-column stone-wall-curve stone-wall-damaged trunk trunk-long urn-round urn-square
 
+## hexagon-kit (72)
+
+Casillas hexagonales de juego de mesa o estrategia (VIDEOJUEGOS): terrenos, casas, árboles.
+
+bridge building-archery building-cabin building-castle building-dock building-farm building-house
+building-market building-mill building-mine building-port building-sheep building-smelter building-
+tower building-village building-wall building-walls building-watermill building-wizard-tower dirt
+dirt-lumber grass grass-forest grass-hill path-corner path-corner-sharp path-crossing path-end path-
+intersectionA path-intersectionB path-intersectionC path-intersectionD path-intersectionE path-
+intersectionF path-intersectionG path-intersectionH path-square path-square-end path-start path-
+straight river-corner river-corner-sharp river-crossing river-end river-intersectionA river-
+intersectionB river-intersectionC river-intersectionD river-intersectionE river-intersectionF river-
+intersectionG river-intersectionH river-start river-straight sand sand-desert sand-rocks stone
+stone-hill stone-mountain stone-rocks unit-house unit-mansion unit-mill unit-ship unit-ship-large
+unit-tower unit-tree unit-wall-tower water water-island water-rocks
+
 ## holiday-kit (99)
 
 Navidad e invierno: cabañas de madera con nieve, regalos, bastones de caramelo, árbol, muñeco de jengibre.
@@ -365,6 +481,176 @@ short train-wagon-logs train-wagon-short trainset-rail-bend trainset-rail-corner
 detailed-bend trainset-rail-detailed-corner trainset-rail-detailed-straight trainset-rail-straight
 tree tree-decorated tree-decorated-snow tree-snow-a tree-snow-b tree-snow-c wreath wreath-decorated
 
+## kaykit-base-espacial (57)
+
+Base en otro planeta (KayKit): módulos, cúpulas, paneles solares, antenas, rovers.
+
+basemodule-a basemodule-b basemodule-c basemodule-d basemodule-e basemodule-garage cargo-a cargo-a-
+packed cargo-a-stacked cargo-b cargo-b-packed cargo-b-stacked cargodepot-a cargodepot-b cargodepot-c
+containers-a containers-b containers-c containers-d drill-structure lander-a lander-b lander-base
+landingpad-large landingpad-small lights rock-a rock-b rocks-a rocks-b roofmodule-base roofmodule-
+cargo-a roofmodule-cargo-b roofmodule-cargo-c roofmodule-solarpanels solarpanel spacetruck
+spacetruck-large spacetruck-trailer structure-low structure-tall terrain-low terrain-low-curved
+terrain-mining terrain-slope terrain-slope-inner-corner terrain-slope-outer-corner terrain-tall
+terrain-tall-curved tunnel-diagonal-long-a tunnel-diagonal-long-b tunnel-diagonal-short-a tunnel-
+diagonal-short-b tunnel-straight-a tunnel-straight-b windturbine-low windturbine-tall
+
+## kaykit-ciudad (41)
+
+Ciudad (KayKit): edificios, carreteras, coches, árboles, farolas, de colores vivos.
+
+base bench box-a box-b building-a building-a-withoutbase building-b building-b-withoutbase
+building-c building-c-withoutbase building-d building-d-withoutbase building-e building-e-
+withoutbase building-f building-f-withoutbase building-g building-g-withoutbase building-h building-
+h-withoutbase bush car-hatchback car-police car-sedan car-stationwagon car-taxi dumpster firehydrant
+road-corner road-corner-curved road-junction road-straight road-straight-crossing road-tsplit
+streetlight trafficlight-a trafficlight-b trafficlight-c trash-a trash-b watertower
+
+## kaykit-halloween (63)
+
+Halloween y miedo (KayKit): calabazas, tumbas, velas, calderos, fantasmas, árboles muertos.
+
+arch arch-gate bench bench-decorated bone-a bone-b bone-c candle candle-melted candle-thin candle-
+triple coffin coffin-decorated crypt fence fence-broken fence-gate fence-pillar fence-pillar-broken
+fence-seperate fence-seperate-broken floor-dirt floor-dirt-grave floor-dirt-small grave-a grave-a-
+destroyed grave-b gravemarker-a gravemarker-b gravestone lantern-hanging lantern-standing path-a
+path-b path-c path-d pillar plaque plaque-candles post post-lantern post-skull pumpkin-orange
+pumpkin-orange-jackolantern pumpkin-orange-small pumpkin-yellow pumpkin-yellow-jackolantern pumpkin-
+yellow-small ribcage shrine shrine-candles skull skull-candle tree-dead-large tree-dead-large-
+decorated tree-dead-medium tree-dead-small tree-pine-orange-large tree-pine-orange-medium tree-pine-
+orange-small tree-pine-yellow-large tree-pine-yellow-medium tree-pine-yellow-small
+
+## kaykit-mazmorra (203)
+
+Mazmorra y fantasía (KayKit): muros, puertas, cofres, barriles, antorchas, armas medievales.
+
+banner-blue-gltf banner-brown-gltf banner-green-gltf banner-patterna-blue-gltf banner-patterna-
+brown-gltf banner-patterna-green-gltf banner-patterna-red-gltf banner-patterna-white-gltf banner-
+patterna-yellow-gltf banner-patternb-blue-gltf banner-patternb-brown-gltf banner-patternb-green-gltf
+banner-patternb-red-gltf banner-patternb-white-gltf banner-patternb-yellow-gltf banner-patternc-
+blue-gltf banner-patternc-brown-gltf banner-patternc-green-gltf banner-patternc-red-gltf banner-
+patternc-white-gltf banner-patternc-yellow-gltf banner-red-gltf banner-shield-blue-gltf banner-
+shield-brown-gltf banner-shield-green-gltf banner-shield-red-gltf banner-shield-white-gltf banner-
+shield-yellow-gltf banner-thin-blue-gltf banner-thin-brown-gltf banner-thin-green-gltf banner-thin-
+red-gltf banner-thin-white-gltf banner-thin-yellow-gltf banner-triple-blue-gltf banner-triple-brown-
+gltf banner-triple-green-gltf banner-triple-red-gltf banner-triple-white-gltf banner-triple-yellow-
+gltf banner-white-gltf banner-yellow-gltf barrel-large-decorated-gltf barrel-large-gltf barrel-
+small-gltf barrel-small-stack-gltf barrier-colum-half-gltf barrier-column-gltf barrier-corner-gltf
+barrier-gltf barrier-half-gltf bed-decorated-gltf bed-floor-gltf bed-frame-gltf bottle-a-brown-gltf
+bottle-a-green-gltf bottle-a-labeled-brown-gltf bottle-a-labeled-green-gltf bottle-b-brown-gltf
+bottle-b-green-gltf bottle-c-brown-gltf bottle-c-green-gltf box-large-gltf box-small-decorated-gltf
+box-small-gltf box-stacked-gltf candle-gltf candle-lit-gltf candle-melted-gltf candle-thin-gltf
+candle-thin-lit-gltf candle-triple-gltf chair-gltf chest chest-gold coin-gltf coin-stack-large-gltf
+coin-stack-medium-gltf coin-stack-small-gltf column-gltf crates-stacked-gltf floor-dirt-large-gltf
+floor-dirt-large-rocky-gltf floor-dirt-small-a-gltf floor-dirt-small-b-gltf floor-dirt-small-c-gltf
+floor-dirt-small-corner-gltf floor-dirt-small-d-gltf floor-dirt-small-weeds-gltf floor-foundation-
+allsides-gltf floor-foundation-corner-gltf floor-foundation-diagonal-corner-gltf floor-foundation-
+front-and-back-gltf floor-foundation-front-and-sides-gltf floor-foundation-front-gltf floor-tile-
+big-grate-gltf floor-tile-big-grate-open-gltf floor-tile-big-spikes floor-tile-extralarge-grates-
+gltf floor-tile-extralarge-grates-open-gltf floor-tile-grate-gltf floor-tile-grate-open-gltf floor-
+tile-large-gltf floor-tile-large-rocks-gltf floor-tile-small-broken-a-gltf floor-tile-small-broken-
+b-gltf floor-tile-small-corner-gltf floor-tile-small-decorated-gltf floor-tile-small-gltf floor-
+tile-small-weeds-a-gltf floor-tile-small-weeds-b-gltf floor-wood-large-dark-gltf floor-wood-large-
+gltf floor-wood-small-dark-gltf floor-wood-small-gltf keg-decorated-gltf keg-gltf key-gltf keyring-
+gltf keyring-hanging-gltf pillar-decorated-gltf pillar-gltf plate-food-a-gltf plate-food-b-gltf
+plate-gltf plate-small-gltf plate-stack-gltf rubble-half-gltf rubble-large-gltf shelf-large-gltf
+shelf-small-candles-gltf shelf-small-gltf shelves-gltf stairs-gltf stairs-narrow-gltf stairs-wall-
+left-gltf stairs-wall-right-gltf stairs-walled-gltf stairs-wide-gltf stairs-wood-decorated-gltf
+stairs-wood-gltf stool-gltf sword-shield-broken-gltf sword-shield-gltf sword-shield-gold-gltf table-
+long-broken-gltf table-long-decorated-a-gltf table-long-decorated-c-gltf table-long-gltf table-long-
+tablecloth-decorated-a-gltf table-long-tablecloth-gltf table-medium-broken-gltf table-medium-
+decorated-a-gltf table-medium-gltf table-medium-tablecloth-decorated-b-gltf table-medium-tablecloth-
+gltf table-small-decorated-a-gltf table-small-decorated-b-gltf table-small-gltf torch-gltf torch-
+lit-gltf torch-mounted-gltf trunk-large-a-gltf trunk-large-b-gltf trunk-large-c-gltf trunk-medium-a-
+gltf trunk-medium-b-gltf trunk-medium-c-gltf trunk-small-a-gltf trunk-small-b-gltf trunk-small-c-
+gltf wall-arched-gltf wall-archedwindow-gated-gltf wall-archedwindow-gated-scaffold-gltf wall-
+archedwindow-open-gltf wall-broken-gltf wall-corner-gated-gltf wall-corner-gltf wall-corner-
+scaffold-gltf wall-corner-small-gltf wall-cracked-gltf wall-crossing-gltf wall-doorway wall-doorway-
+scaffold wall-doorway-sides-gltf wall-doorway-tsplit-gltf wall-endcap-gltf wall-gated-gltf wall-gltf
+wall-half-endcap-gltf wall-half-endcap-sloped-gltf wall-half-gltf wall-open-scaffold-gltf wall-
+pillar-gltf wall-scaffold-gltf wall-shelves-gltf wall-sloped-gltf wall-tsplit-gltf wall-tsplit-
+sloped-gltf wall-window-closed-gltf wall-window-closed-scaffold-gltf wall-window-open-gltf wall-
+window-open-scaffold-gltf
+
+## kaykit-muebles (53)
+
+Muebles de casa (KayKit): sofás, camas, mesas, estanterías, lámparas, plantas.
+
+armchair armchair-pillows bed-double-a bed-double-b bed-single-a bed-single-b book-set book-single
+cabinet-medium cabinet-medium-decorated cabinet-small cabinet-small-decorated cactus-medium-a
+cactus-medium-b cactus-small-a cactus-small-b chair-a chair-a-wood chair-b chair-b-wood chair-c
+chair-stool chair-stool-wood couch couch-pillows lamp-standing lamp-table pictureframe-large-a
+pictureframe-large-b pictureframe-medium pictureframe-small-a pictureframe-small-b pictureframe-
+small-c pictureframe-standing-a pictureframe-standing-b pillow-a pillow-b rug-oval-a rug-oval-b rug-
+rectangle-a rug-rectangle-b rug-rectangle-stripes-a rug-rectangle-stripes-b shelf-a-big shelf-a-
+small shelf-b-large shelf-b-large-decorated shelf-b-small shelf-b-small-decorated table-low table-
+medium table-medium-long table-small
+
+## kaykit-restaurante (144)
+
+Restaurante y cocina (KayKit): comida, platos, ollas, sartenes, utensilios, mesas de restaurante.
+
+bowl bowl-dirty bowl-small chair-a chair-b chair-stool crate crate-buns crate-carrots crate-cheese
+crate-ham crate-lettuce crate-lid crate-onions crate-potatoes crate-steak crate-tomatoes
+cuttingboard dishrack dishrack-plates door-a door-b extractorhood floor-kitchen floor-kitchen-small
+food-burger food-dinner food-ingredient-bun food-ingredient-bun-bottom food-ingredient-bun-top food-
+ingredient-burger-cooked food-ingredient-burger-trash food-ingredient-burger-uncooked food-
+ingredient-carrot food-ingredient-carrot-chopped food-ingredient-carrot-pieces food-ingredient-
+cheese food-ingredient-cheese-chopped food-ingredient-cheese-slice food-ingredient-ham food-
+ingredient-ham-cooked food-ingredient-ham-trash food-ingredient-lettuce food-ingredient-lettuce-
+chopped food-ingredient-lettuce-slice food-ingredient-onion food-ingredient-onion-chopped food-
+ingredient-onion-rings food-ingredient-potato food-ingredient-potato-chopped food-ingredient-potato-
+mashed food-ingredient-steak food-ingredient-steak-pieces food-ingredient-tomato food-ingredient-
+tomato-slice food-ingredient-tomato-slices food-ingredient-vegetableburger-cooked food-ingredient-
+vegetableburger-uncooked food-stew food-vegetableburger fridge-a fridge-a-decorated fridge-b jar-a-
+large jar-a-medium jar-a-small jar-b-large jar-b-medium jar-b-small jar-c-large jar-c-medium jar-c-
+small jar-d-large jar-d-medium jar-d-small ketchup kitchencabinet kitchencabinet-corner
+kitchencabinet-corner-half kitchencabinet-half kitchencounter-innercorner kitchencounter-
+innercorner-backsplash kitchencounter-outercorner kitchencounter-outercorner-backsplash
+kitchencounter-sink kitchencounter-sink-backsplash kitchencounter-straight-a kitchencounter-
+straight-a-backsplash kitchencounter-straight-a-decorated kitchencounter-straight-b kitchencounter-
+straight-b-backsplash kitchencounter-straight-decorated kitchentable-a kitchentable-a-large
+kitchentable-a-large-decorated kitchentable-b kitchentable-b-large kitchentable-sink kitchentable-
+sink-large kitchentable-sink-large-decorated knife lid-a lid-b lid-large menu mustard oven pan-006
+pan-a pan-b papertowel pillar-a pillar-b plate plate-dirty plate-small pot-a pot-a-stew pot-b pot-b-
+stew pot-large shelf-papertowel shelf-papertowel-decorated stew-bowl stew-pot stove-multi stove-
+multi-countertop stove-multi-decorated stove-single stove-single-countertop table-round-a table-
+round-a-decorated table-round-a-small table-round-a-small-decorated table-round-b towelrail wall
+wall-decorated wall-doorway wall-half wall-orderwindow wall-orderwindow-decorated wall-window-closed
+wall-window-open
+
+## marble-kit (162)
+
+Circuito de canicas: rampas, tubos, embudos, canicas.
+
+banner banner-double banner-double-high banner-hanging banner-hanging-double banner-hanging-double-
+high banner-hanging-high banner-high bend bend-large bend-medium bend-solid-large bend-solid-medium
+bump-a bump-b bump-c bump-d bump-solid-a bump-solid-b bump-solid-c bump-solid-d corner corner-solid
+cross curve curve-large curve-solid curve-solid-large curve-wide curve-wide-large curve-wide-medium
+curve-wide-solid-large curve-wide-solid-medium end-hole-rounded end-hole-square end-rounded end-
+square fan-four fan-simple-four fan-simple-two fan-standing-four fan-standing-two fan-two funnel
+funnel-long helix-half-left helix-half-right helix-large-half-left helix-large-half-right helix-
+large-left helix-large-quarter-left helix-large-quarter-right helix-large-right helix-left helix-
+quarter-left helix-quarter-right helix-right marble-center-butterfly-high marble-center-butterfly-
+low marble-center-high marble-center-low marble-high marble-low ramp-end-a ramp-end-b ramp-end-c
+ramp-end-d ramp-end-solid-a ramp-end-solid-b ramp-end-solid-c ramp-end-solid-d ramp-long-a ramp-
+long-b ramp-long-c ramp-long-d ramp-long-solid-a ramp-long-solid-b ramp-long-solid-c ramp-long-
+solid-d ramp-start-a ramp-start-b ramp-start-c ramp-start-d ramp-start-solid-a ramp-start-solid-b
+ramp-start-solid-c ramp-start-solid-d s-curve-left s-curve-left-large s-curve-right s-curve-right-
+large s-curve-short-left-a s-curve-short-left-b s-curve-short-left-c slant-a slant-b slant-c slant-d
+slant-long-a slant-long-b slant-long-c slant-long-d slant-solid-a slant-solid-b slant-solid-c slant-
+solid-d slant-solid-long-a slant-solid-long-b slant-solid-long-c slant-solid-long-d split split-
+double split-double-sides split-double-sides-solid split-double-solid split-large-left split-large-
+right split-large-solid-left split-large-solid-right split-left split-right split-solid-left split-
+solid-right straight straight-hole straight-wide straight-wide-hole support-color-four-bottom
+support-color-four-middle support-color-four-top support-color-four-top-double support-color-single-
+bottom support-color-single-middle support-color-single-top support-color-single-top-double support-
+color-two-bottom support-color-two-middle support-color-two-top support-color-two-top-double
+support-four-bottom support-four-middle support-four-top support-four-top-double support-single-
+bottom support-single-middle support-single-top support-single-top-double support-two-bottom
+support-two-middle support-two-top support-two-top-double tree tree-large tree-tall tree-tall-large
+tunnel wave-a wave-b wave-c wave-solid-a wave-solid-b wave-solid-c
+
 ## mini-arcade (20)
 
 Recreativas (vídeos de VIDEOJUEGOS): máquinas arcade, pinball, gancho de peluches, air hockey, máquina de baile.
@@ -372,6 +658,14 @@ Recreativas (vídeos de VIDEOJUEGOS): máquinas arcade, pinball, gancho de peluc
 air-hockey arcade-machine basketball-game cash-register character-employee character-gamer claw-
 machine column dance-machine floor gambling-machine pinball prize-wheel prizes ticket-machine
 vending-machine wall wall-corner wall-door-rotate wall-window
+
+## mini-arena (22)
+
+Arena de combate pequeña (VIDEOJUEGOS): suelos, muros, obstáculos.
+
+banner block border-corner border-straight bricks character-soldier column column-damaged floor
+floor-detail stairs stairs-corner stairs-corner-inner statue tree trophy wall wall-corner wall-gate
+weapon-rack weapon-spear weapon-sword
 
 ## mini-dungeon (30)
 
@@ -397,6 +691,114 @@ bottle-return cash-register cash-register-self character-employee clothing-rack 
 column display-bread display-cans display-flowers display-fruit display-small fence fence-door-
 rotate floor floor-wood freezer freezers-standing gacha-machine hand-truck mannequin shelf-bags
 shelf-boxes shelf-end shopping-basket shopping-cart wall wall-corner wall-door-rotate wall-window
+
+## mini-skate (42)
+
+Skate park: rampas, barandillas, monopatines.
+
+bench benches bowl-corner-inner bowl-corner-inner-low bowl-corner-outer bowl-corner-outer-low bowl-
+platform bowl-side bowl-side-low character-skate-boy character-skate-girl fence floor-concrete
+floor-wood half-pipe half-pipe-low obstacle-box obstacle-box-grind obstacle-corner obstacle-end
+obstacle-middle obstacle-middle-rail pallet plank rail-curve rail-high rail-high-curve rail-low
+rail-low-end rail-slope rail-slope-smooth ramp ramp-rail scooter skateboard slope-smooth steps
+steps-rail structure-platform structure-wood structure-wood-platform vehicle
+
+## minigolf-kit (126)
+
+Minigolf: hoyos, obstáculos, bolas, palos.
+
+ball-blue ball-green ball-red block block-borders bump bump-down bump-down-walls bump-walls castle
+club-blue club-green club-red corner crest end flag-blue flag-green flag-large-blue flag-large-green
+flag-large-red flag-red gap hill-corner hill-round hill-square hole-open hole-round hole-square
+inner-corner narrow-block narrow-round narrow-square obstacle-block obstacle-diamond obstacle-
+triangle open ramp ramp-high ramp-large ramp-large-side ramp-low ramp-medium ramp-sharp ramp-side
+ramp-square round-corner-a round-corner-b round-corner-c round-large-corner round-large-corner-open
+side skew-corner skew-large-corner skew-large-corner-open spline-concave spline-concave-cap-back
+spline-concave-cap-front spline-concave-corner-large spline-concave-corner-large-ramp spline-
+concave-corner-small spline-concave-corner-small-ramp spline-concave-curve spline-concave-looping
+spline-concave-straight spline-concave-straight-bend spline-concave-straight-bend-large spline-
+concave-straight-bump-down spline-concave-straight-bump-up spline-concave-straight-hill-beginning
+spline-concave-straight-hill-complete spline-concave-straight-hill-complete-half spline-concave-
+straight-hill-end spline-concave-straight-skew-left spline-concave-straight-skew-left-side spline-
+concave-straight-skew-right spline-concave-straight-skew-right-side spline-default spline-default-
+cap-back spline-default-cap-front spline-default-corner-large spline-default-corner-large-ramp
+spline-default-corner-small spline-default-corner-small-ramp spline-default-curve spline-default-
+looping spline-default-straight spline-default-straight-bend spline-default-straight-bend-large
+spline-default-straight-bump-down spline-default-straight-bump-up spline-default-straight-hill-
+beginning spline-default-straight-hill-complete spline-default-straight-hill-complete-half spline-
+default-straight-hill-end spline-default-straight-skew-left spline-default-straight-skew-left-side
+spline-default-straight-skew-right spline-default-straight-skew-right-side split split-start split-t
+split-walls-to-open square-corner-a start straight structure-gate structure-gate-building structure-
+gate-wide structure-gates structure-windmill support support-bottom support-low support-low-bottom
+supports supports-bottom supports-low supports-low-bottom tunnel-double tunnel-narrow tunnel-wide
+wall-left wall-right walls-to-open windmill
+
+## modular-buildings (108)
+
+Fachadas modulares de edificios de ciudad.
+
+building-block building-corner building-corner-bottom building-corner-top building-corner-window
+building-corner-window-middle building-corner-window-narrow building-corner-window-sill building-
+corner-window-top-round building-corner-window-top-square building-door building-door-window
+building-door-window-narrow building-edges-door building-sample-house-a building-sample-house-b
+building-sample-house-c building-sample-tower-a building-sample-tower-b building-sample-tower-c
+building-sample-tower-d building-steps-narrow building-steps-narrow-windows building-steps-narrow-
+windows-round building-steps-wide building-window building-window-awnings building-window-balcony
+building-window-door-window building-window-door-window-round building-window-large building-window-
+large-left building-window-large-middle building-window-large-right building-window-left building-
+window-left-sill building-window-right building-window-right-sill building-window-sill building-
+window-wide building-window-wide-sill building-windows building-windows-high-middle building-
+windows-high-top-round building-windows-high-top-square building-windows-round building-windows-
+sills building-windows-sills-round detail-ac-a detail-ac-b door-brown door-brown-glass door-brown-
+window door-white door-white-glass door-white-window roof-flat-awning-a roof-flat-awning-b roof-
+flat-awning-c roof-flat-border-center roof-flat-border-center-corner roof-flat-border-corner roof-
+flat-border-corner-slanted roof-flat-border-corner-slanted-passage roof-flat-border-end roof-flat-
+border-side roof-flat-border-straight roof-flat-center roof-flat-corner roof-flat-corner-high roof-
+flat-detail-a roof-flat-detail-b roof-flat-detail-c roof-flat-detail-d roof-flat-top roof-gable
+roof-gable-corner roof-gable-end roof-slanted roof-slanted-corner-a roof-slanted-corner-b roof-
+slanted-corner-c roof-slanted-corner-inner roof-slanted-detail roof-slanted-flat roof-slanted-window
+window-brown window-brown-detailed window-brown-large window-brown-narrow window-brown-round-low
+window-brown-round-middle window-brown-round-narrow window-brown-round-top window-brown-round-wide
+window-brown-tall window-brown-wide window-white window-white-detailed window-white-large window-
+white-narrow window-white-round-low window-white-round-middle window-white-round-narrow window-
+white-round-top window-white-round-wide window-white-tall window-white-wide
+
+## modular-cave-kit (40)
+
+Cuevas: paredes de roca, túneles, cristales.
+
+corridor corridor-corner corridor-end corridor-intersection corridor-junction corridor-transition
+corridor-wide corridor-wide-corner corridor-wide-end corridor-wide-intersection corridor-wide-
+junction gate gate-metal-bars gate-overhang gate-rock ladder room-corner room-large room-large-
+variation room-small room-small-variation room-wide room-wide-variation stairs stairs-wide template-
+corner template-detail template-floor template-floor-big template-floor-detail template-floor-
+detail-a template-floor-layer template-floor-layer-hole template-floor-layer-raised template-wall
+template-wall-corner template-wall-detail-a template-wall-half template-wall-stairs template-wall-
+top
+
+## modular-space-kit (40)
+
+Interior de nave espacial modular: pasillos, salas, puertas.
+
+cables corridor corridor-corner corridor-end corridor-intersection corridor-junction corridor-
+transition corridor-wide corridor-wide-corner corridor-wide-end corridor-wide-intersection corridor-
+wide-junction gate gate-door gate-door-window gate-lasers room-corner room-large room-large-
+variation room-small room-small-variation room-wide room-wide-variation stairs stairs-wide template-
+corner template-detail template-floor template-floor-big template-floor-detail template-floor-
+detail-a template-floor-layer template-floor-layer-hole template-floor-layer-raised template-wall
+template-wall-corner template-wall-detail-a template-wall-half template-wall-stairs template-wall-
+top
+
+## nasa (33)
+
+NAVES Y SONDAS REALES de la NASA (dominio público): Voyager, Hubble, James Webb, Estación Espacial, Saturn V, transbordador, Apolo, rovers de Marte (Perseverance, Ingenuity, Viking), Cassini, Juno, Parker, asteroide Bennu, trajes de astronauta. Úsalos cuando se hable de ESA nave concreta.
+
+apollo-lunar-module apollo-soyuz asteroide-bennu astronaut cassini-huygens chandra-x-ray-observatory
+crawler dawn deep-space-network-70-meter eva-suit galileo gemini gemini-spacesuit hubble-space-
+telescope ingenuity-mars-helicopter international-space-station-iss james-webb-space-telescope juno
+kepler lunar-reconnaissance-orbiter mars-2020-perseverance-rover mars-global-surveyor mercury-
+spacesuit messenger osiris-rex parker-solar-probe pioneer-10 saturn-v skylab space-shuttle spitzer-
+space-telescope viking-lander voyager-probe
 
 ## nature-kit (329)
 
@@ -632,6 +1034,95 @@ structure-metal-roof structure-metal-wall structure-roof tent tent-canvas tent-c
 tool-axe-upgraded tool-hammer tool-hammer-upgraded tool-hoe tool-hoe-upgraded tool-pickaxe tool-
 pickaxe-upgraded tool-shovel tool-shovel-upgraded tree tree-autumn tree-autumn-tall tree-autumn-
 trunk tree-log tree-log-small tree-tall tree-trunk workbench workbench-anvil workbench-grind
+
+## tower-defense-kit (160)
+
+Juego de estrategia de torres (VIDEOJUEGOS): torres, enemigos, caminos, armas de torre.
+
+detail-crystal detail-crystal-large detail-dirt detail-dirt-large detail-rocks detail-rocks-large
+detail-tree detail-tree-large enemy-ufo-a enemy-ufo-a-weapon enemy-ufo-b enemy-ufo-b-weapon enemy-
+ufo-beam enemy-ufo-beam-burst enemy-ufo-c enemy-ufo-c-weapon enemy-ufo-d enemy-ufo-d-weapon
+selection-a selection-b snow-detail-crystal snow-detail-crystal-large snow-detail-dirt snow-detail-
+dirt-large snow-detail-rocks snow-detail-rocks-large snow-detail-tree snow-detail-tree-large snow-
+tile snow-tile-bump snow-tile-corner-inner snow-tile-corner-large snow-tile-corner-outer snow-tile-
+corner-round snow-tile-corner-square snow-tile-crossing snow-tile-crystal snow-tile-dirt snow-tile-
+end snow-tile-end-round snow-tile-hill snow-tile-river-bridge snow-tile-river-corner snow-tile-
+river-slope snow-tile-river-slope-large snow-tile-river-straight snow-tile-river-transition snow-
+tile-river-waterfall snow-tile-rock snow-tile-slope snow-tile-spawn snow-tile-spawn-end snow-tile-
+spawn-end-round snow-tile-spawn-round snow-tile-split snow-tile-straight snow-tile-straight-slope
+snow-tile-straight-slope-large snow-tile-transition snow-tile-tree snow-tile-tree-double snow-tile-
+tree-quad snow-tile-wide-corner snow-tile-wide-split snow-tile-wide-straight snow-tile-wide-
+transition snow-wood-structure snow-wood-structure-high snow-wood-structure-high-part snow-wood-
+structure-part spawn-round spawn-square tile tile-bump tile-corner-inner tile-corner-large tile-
+corner-outer tile-corner-round tile-corner-square tile-crossing tile-crystal tile-dirt tile-end
+tile-end-round tile-hill tile-river-bridge tile-river-corner tile-river-slope tile-river-slope-large
+tile-river-straight tile-river-transition tile-river-waterfall tile-rock tile-slope tile-spawn tile-
+spawn-end tile-spawn-end-round tile-spawn-round tile-split tile-straight tile-straight-slope tile-
+straight-slope-large tile-transition tile-tree tile-tree-double tile-tree-quad tile-wide-corner
+tile-wide-split tile-wide-straight tile-wide-transition tower-round-base tower-round-bottom-a tower-
+round-bottom-b tower-round-bottom-c tower-round-build-a tower-round-build-b tower-round-build-c
+tower-round-build-d tower-round-build-e tower-round-build-f tower-round-crystals tower-round-
+middle-a tower-round-middle-b tower-round-middle-c tower-round-roof-a tower-round-roof-b tower-
+round-roof-c tower-round-top-a tower-round-top-b tower-round-top-c tower-square-bottom-a tower-
+square-bottom-b tower-square-bottom-c tower-square-build-a tower-square-build-b tower-square-build-c
+tower-square-build-d tower-square-build-e tower-square-build-f tower-square-middle-a tower-square-
+middle-b tower-square-middle-c tower-square-roof-a tower-square-roof-b tower-square-roof-c tower-
+square-top-a tower-square-top-b tower-square-top-c weapon-ammo-arrow weapon-ammo-boulder weapon-
+ammo-bullet weapon-ammo-cannonball weapon-ballista weapon-cannon weapon-catapult weapon-turret wood-
+structure wood-structure-high wood-structure-high-part wood-structure-part
+
+## toy-car-kit (157)
+
+Coches y pistas de juguete.
+
+gate gate-finish item-banana item-box item-coin-bronze item-coin-gold item-coin-silver item-cone
+smoke supports supports-clamp supports-diagonal supports-wide supports-wide-clamp supports-wide-
+diagonal track-narrow track-narrow-cap-back track-narrow-cap-front track-narrow-corner-large track-
+narrow-corner-large-ramp track-narrow-corner-small track-narrow-corner-small-ramp track-narrow-curve
+track-narrow-looping track-narrow-straight track-narrow-straight-bend track-narrow-straight-bend-
+large track-narrow-straight-bump-down track-narrow-straight-bump-up track-narrow-straight-hill-
+beginning track-narrow-straight-hill-complete track-narrow-straight-hill-complete-half track-narrow-
+straight-hill-end track-narrow-straight-skew-left track-narrow-straight-skew-left-side track-narrow-
+straight-skew-right track-narrow-straight-skew-right-side track-road-narrow track-road-narrow-cap-
+back track-road-narrow-cap-front track-road-narrow-corner-large track-road-narrow-corner-large-ramp
+track-road-narrow-corner-small track-road-narrow-corner-small-ramp track-road-narrow-curve track-
+road-narrow-looping track-road-narrow-straight track-road-narrow-straight-bend track-road-narrow-
+straight-bend-large track-road-narrow-straight-bump-down track-road-narrow-straight-bump-up track-
+road-narrow-straight-hill-beginning track-road-narrow-straight-hill-complete track-road-narrow-
+straight-hill-complete-half track-road-narrow-straight-hill-end track-road-narrow-straight-skew-left
+track-road-narrow-straight-skew-left-side track-road-narrow-straight-skew-right track-road-narrow-
+straight-skew-right-side track-road-wide track-road-wide-cap-back track-road-wide-cap-front track-
+road-wide-corner-large track-road-wide-corner-large-ramp track-road-wide-corner-small track-road-
+wide-corner-small-ramp track-road-wide-curve track-road-wide-straight track-road-wide-straight-bend
+track-road-wide-straight-bend-large track-road-wide-straight-bump-down track-road-wide-straight-
+bump-up track-road-wide-straight-hill-beginning track-road-wide-straight-hill-complete track-road-
+wide-straight-hill-complete-half track-road-wide-straight-hill-end track-road-wide-straight-skew-
+left track-road-wide-straight-skew-left-side track-road-wide-straight-skew-right track-road-wide-
+straight-skew-right-side track-striped-narrow track-striped-narrow-cap-back track-striped-narrow-
+cap-front track-striped-narrow-corner-large track-striped-narrow-corner-large-ramp track-striped-
+narrow-corner-small track-striped-narrow-corner-small-ramp track-striped-narrow-curve track-striped-
+narrow-looping track-striped-narrow-straight track-striped-narrow-straight-bend track-striped-
+narrow-straight-bend-large track-striped-narrow-straight-bump-down track-striped-narrow-straight-
+bump-up track-striped-narrow-straight-hill-beginning track-striped-narrow-straight-hill-complete
+track-striped-narrow-straight-hill-complete-half track-striped-narrow-straight-hill-end track-
+striped-narrow-straight-skew-left track-striped-narrow-straight-skew-left-side track-striped-narrow-
+straight-skew-right track-striped-narrow-straight-skew-right-side track-striped-wide track-striped-
+wide-cap-back track-striped-wide-cap-front track-striped-wide-corner-large track-striped-wide-
+corner-large-ramp track-striped-wide-corner-small track-striped-wide-corner-small-ramp track-
+striped-wide-curve track-striped-wide-straight track-striped-wide-straight-bend track-striped-wide-
+straight-bend-large track-striped-wide-straight-bump-down track-striped-wide-straight-bump-up track-
+striped-wide-straight-hill-beginning track-striped-wide-straight-hill-complete track-striped-wide-
+straight-hill-complete-half track-striped-wide-straight-hill-end track-striped-wide-straight-skew-
+left track-striped-wide-straight-skew-left-side track-striped-wide-straight-skew-right track-
+striped-wide-straight-skew-right-side track-wide track-wide-cap-back track-wide-cap-front track-
+wide-corner-large track-wide-corner-large-ramp track-wide-corner-small track-wide-corner-small-ramp
+track-wide-curve track-wide-straight track-wide-straight-bend track-wide-straight-bend-large track-
+wide-straight-bump-down track-wide-straight-bump-up track-wide-straight-hill-beginning track-wide-
+straight-hill-complete track-wide-straight-hill-complete-half track-wide-straight-hill-end track-
+wide-straight-skew-left track-wide-straight-skew-left-side track-wide-straight-skew-right track-
+wide-straight-skew-right-side tree tree-pine vehicle-drag-racer vehicle-monster-truck vehicle-racer
+vehicle-racer-low vehicle-speedster vehicle-suv vehicle-truck vehicle-vintage-racer wheel-large
+wheel-medium wheel-small
 
 ## train-kit (103)
 

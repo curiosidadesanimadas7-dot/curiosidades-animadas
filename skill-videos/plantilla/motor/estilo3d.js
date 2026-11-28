@@ -879,7 +879,18 @@ function caja(mundo, { pos = [0, 0, 0], tam = [1, 1, 1], color = "#c9944f", tipo
 // Se pintan con el MISMO material y la misma tinta que el resto del mundo, así que
 // encajan con el estilo. Mira modelos/CATALOGO.md para saber cuáles hay.
 const URL_GLTF = "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/loaders/GLTFLoader.js";
+const URL_DRACO = "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/loaders/DRACOLoader.js";
 const cacheModelos = new Map();
+let _cargador = null;
+/** Un solo GLTFLoader, con Draco (los modelos de la NASA vienen comprimidos). */
+async function cargador() {
+  if (!_cargador) _cargador = (async () => {
+    const [{ GLTFLoader }, { DRACOLoader }] = await Promise.all([import(URL_GLTF), import(URL_DRACO)]);
+    const draco = new DRACOLoader().setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/libs/draco/gltf/");
+    return new GLTFLoader().setDRACOLoader(draco);
+  })();
+  return _cargador;
+}
 const cacheMateriales = new Map();
 /**
  * await mundo.modelo("food-kit/apple", { pos: [x, y, z], alto: 0.3, giro: 30 })
@@ -888,8 +899,7 @@ const cacheMateriales = new Map();
  */
 async function modelo(mundo, nombre, op = {}) {
   if (!cacheModelos.has(nombre)) {
-    const { GLTFLoader } = await import(URL_GLTF);
-    cacheModelos.set(nombre, new GLTFLoader().loadAsync(`./modelos/${nombre}.glb`).catch((e) => {
+    cacheModelos.set(nombre, (await cargador()).loadAsync(`./modelos/${nombre}.glb`).catch((e) => {
       throw new Error(`No existe el modelo «${nombre}» (mira modelos/CATALOGO.md): ${e.message}`);
     }));
   }
