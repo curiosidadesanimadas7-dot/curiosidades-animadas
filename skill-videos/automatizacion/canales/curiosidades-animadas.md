@@ -55,6 +55,25 @@ WhatsApp. Le pasa a él, lo ve a diario o es tan bestia que no se lo cree.
 - **No (tostón):** «el metal conduce más que la madera», «por qué el cielo es azul», «cuántos huesos
   tienes», o cualquier dato que viene en el libro de 2º de la ESO.
 
+**3. El filtro de «qué hay en juego» (desde el 28/11, Rubén).** Sale de mirar canales del mismo
+estilo que pegan cientos de miles o millones con el primer vídeo: sus temas siempre tienen algo en
+juego. **Antes de elegir, el tema tiene que cumplir AL MENOS UNA de estas cuatro; si no cumple
+ninguna, se descarta**, aunque sea verdad y curioso:
+- **Peligro, muerte o algo enorme que se pierde:** «300 millones de muertos», «puede repetirse
+  mañana», «sin traje en el espacio, ¿cuánto durarías?».
+- **Misterio sin resolver:** «la ciencia aún no lo explica», «60 años sin respuesta».
+- **Te pasa a TI (segunda persona):** «tu voz suena distinta en un audio», «ese salto que das al
+  dormirte», «¿podrías salir de…?».
+- **Una cifra o un hecho brutal** que no se cree nadie: «99,9 %», «más pequeño que un pelo».
+
+Y además: **se entiende en 1 segundo sin saber nada antes.** Si hay que explicar qué es algo para
+que el gancho tenga gracia, el gancho no sirve.
+
+En `guion.md`, debajo del tema, una línea: **«En juego: …»** diciendo cuál de las cuatro cumple y
+por qué. El título y la portada se escriben desde ESO (lo que está en juego), no desde el dato.
+(Ojo: sigue valiendo lo de arriba sobre actualidad: nada de morbo con víctimas reales recientes; la
+muerte o el peligro van como pregunta o historia, no como suceso.)
+
 **La semana temática (desde el 26/11).** El tema del día sale de esta tabla, según el día de la
 semana que pone en el título del encargo:
 
