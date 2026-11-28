@@ -1,0 +1,1511 @@
+{
+"armchair_01": [
+"furniture",
+"seating"
+],
+"barbershopchair_01": [
+"furniture",
+"seating"
+],
+"barrel_01": [
+"containers",
+"industrial"
+],
+"barrel_02": [
+"containers",
+"industrial"
+],
+"camera_01": [
+"electronics",
+"props"
+],
+"cashregister_01": [
+"appliances",
+"props"
+],
+"chandelier_01": [
+"decorative",
+"lighting"
+],
+"chandelier_02": [
+"lighting"
+],
+"chandelier_03": [
+"decorative",
+"lighting"
+],
+"cheesebox_01": [
+"containers",
+"props"
+],
+"classicconsole_01": [
+"furniture",
+"table"
+],
+"classicnightstand_01": [
+"furniture",
+"table"
+],
+"coffeecart_01": [
+"appliances",
+"furniture",
+"office",
+"props"
+],
+"coffeetable_01": [
+"furniture",
+"table"
+],
+"drill_01": [
+"electronics",
+"props",
+"tools"
+],
+"gothicbed_01": [
+"bed",
+"furniture"
+],
+"gothiccabinet_01": [
+"furniture",
+"shelves"
+],
+"gothiccommode_01": [
+"furniture",
+"shelves"
+],
+"greenchair_01": [
+"furniture",
+"seating"
+],
+"lantern_01": [
+"lighting",
+"props"
+],
+"megaphone_01": [
+"electronics",
+"props",
+"tools"
+],
+"ottoman_01": [
+"furniture",
+"seating"
+],
+"rockingchair_01": [
+"furniture",
+"seating"
+],
+"schoolchair_01": [
+"furniture",
+"seating"
+],
+"schooldesk_01": [
+"furniture"
+],
+"shelf_01": [
+"furniture",
+"shelves"
+],
+"sofa_01": [
+"furniture",
+"seating"
+],
+"television_01": [
+"electronics",
+"props"
+],
+"ukulele_01": [
+"instrument",
+"props"
+],
+"wetfloorsign_01": [
+"industrial",
+"office",
+"props"
+],
+"woodenchair_01": [
+"furniture",
+"seating"
+],
+"woodentable_01": [
+"furniture"
+],
+"woodentable_02": [
+"furniture",
+"table"
+],
+"woodentable_03": [
+"furniture"
+],
+"adjustable_wrench": [
+"industrial",
+"props",
+"tools"
+],
+"alarm_clock_01": [
+"decorative",
+"props",
+"rigged"
+],
+"all_purpose_cleaner": [
+"containers",
+"props"
+],
+"american_football": [
+"props"
+],
+"antique_ceramic_vase_01": [
+"containers",
+"decorative",
+"vases"
+],
+"antique_estoc": [
+"props"
+],
+"antique_katana_01": [
+"props"
+],
+"bar_chair_round_01": [
+"furniture",
+"seating"
+],
+"barrel_03": [
+"containers",
+"industrial"
+],
+"barrel_stove": [
+"containers",
+"industrial"
+],
+"baseball_01": [
+"props"
+],
+"baseball_bat": [
+"props"
+],
+"bench_vice_01": [
+"industrial",
+"rigged",
+"tools"
+],
+"binder_notebook": [
+"books",
+"props"
+],
+"binoculars": [
+"props",
+"tools"
+],
+"bleach_bottle": [
+"containers",
+"props"
+],
+"bolt_cutters_01": [
+"industrial",
+"props",
+"rigged",
+"tools"
+],
+"book_encyclopedia_set_01": [
+"books",
+"decorative",
+"props"
+],
+"boombox": [
+"appliances",
+"electronics"
+],
+"brass_blowtorch": [
+"props",
+"tools"
+],
+"brass_candleholders": [
+"decorative",
+"lighting"
+],
+"brass_diya_lantern": [
+"decorative",
+"lighting"
+],
+"brass_goblets": [
+"containers",
+"decorative",
+"dishes",
+"props"
+],
+"brass_pan_01": [
+"containers",
+"decorative",
+"dishes",
+"props"
+],
+"brass_pot_01": [
+"containers",
+"decorative",
+"props"
+],
+"brass_pot_02": [
+"containers",
+"decorative",
+"dishes",
+"props"
+],
+"brass_vase_01": [
+"decorative",
+"vases"
+],
+"brass_vase_02": [
+"decorative",
+"vases"
+],
+"brass_vase_03": [
+"containers",
+"decorative",
+"props",
+"vases"
+],
+"brass_vase_04": [
+"containers",
+"dishes",
+"props",
+"vases"
+],
+"bronze_ray_statue": [
+"decorative"
+],
+"bronze_shark_statue": [
+"decorative"
+],
+"bronze_whale_statue": [
+"decorative"
+],
+"bull_head": [
+"decorative"
+],
+"bunsen_burner": [
+"industrial",
+"props",
+"tools"
+],
+"caged_hanging_light": [
+"industrial",
+"lighting"
+],
+"can_rusted": [
+"containers"
+],
+"cannon_01": [
+"props",
+"rigged"
+],
+"cardboard_box_01": [
+"containers",
+"industrial"
+],
+"carrot_cake": [
+"food",
+"props"
+],
+"carved_wooden_elephant": [
+"decorative",
+"props"
+],
+"carved_wooden_plate": [
+"decorative",
+"dishes",
+"props"
+],
+"cassette_player": [
+"electronics",
+"props"
+],
+"ceiling_fan": [
+"appliances",
+"electronics"
+],
+"cement_bag": [
+"props"
+],
+"ceramic_pot": [
+"containers",
+"decorative",
+"dishes",
+"props"
+],
+"ceramic_vase_01": [
+"containers",
+"decorative",
+"vases"
+],
+"ceramic_vase_02": [
+"containers",
+"decorative",
+"vases"
+],
+"ceramic_vase_03": [
+"containers",
+"decorative",
+"vases"
+],
+"ceramic_vase_04": [
+"containers",
+"decorative",
+"vases"
+],
+"chemistry_set": [
+"industrial",
+"props",
+"tools"
+],
+"chess_set": [
+"decorative",
+"props"
+],
+"chinese_armchair": [
+"furniture",
+"seating"
+],
+"chinese_cabinet": [
+"furniture",
+"shelves"
+],
+"chinese_chandelier": [
+"decorative",
+"lighting"
+],
+"chinese_commode": [
+"furniture",
+"shelves"
+],
+"chinese_console_table": [
+"furniture",
+"table"
+],
+"chinese_screen_panels": [
+"furniture"
+],
+"chinese_sofa": [
+"furniture",
+"seating"
+],
+"chinese_stool": [
+"furniture",
+"seating"
+],
+"chinese_tea_table": [
+"furniture",
+"table"
+],
+"cigarette_case": [
+"props"
+],
+"cigarette_pack": [
+"containers",
+"props"
+],
+"circuit_board": [
+"electronics"
+],
+"classic_laptop": [
+"electronics",
+"office"
+],
+"cleaner_tin_01": [
+"containers",
+"industrial",
+"tools"
+],
+"clipboard": [
+"office",
+"props"
+],
+"coffee_table_round_01": [
+"furniture",
+"table"
+],
+"combination_wrench": [
+"industrial",
+"tools"
+],
+"compost_bag_02": [
+"containers",
+"industrial"
+],
+"compost_bags": [
+"props"
+],
+"concrete_cat_statue": [
+"decorative"
+],
+"covered_car": [
+"industrial",
+"props"
+],
+"croissant": [
+"food",
+"props"
+],
+"cross_pein_hammer": [
+"props",
+"tools"
+],
+"crowbar_01": [
+"industrial",
+"props",
+"tools"
+],
+"dartboard": [
+"decorative",
+"props",
+"wall decoration"
+],
+"desk_lamp_arm_01": [
+"lighting",
+"rigged"
+],
+"digital_wrist_watch": [
+"electronics",
+"props"
+],
+"dining_chair_02": [
+"furniture",
+"seating"
+],
+"dining_table": [
+"furniture",
+"table"
+],
+"dirty_football": [
+"props"
+],
+"drain_cleaner": [
+"industrial",
+"props",
+"tools"
+],
+"drawer_cabinet": [
+"furniture"
+],
+"drill_press_01": [
+"appliances",
+"electronics",
+"industrial",
+"tools"
+],
+"dustpan": [
+"props",
+"tools"
+],
+"dutch_ship_medium": [
+"ships"
+],
+"electric_stove": [
+"appliances",
+"electronics",
+"props",
+"rigged"
+],
+"exterior_aircon_unit": [
+"appliances",
+"electronics",
+"industrial"
+],
+"fancy_picture_frame_01": [
+"decorative",
+"wall decoration"
+],
+"fancy_picture_frame_02": [
+"decorative",
+"wall decoration"
+],
+"filmstrip_projector_8mm": [
+"appliances",
+"electronics"
+],
+"fire_alarm": [
+"industrial",
+"office",
+"wall decoration"
+],
+"fish_knife": [
+"props"
+],
+"fishermans_hat": [
+"props"
+],
+"flathead_screwdriver": [
+"industrial",
+"props",
+"tools"
+],
+"flood_lights": [
+"electronics",
+"industrial",
+"lighting"
+],
+"folding_wooden_stool": [
+"furniture",
+"seating"
+],
+"football": [
+"props"
+],
+"gallinera_chair": [
+"furniture",
+"seating"
+],
+"gallinera_table": [
+"furniture",
+"table"
+],
+"gamepad": [
+"props"
+],
+"gaming_console": [
+"appliances",
+"electronics"
+],
+"garden_gloves_01": [
+"props"
+],
+"garden_gnome": [
+"decorative"
+],
+"garden_sprinkler_01": [
+"appliances",
+"tools"
+],
+"gothic_coffee_table": [
+"furniture",
+"table"
+],
+"gothic_statue": [
+"decorative"
+],
+"hamburger_buns": [
+"food",
+"props"
+],
+"hand_plane_no4": [
+"tools"
+],
+"hand_truck": [
+"industrial",
+"props"
+],
+"handsaw_wood": [
+"industrial",
+"props",
+"tools"
+],
+"hanging_industrial_lamp": [
+"lighting"
+],
+"hanging_picture_frame_01": [
+"decorative",
+"wall decoration"
+],
+"hanging_picture_frame_02": [
+"decorative",
+"wall decoration"
+],
+"hanging_picture_frame_03": [
+"decorative",
+"wall decoration"
+],
+"hatchet": [
+"tools"
+],
+"horse_head": [
+"decorative"
+],
+"horse_statue_01": [
+"decorative",
+"props"
+],
+"industrial_caged_sconce": [
+"industrial",
+"lighting"
+],
+"industrial_coffee_table": [
+"furniture",
+"table"
+],
+"industrial_microscope": [
+"appliances",
+"industrial",
+"tools"
+],
+"industrial_pastic_container": [
+"containers",
+"industrial",
+"office"
+],
+"industrial_pipe_lamp": [
+"industrial",
+"lighting"
+],
+"industrial_storage_cart": [
+"furniture",
+"industrial",
+"table"
+],
+"industrial_wall_lamp": [
+"lighting"
+],
+"industrial_wall_sconce": [
+"decorative",
+"lighting"
+],
+"jug_01": [
+"containers",
+"decorative",
+"dishes",
+"props"
+],
+"katana_stand_01": [
+"decorative",
+"props"
+],
+"kite_shield": [
+"props"
+],
+"korean_fire_extinguisher_01": [
+"industrial",
+"props"
+],
+"ladder_sectioned_01": [
+"industrial",
+"tools"
+],
+"lantern_chandelier_01": [
+"lighting"
+],
+"lateral_sea_marker": [
+"props"
+],
+"leather_cleaner_can": [
+"containers",
+"props"
+],
+"lemon": [
+"food",
+"props"
+],
+"life_jacket": [
+"props"
+],
+"lifebuoy": [
+"industrial",
+"wall decoration"
+],
+"lightbulb_01": [
+"lighting"
+],
+"lightbulb_led": [
+"electronics",
+"lighting"
+],
+"lion_head": [
+"decorative"
+],
+"long_life_food": [
+"containers",
+"food",
+"props"
+],
+"lubricant_spray": [
+"containers",
+"decorative",
+"props",
+"tools"
+],
+"machete": [
+"props"
+],
+"magnifying_glass_01": [
+"props",
+"tools"
+],
+"mantel_clock_01": [
+"appliances",
+"decorative",
+"rigged"
+],
+"marble_bust_01": [
+"decorative"
+],
+"measuring_tape_01": [
+"industrial",
+"props",
+"tools"
+],
+"medical_box": [
+"containers",
+"props"
+],
+"medical_tape": [
+"industrial",
+"props",
+"tools"
+],
+"metal_detector": [
+"electronics",
+"props"
+],
+"metal_jerrycan": [
+"containers",
+"props"
+],
+"metal_jerrycan_green": [
+"containers",
+"props"
+],
+"metal_jug": [
+"containers",
+"decorative",
+"vases"
+],
+"metal_office_desk": [
+"furniture",
+"office",
+"table"
+],
+"metal_stool_01": [
+"furniture",
+"seating"
+],
+"metal_stool_02": [
+"furniture",
+"seating"
+],
+"metal_stool_03": [
+"furniture",
+"seating"
+],
+"metal_tool_chest": [
+"containers",
+"industrial",
+"props",
+"rigged",
+"tools"
+],
+"metal_toolbox": [
+"containers",
+"industrial",
+"tools"
+],
+"metal_trash_can": [
+"containers",
+"industrial"
+],
+"mid_century_lounge_chair": [
+"furniture",
+"seating"
+],
+"modern_arm_chair_01": [
+"furniture",
+"office",
+"seating"
+],
+"modern_ceiling_lamp_01": [
+"lighting"
+],
+"modern_coffee_table_01": [
+"furniture",
+"table"
+],
+"modern_coffee_table_02": [
+"furniture",
+"table"
+],
+"modern_wooden_cabinet": [
+"furniture",
+"table"
+],
+"modified_thermos": [
+"containers",
+"props"
+],
+"mounted_fluorescent_lights": [
+"industrial",
+"lighting"
+],
+"mousetrap": [
+"props"
+],
+"multi_cleaner_5_litre": [
+"containers",
+"industrial",
+"props"
+],
+"multi_cleaner_bottle": [
+"containers",
+"props"
+],
+"ocean_buoy": [
+"props"
+],
+"office_notepads": [
+"office",
+"props"
+],
+"oil_tin": [
+"containers",
+"industrial",
+"props"
+],
+"old_bed_frame": [
+"bed",
+"furniture"
+],
+"old_drill_press": [
+"industrial",
+"tools"
+],
+"old_gas_mask": [
+"industrial",
+"props",
+"tools"
+],
+"old_military_compressor": [
+"industrial",
+"tools"
+],
+"old_military_crate": [
+"containers",
+"props"
+],
+"old_tyre": [
+"industrial",
+"props"
+],
+"ornate_medieval_dagger": [
+"props"
+],
+"ornate_medieval_mace": [
+"props"
+],
+"ornate_mirror_01": [
+"decorative",
+"furniture",
+"wall decoration"
+],
+"ornate_war_hammer": [
+"props"
+],
+"outdoor_table_chair_set_01": [
+"furniture",
+"seating"
+],
+"painted_wooden_bench": [
+"furniture",
+"seating"
+],
+"painted_wooden_cabinet": [
+"furniture",
+"shelves"
+],
+"painted_wooden_cabinet_02": [
+"furniture",
+"shelves"
+],
+"painted_wooden_chair_01": [
+"furniture",
+"seating"
+],
+"painted_wooden_chair_02": [
+"furniture",
+"seating"
+],
+"painted_wooden_nightstand": [
+"furniture",
+"table"
+],
+"painted_wooden_shelves": [
+"furniture",
+"shelves"
+],
+"painted_wooden_sofa": [
+"furniture",
+"seating"
+],
+"painted_wooden_stool": [
+"furniture",
+"seating"
+],
+"painted_wooden_table": [
+"furniture",
+"table"
+],
+"pastic_torch_6v": [
+"electronics",
+"lighting",
+"props",
+"tools"
+],
+"picke_dirty_01": [
+"props",
+"tools"
+],
+"pipe_wrench": [
+"industrial",
+"tools"
+],
+"planter_pot_clay": [
+"containers",
+"vases"
+],
+"plastic_bottle_gallon": [
+"containers"
+],
+"plastic_broom": [
+"props",
+"tools"
+],
+"plastic_container": [
+"containers",
+"props"
+],
+"plastic_crate_01": [
+"containers",
+"props"
+],
+"plastic_crate_02": [
+"containers",
+"props"
+],
+"plastic_crate_03": [
+"containers",
+"industrial"
+],
+"plastic_jerrycan": [
+"containers",
+"props"
+],
+"plastic_monobloc_chair_01": [
+"furniture",
+"seating"
+],
+"plastic_thermos": [
+"containers",
+"props"
+],
+"pliers": [
+"industrial",
+"props",
+"tools"
+],
+"plunger": [
+"tools"
+],
+"pocket_watch": [
+"props"
+],
+"portable_cassette_player": [
+"electronics",
+"props"
+],
+"portable_generator": [
+"appliances",
+"industrial"
+],
+"portable_searchlight": [
+"electronics",
+"lighting",
+"props",
+"tools"
+],
+"portable_welding_cart": [
+"containers",
+"industrial"
+],
+"postcard_set_01": [
+"props"
+],
+"pot_enamel_01": [
+"decorative",
+"dishes",
+"props"
+],
+"power_box_01": [
+"electronics",
+"industrial",
+"props",
+"rigged",
+"tools"
+],
+"projector_screen": [
+"office"
+],
+"propane_tank": [
+"industrial",
+"props"
+],
+"propane_torch": [
+"props",
+"tools"
+],
+"propane_torch_02": [
+"industrial",
+"props",
+"tools"
+],
+"pull_chain_light_socket": [
+"lighting"
+],
+"ratchet_wrench": [
+"industrial",
+"props",
+"rigged",
+"tools"
+],
+"retro_multimeter": [
+"electronics",
+"industrial",
+"instrument",
+"props",
+"tools"
+],
+"round_spectacles": [
+"props"
+],
+"round_wooden_table_01": [
+"furniture",
+"table"
+],
+"round_wooden_table_02": [
+"furniture",
+"table"
+],
+"rubber_boots": [
+"props"
+],
+"rubber_duck_toy": [
+"decorative",
+"props"
+],
+"russian_food_cans_01": [
+"containers",
+"food",
+"props"
+],
+"rusted_hacksaw": [
+"props",
+"tools"
+],
+"rusted_spade_01": [
+"props",
+"tools"
+],
+"rusted_wheel_rim_01": [
+"industrial",
+"props"
+],
+"rusted_wheel_rim_02": [
+"industrial",
+"props"
+],
+"scandinavian_masonry_heater": [
+"appliances"
+],
+"screwdriver": [
+"props",
+"tools"
+],
+"screwdrivers_02": [
+"props",
+"tools"
+],
+"seadogs_compass": [
+"decorative",
+"props",
+"tools"
+],
+"security_camera_01": [
+"appliances",
+"electronics",
+"industrial",
+"rigged"
+],
+"security_camera_02": [
+"appliances",
+"electronics",
+"industrial",
+"rigged"
+],
+"security_light": [
+"industrial",
+"lighting"
+],
+"seeding_tray_01": [
+"containers"
+],
+"service_pistol": [
+"firearms",
+"props",
+"weapons"
+],
+"side_table_01": [
+"furniture",
+"table"
+],
+"side_table_tall_01": [
+"furniture",
+"table"
+],
+"signal_flashlight": [
+"electronics",
+"props"
+],
+"sledgehammer_01": [
+"industrial",
+"props",
+"tools"
+],
+"small_lpg_tank": [
+"industrial",
+"props"
+],
+"small_oil_can_01": [
+"industrial",
+"props",
+"tools"
+],
+"small_plastic_torch": [
+"props",
+"tools"
+],
+"small_wooden_table_01": [
+"furniture",
+"table"
+],
+"sofa_02": [
+"furniture",
+"seating"
+],
+"sofa_03": [
+"furniture",
+"seating"
+],
+"spinning_wheel_01": [
+"props",
+"tools"
+],
+"spray_paint_bottles": [
+"containers",
+"industrial",
+"props"
+],
+"spray_paint_bottles_02": [
+"industrial",
+"props",
+"tools"
+],
+"standing_chalkboard_01": [
+"decorative"
+],
+"standing_picture_frame_01": [
+"decorative"
+],
+"standing_picture_frame_02": [
+"decorative"
+],
+"stationery_supplies": [
+"office",
+"props"
+],
+"steel_frame_shelves_01": [
+"furniture",
+"industrial",
+"shelves"
+],
+"steel_frame_shelves_02": [
+"furniture",
+"industrial",
+"shelves"
+],
+"steel_frame_shelves_03": [
+"furniture",
+"shelves"
+],
+"stick_grenade": [
+"weapons"
+],
+"strawberry_chocolate_cake": [
+"food",
+"props"
+],
+"street_lamp_01": [
+"industrial",
+"lighting"
+],
+"street_lamp_02": [
+"industrial",
+"lighting"
+],
+"sungka_board": [
+"decorative",
+"props"
+],
+"sungka_board_02": [
+"decorative",
+"props"
+],
+"tea_set_01": [
+"dishes",
+"props"
+],
+"television_02": [
+"electronics"
+],
+"throw_pillows_01": [
+"decorative"
+],
+"tire_pump": [
+"props",
+"tools"
+],
+"tongue_groove_pliers": [
+"tools"
+],
+"tool_cart": [
+"furniture",
+"industrial",
+"table"
+],
+"trashbag": [
+"props"
+],
+"treasure_chest": [
+"containers",
+"decorative",
+"props"
+],
+"trowel_01": [
+"props",
+"tools"
+],
+"vintage_binocular": [
+"instrument",
+"props"
+],
+"vintage_cabinet_01": [
+"furniture",
+"shelves"
+],
+"vintage_crutches_01": [
+"props"
+],
+"vintage_day_bed": [
+"bed",
+"furniture",
+"seating"
+],
+"vintage_electric_kettle": [
+"appliances",
+"decorative"
+],
+"vintage_flashlight": [
+"electronics",
+"lighting",
+"props",
+"tools"
+],
+"vintage_grandfather_clock_01": [
+"appliances",
+"decorative",
+"rigged"
+],
+"vintage_hand_drill": [
+"props",
+"rigged",
+"tools"
+],
+"vintage_lighter": [
+"props",
+"tools"
+],
+"vintage_microscope": [
+"industrial",
+"instrument",
+"tools"
+],
+"vintage_microwave": [
+"appliances",
+"electronics"
+],
+"vintage_oil_lamp": [
+"decorative",
+"lighting"
+],
+"vintage_pocket_watch": [
+"props"
+],
+"vintage_radio_transceiver": [
+"appliances",
+"electronics"
+],
+"vintage_spacecraft_instrument": [
+"electronics",
+"industrial",
+"instrument"
+],
+"vintage_stapler": [
+"office",
+"props",
+"tools"
+],
+"vintage_suitcase": [
+"decorative",
+"props"
+],
+"vintage_telephone_wall_clock": [
+"decorative",
+"props",
+"wall decoration"
+],
+"vintage_video_camera": [
+"appliances",
+"electronics"
+],
+"vintage_wooden_drawer_01": [
+"furniture",
+"shelves",
+"table"
+],
+"wall_clock": [
+"appliances",
+"decorative"
+],
+"watering_can_metal_01": [
+"containers",
+"props",
+"tools"
+],
+"wheelchair_01": [
+"props"
+],
+"wicker_basket_01": [
+"containers",
+"decorative"
+],
+"wicker_basket_02": [
+"containers",
+"decorative"
+],
+"wine_barrel_01": [
+"containers"
+],
+"wine_bottles_01": [
+"containers",
+"dishes",
+"props"
+],
+"wooden_axe": [
+"props"
+],
+"wooden_axe_02": [
+"props"
+],
+"wooden_axe_03": [
+"props",
+"tools"
+],
+"wooden_barrels_01": [
+"containers",
+"props"
+],
+"wooden_bookshelf_worn": [
+"furniture",
+"shelves"
+],
+"wooden_bowl_01": [
+"decorative",
+"dishes",
+"props"
+],
+"wooden_bowl_02": [
+"decorative",
+"dishes",
+"props"
+],
+"wooden_broom": [
+"props",
+"tools"
+],
+"wooden_bucket_01": [
+"containers",
+"props"
+],
+"wooden_bucket_02": [
+"containers",
+"props"
+],
+"wooden_crate_01": [
+"containers"
+],
+"wooden_crate_02": [
+"containers",
+"props"
+],
+"wooden_cutting_board": [
+"food",
+"props"
+],
+"wooden_display_shelves_01": [
+"furniture",
+"shelves"
+],
+"wooden_hammer_01": [
+"industrial",
+"props",
+"tools"
+],
+"wooden_handle_saber": [
+"props"
+],
+"wooden_ladder": [
+"industrial",
+"tools"
+],
+"wooden_ladder_02": [
+"tools"
+],
+"wooden_lantern_01": [
+"lighting",
+"props"
+],
+"wooden_military_crate": [
+"containers"
+],
+"wooden_picnic_table": [
+"furniture",
+"seating",
+"table"
+],
+"wooden_spoon": [
+"dishes",
+"props"
+],
+"wooden_stool_01": [
+"furniture",
+"seating"
+],
+"wooden_stool_02": [
+"furniture",
+"seating"
+],
+"wooden_table_02": [
+"furniture",
+"table"
+],
+"worn_metal_rack": [
+"furniture",
+"industrial",
+"shelves"
+],
+"yellow_onion": [
+"food",
+"props"
+]
+}

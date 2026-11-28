@@ -1,0 +1,3 @@
+Objetos de Poly Haven (https://polyhaven.com/models), licencia CC0 1.0 (dominio público):
+uso libre, también comercial, sin obligación de citar. Empaquetados como .glb solo con la
+textura de color reducida a 512 px (herramientas: scratchpad polyhaven.py, 29/11/2026).
