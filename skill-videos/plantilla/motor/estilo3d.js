@@ -70,6 +70,31 @@ export const LUCES = {
     nieblaCerca: 15, nieblaLejos: 260, sol: { az: 110, el: 35 },
     saturacion: 1.25, ventanas: 1, farolas: 1,
   },
+  // escenarios (29/11): úsalos con mundo.escenario(nombre) y luz: nombre en la cámara
+  mar: {
+    lit: [0.78, 1.0, 1.06], shade: [0.2, 0.34, 0.52],
+    cieloArriba: "#0b4f93", cieloHorizonte: "#1a8db5",
+    nieblaCerca: 4, nieblaLejos: 55, sol: { az: 150, el: 70 },
+    saturacion: 1.15, ventanas: 0, farolas: 0,
+  },
+  cuerpo: {
+    lit: [1.15, 0.86, 0.86], shade: [0.46, 0.17, 0.26],
+    cieloArriba: "#4a0b18", cieloHorizonte: "#8f2333",
+    nieblaCerca: 6, nieblaLejos: 60, sol: { az: 140, el: 40 },
+    saturacion: 1.1, ventanas: 0, farolas: 0,
+  },
+  nieve: {
+    lit: [1.05, 1.05, 1.1], shade: [0.5, 0.58, 0.82],
+    cieloArriba: "#8fb8e0", cieloHorizonte: "#e8f1fa",
+    nieblaCerca: 15, nieblaLejos: 160, sol: { az: 120, el: 25 },
+    saturacion: 1.05, ventanas: 0.4, farolas: 0.3,
+  },
+  desierto: {
+    lit: [1.25, 1.0, 0.74], shade: [0.52, 0.42, 0.56],
+    cieloArriba: "#4f93d6", cieloHorizonte: "#f3d9a8",
+    nieblaCerca: 30, nieblaLejos: 260, sol: { az: 120, el: 55 },
+    saturacion: 1.1, ventanas: 0, farolas: 0,
+  },
   // espacio (29/11): fondo negro azulado, sol duro y blanco, sombras muy oscuras, sin niebla
   espacio: {
     lit: [1.18, 1.08, 0.98], shade: [0.13, 0.13, 0.3],
@@ -984,6 +1009,129 @@ function planeta(mundo, { tipo = "tierra", pos = [0, 0, -60], radio = 10, color 
   return g;
 }
 
+// ───────────────────────── escenarios listos (29/11) ─────────────────────────
+function texturaPunto() {
+  const [c, g] = lienzo(64, 64);
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.55, "rgba(255,255,255,0.9)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  return texturaDe(c);
+}
+/**
+ * Partículas que se mueven solas (burbujas, nieve, polvo, chispas).
+ * op: cantidad, centro [x,y,z], caja [ancho, alto, fondo] (m), color, tam (cm), vel [x,y,z] (m/s), opacidad
+ */
+function particulas(mundo, { cantidad = 400, centro = [0, 0, 0], caja = [24, 10, 24], color = "#ffffff", tam = 6, vel = [0, -0.6, 0], semilla = 21, opacidad = 0.85, vaiven = 0.25 } = {}) {
+  const r = azar(semilla);
+  const base = [];
+  for (let i = 0; i < cantidad; i++) base.push([r() * caja[0] - caja[0] / 2, r() * caja[1], r() * caja[2] - caja[2] / 2, r() * 6.283]);
+  const arr = new Float32Array(cantidad * 3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+  const p = new THREE.Points(geo, new THREE.PointsMaterial({ size: tam / 100, map: texturaPunto(), color: lin(color), transparent: true, opacity: opacidad, depthWrite: false }));
+  p.frustumCulled = false;
+  const mod = (v, w) => ((v % w) + w) % w;
+  mundo.escena.add(p);
+  mundo.animaciones.push((t) => {
+    for (let i = 0; i < cantidad; i++) {
+      const [bx, by, bz, f] = base[i];
+      arr[i * 3] = centro[0] + mod(bx + vel[0] * t + Math.sin(t * 1.3 + f) * vaiven + caja[0] / 2, caja[0]) - caja[0] / 2;
+      arr[i * 3 + 1] = centro[1] + mod(by + vel[1] * t, caja[1]);
+      arr[i * 3 + 2] = centro[2] + mod(bz + vel[2] * t + Math.cos(t * 1.1 + f) * vaiven + caja[2] / 2, caja[2]) - caja[2] / 2;
+    }
+    geo.attributes.position.needsUpdate = true;
+  });
+  return p;
+}
+
+function texturaVenas(semilla) {
+  const [c, g] = lienzo(1024, 512);
+  const r = azar(semilla);
+  g.fillStyle = "#e58a94"; g.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 70; i++) { g.fillStyle = variar("#e58a94", r, 0.06); g.beginPath(); g.ellipse(r() * 1024, r() * 512, 30 + r() * 90, 20 + r() * 50, r() * 3, 0, 6.283); g.fill(); }
+  g.lineCap = "round";
+  for (let i = 0; i < 26; i++) {
+    let x = r() * 1024, y = r() * 512;
+    g.strokeStyle = r() < 0.5 ? "#a4243a" : "#7c3f8f"; g.lineWidth = 3 + r() * 6; g.beginPath(); g.moveTo(x, y);
+    for (let k = 0; k < 8; k++) { x += (r() - 0.3) * 90; y += (r() - 0.5) * 70; g.lineTo(x, y); }
+    g.stroke();
+  }
+  return texturaDe(c, [6, 1]);
+}
+
+/**
+ * Escenario listo: pone el suelo, el fondo y lo que se mueve. Después, en la cámara, luz: "<nombre>".
+ *   "espacio"  → estrellas (los planetas, con mundo.planeta)
+ *   "mar"      → fondo de arena, burbujas que suben y rayos de luz desde arriba
+ *   "cuerpo"   → túnel de una vena (a lo largo del eje Z) con glóbulos rojos que pasan
+ *   "nieve"    → suelo nevado y copos cayendo
+ *   "desierto" → arena, dunas y calima
+ * op.centro: dónde pasa la acción (por defecto [0,0,0]).
+ */
+function escenario(mundo, nombre, op = {}) {
+  const C = op.centro ?? [0, 0, 0];
+  if (nombre === "espacio") { estrellas(mundo, op); return; }
+  if (nombre === "mar") {
+    suelo(mundo, { tipo: "arena", color: op.color ?? "#e2c98f", metrosPorTextura: 5 });
+    particulas(mundo, { cantidad: 260, centro: C, caja: [16, 9, 16], color: "#e6f8ff", tam: 7, vel: [0, 0.7, 0], vaiven: 0.15, opacidad: 0.7, semilla: 31 });
+    const r = azar(7);
+    const [c, g] = lienzo(64, 256);
+    const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "rgba(255,255,255,0.55)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
+    const tex = texturaDe(c);
+    const rayos = [];
+    for (let i = 0; i < 9; i++) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(0.6 + r() * 1.2, 16), new THREE.MeshBasicMaterial({ map: tex, color: lin("#bff1ff"), transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+      m.position.set(C[0] + (r() - 0.5) * 14, C[1] + 7, C[2] - 2 - r() * 10); m.rotation.z = 0.25; m.userData.f = r() * 6.28;
+      mundo.escena.add(m); rayos.push(m);
+    }
+    mundo.animaciones.push((t) => { for (const m of rayos) m.material.opacity = 0.22 + 0.13 * Math.sin(t * 0.9 + m.userData.f); });
+    return;
+  }
+  if (nombre === "cuerpo") {
+    const largo = 120, R = op.radio ?? 3.2;
+    const tunel = malla(new THREE.CylinderGeometry(R, R, largo, 64, 1, true), pintura("#ffffff", { mapa: texturaVenas(5), doble: true, suave: 0.6, mezclaSombra: 0.5, recibe: false }));
+    tunel.rotation.x = Math.PI / 2; tunel.position.set(C[0], C[1] + R - 0.05, C[2] - largo / 2 + 20);
+    marcar(tunel, "mundo", false); mundo.escena.add(tunel);
+    const r = azar(17); const mat = pintura("#d42a34", { suave: 0.3 });
+    const geo = new THREE.TorusGeometry(0.32, 0.17, 16, 32);
+    const celulas = [];
+    for (let i = 0; i < (op.cantidad ?? 34); i++) {
+      const m = malla(geo, mat); const a = r() * 6.283, d = Math.sqrt(r()) * (R - 0.8);
+      m.userData.b = [C[0] + Math.cos(a) * d, C[1] + R + Math.sin(a) * d, r() * 60, r() * 6.28];
+      m.scale.set(1, 1, 0.75); marcar(m, "mundo", false); mundo.escena.add(m); celulas.push(m);
+    }
+    const vel = op.vel ?? 2.2;
+    mundo.animaciones.push((t) => {
+      for (const m of celulas) {
+        const [x, y, z0, f] = m.userData.b;
+        m.position.set(x + Math.sin(t + f) * 0.15, y + Math.cos(t * 0.8 + f) * 0.15, C[2] + 20 - (((z0 + vel * t) % 60) + 60) % 60);
+        m.rotation.set(t * 0.6 + f, t * 0.4 + f, 0);
+      }
+    });
+    return;
+  }
+  if (nombre === "nieve") {
+    suelo(mundo, { tipo: "arena", color: op.color ?? "#f2f6fb", metrosPorTextura: 6 });
+    particulas(mundo, { cantidad: 900, centro: C, caja: [22, 12, 22], color: "#ffffff", tam: 7, vel: [0.25, -1.1, 0], vaiven: 0.35, semilla: 41 });
+    return;
+  }
+  if (nombre === "desierto") {
+    suelo(mundo, { tipo: "arena", color: op.color ?? "#e8c17a", metrosPorTextura: 6 });
+    const r = azar(9); const mat = pintura(op.color ?? "#e3b86c", { suave: 0.5, mezclaSombra: 0.6 });
+    for (let i = 0; i < 9; i++) {
+      const d = malla(new THREE.SphereGeometry(1, 48, 24), mat);
+      const a = (i / 9) * 6.283 + r(), dist = 35 + r() * 60;
+      d.scale.set(14 + r() * 18, 3 + r() * 5, 9 + r() * 10);
+      d.position.set(C[0] + Math.sin(a) * dist, -1, C[2] - Math.abs(Math.cos(a)) * dist - 10); d.rotation.y = r() * 3;
+      marcar(d); mundo.escena.add(d);
+    }
+    particulas(mundo, { cantidad: 160, centro: C, caja: [20, 3, 20], color: "#f6deae", tam: 4, vel: [1.6, 0, 0.3], vaiven: 0.2, opacidad: 0.6, semilla: 51 });
+    return;
+  }
+  throw new Error(`No hay escenario «${nombre}». Hay: espacio, mar, cuerpo, nieve, desierto.`);
+}
+
 /** Cartel con texto (la cara del texto no se apaga con la sombra, para que se lea). */
 function cartel(mundo, { pos = [0, 0, 0], giro = 0, texto = "CARTEL", ancho = 2, alto = 0.8, fondo = "#f6e7c1", tinta = "#2a1d2a", palo = true } = {}) {
   const g = new THREE.Group();
@@ -1261,6 +1409,8 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
     modelo: (nombre, op) => modelo(mundo, nombre, op),
     /** El espacio: estrellas de fondo y planetas (con luz espacio). */
     estrellas: (op) => estrellas(mundo, op), planeta: (op) => planeta(mundo, op),
+    /** Escenarios listos: espacio, mar, cuerpo, nieve, desierto (y luz: el mismo nombre). Partículas sueltas: mundo.particulas(op). */
+    escenario: (nombre, op) => escenario(mundo, nombre, op), particulas: (op) => particulas(mundo, op),
     personaje: (op) => personaje(mundo, op), efecto: (tipo, op) => efecto(mundo, tipo, op),
     pintura, marcar: (obj, tipo, sombra) => { marcar(obj, tipo, sombra); return obj; },
     camara(planos) { mundo.camaraPlanos = crearCamara(planos); return mundo.camaraPlanos; },
