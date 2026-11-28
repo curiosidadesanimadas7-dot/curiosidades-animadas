@@ -273,9 +273,25 @@ const FRAG_PINTURA = /* glsl */ `
     vec3 luz = mix(mix(uLit, sh, uMezclaSombra), uLit, k);
     // caras: siempre claras, sólo teñidas un poco por la luz de la escena
     luz = mix(luz, vec3(mix(0.88, 1.0, k)), uNeutro);
+    // ── LUZ BONITA (29/11): volumen, cielo, brillo y borde de luz ──
+    vec3 V = normalize(uCam - vW);
+    float vivo = 1.0 - uNeutro;                     // las caras no se tocan
+    float plano = smoothstep(0.85, 0.98, abs(n.y)); // suelos y techos: sin brillo ni borde
+    // volumen en la parte iluminada: lo curvo se ve curvo (antes era un color plano)
+    luz *= mix(1.0, mix(0.70, 1.05, smoothstep(0.0, 0.85, ndl)), k * vivo);
+    // en sombra: lo que mira al cielo recibe más luz azulada, lo que mira al suelo, menos
+    luz *= mix(1.0, mix(0.80, 1.10, 0.5 + 0.5 * n.y), (1.0 - k) * vivo);
     vec3 base = uColor;
     if (uUsaMapa > 0.5) base *= texture2D(uMap, vUv).rgb;
     vec3 c = base * luz;
+    // brillo suave del sol (como plástico satinado)
+    vec3 Hm = normalize(uSol + V);
+    float esp = smoothstep(0.93, 0.985, dot(n, Hm)) * k * (1.0 - plano) * vivo;
+    c += esp * 0.16 * uLit;
+    // borde de luz: separa personajes y objetos del fondo
+    float fr = 1.0 - max(dot(n, V), 0.0);
+    float borde = smoothstep(0.45, 0.8, fr) * (1.0 - plano) * vivo;
+    c += borde * 0.38 * mix(base, uLit, 0.6) * mix(0.55, 1.0, k);
     if (uUsaEmis > 0.5) {
       float m = texture2D(uEmisMapa, vUv).r;
       float on = uEmisFuente > 0.5 ? uFarolas : uNoche;
@@ -995,13 +1011,13 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
     uniforms: {
       tColor: { value: null }, tInfo: { value: rtInfo.texture }, tProf: { value: rtInfo.depthTexture },
       uTexel: { value: new THREE.Vector2(1 / ancho, 1 / alto) }, uR: { value: ESTILO.anchoTinta * escala }, uRc: { value: ESTILO.anchoPliegue * escala },
-      uNear: { value: cam.near }, uFar: { value: cam.far }, uTinta: { value: lin(ESTILO.tintaMundo) },
+      uNear: { value: cam.near }, uFar: { value: cam.far }, uTinta: { value: lin(ESTILO.tintaMundo) }, uProj: { value: 1000 },
       uNiebla: U.uNiebla, uNieblaCerca: U.uNieblaCerca, uNieblaLejos: U.uNieblaLejos,
     },
     fragmentShader: /* glsl */ `
       uniform sampler2D tColor; uniform sampler2D tInfo; uniform sampler2D tProf;
       uniform vec2 uTexel; uniform float uR; uniform float uRc; uniform float uNear; uniform float uFar;
-      uniform vec3 uTinta; uniform vec3 uNiebla; uniform float uNieblaCerca; uniform float uNieblaLejos;
+      uniform vec3 uTinta; uniform float uProj; uniform vec3 uNiebla; uniform float uNieblaCerca; uniform float uNieblaLejos;
       varying vec2 vUv;
       float vz(vec2 uv) { float d = texture2D(tProf, uv).r; return uNear * uFar / (uFar - d * (uFar - uNear)); }
       // tinta en un punto: siluetas y saltos de profundidad (sólo en el lado cercano) + aristas convexas
@@ -1028,8 +1044,29 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
         }
         return t * (1.0 - smoothstep(uNieblaLejos * 0.85, uNieblaLejos * 1.7, z0));
       }
+      // sombreado de contacto (29/11): oscurece rincones y donde un objeto toca a otro.
+      // Compara cada par de muestras opuestas: en un plano 1/z es lineal y da 0; en un rincón, negativo.
+      float contacto(vec2 uv) {
+        float z0 = vz(uv);
+        if (z0 > uNieblaLejos * 0.8) return 0.0;
+        float o = 0.0;
+        for (int r = 0; r < 3; r++) {
+          float radio = uProj * (r == 0 ? 0.10 : r == 1 ? 0.25 : 0.50) / z0;
+          radio = min(radio, 140.0);
+          for (int i = 0; i < 4; i++) {
+            float a = (float(i) + float(r) * 0.37) * 0.7854;
+            vec2 off = vec2(cos(a), sin(a)) * radio * uTexel;
+            float za = vz(uv + off), zb = vz(uv - off);
+            if (abs(za - z0) > 0.9 || abs(zb - z0) > 0.9) continue;
+            float res = 2.0 - z0 / za - z0 / zb;
+            o += smoothstep(0.004, 0.05, -res);
+          }
+        }
+        return o / 12.0;
+      }
       void main() {
         vec3 col = texture2D(tColor, vUv).rgb;
+        col *= 1.0 - 0.6 * contacto(vUv);
         // 4 muestras desplazadas medio píxel: bordes de la tinta suaves, sin escalones ni rayas discontinuas
         vec2 h = uTexel * 0.25;
         float tinta = 0.25 * (tintaEn(vUv + vec2(-h.x, -h.y)) + tintaEn(vUv + vec2(h.x, -h.y)) + tintaEn(vUv + vec2(-h.x, h.y)) + tintaEn(vUv + vec2(h.x, h.y)));
@@ -1212,6 +1249,7 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
     renderer.setClearColor(0x000000, 1);
     // tinta encima del color
     matTinta.uniforms.tColor.value = rtColor.texture;
+    matTinta.uniforms.uProj.value = (alto * 0.5) / Math.tan(rad(cam.fov) * 0.5);
     quad.material = matTinta;
     renderer.setRenderTarget(destino); renderer.render(escQuad, camQuad);
   }
