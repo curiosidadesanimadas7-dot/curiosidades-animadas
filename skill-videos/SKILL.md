@@ -142,7 +142,8 @@ Pídele a Claude que monte el plan siguiendo la skill `hyperframes` y esta plant
 4. **`escena.js`.** El ejemplo de la panadería enseña todo. Se construye con estas piezas (todos los tiempos, en segundos de la transcripción):
    - **Sitio:**
      - Piezas hechas: `mundo.suelo`, `mundo.losa` (aceras y tarimas), `mundo.casa` (con `rotulo`, `toldo` y colores), `mundo.arbol`, `mundo.farola`, `mundo.banco`, `mundo.caja`, `mundo.cartel` y `mundo.nubes`.
-     - Lo que no exista (una máquina, un barco, una mesa), hazlo con formas simples de three.js (`BoxGeometry`, `CylinderGeometry`, `SphereGeometry`…). Usa `mundo.pintura(color)` y luego `mundo.marcar(objeto)` para que lleve tinta y sombra.
+     - **Modelos 3D de verdad (desde el 29/11): PRIMERO mira `modelos/CATALOGO.md`.** Hay ~1.200 modelos (comida, muebles, cocina, coches, ciudad, naturaleza, espacio, fábrica, supervivencia). Se cargan con `const mesa = await mundo.modelo("furniture-kit/table", { pos: [x, 0, z], ancho: 1.3, giro: 0 })` y salen con la misma luz y tinta que el resto. Para apoyar algo encima: `pos: [x, mesa.userData.tope, z]`. `color` tiñe el modelo entero (el protagonista, de color chillón). **Si hay un modelo que sirve, se usa SIEMPRE** en vez de montarlo con cajas: un objeto de verdad se reconoce en 1 segundo; una caja con un cilindro, no. Todos los `await mundo.modelo(...)` van ANTES de `await mundo.listo()`.
+     - Solo lo que no esté en el catálogo (una máquina rara, una molécula), hazlo con formas simples de three.js (`BoxGeometry`, `CylinderGeometry`, `SphereGeometry`…). Usa `mundo.pintura(color)` y luego `mundo.marcar(objeto)` para que lleve tinta y sombra.
      - Para mover cosas: `mundo.animar(t => …)`.
      - Interiores: suelo de `madera` o `baldosa`, paredes con `mundo.caja` o `mundo.losa`, y la cámara dentro.
    - **Personajes:** `mundo.personaje({ ropa, sombrero, colorSombrero, bigote, nino })`.

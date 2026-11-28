@@ -842,6 +842,58 @@ function caja(mundo, { pos = [0, 0, 0], tam = [1, 1, 1], color = "#c9944f", tipo
   marcar(m); mundo.escena.add(m); return m;
 }
 
+// ───────────────────────── modelos 3D de verdad (29/11) ─────────────────────────
+// Modelos .glb de Kenney (CC0: uso comercial sin citar) en modelos/<pack>/<nombre>.glb.
+// Se pintan con el MISMO material y la misma tinta que el resto del mundo, así que
+// encajan con el estilo. Mira modelos/CATALOGO.md para saber cuáles hay.
+const URL_GLTF = "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/loaders/GLTFLoader.js";
+const cacheModelos = new Map();
+const cacheMateriales = new Map();
+/**
+ * await mundo.modelo("food-kit/apple", { pos: [x, y, z], alto: 0.3, giro: 30 })
+ * op: pos (la BASE del modelo se apoya en pos[1]) · alto | ancho | escala · giro (grados, eje Y)
+ *     inclina [x, z] (grados) · color (tiñe todo el modelo) · sombra (true) · tinta ("mundo")
+ */
+async function modelo(mundo, nombre, op = {}) {
+  if (!cacheModelos.has(nombre)) {
+    const { GLTFLoader } = await import(URL_GLTF);
+    cacheModelos.set(nombre, new GLTFLoader().loadAsync(`./modelos/${nombre}.glb`).catch((e) => {
+      throw new Error(`No existe el modelo «${nombre}» (mira modelos/CATALOGO.md): ${e.message}`);
+    }));
+  }
+  const gltf = await cacheModelos.get(nombre);
+  const obj = gltf.scene.clone(true);
+  obj.traverse((m) => {
+    if (!m.isMesh) return;
+    const src = Array.isArray(m.material) ? m.material[0] : m.material;
+    const clave = `${src.uuid}|${op.color ?? ""}`;
+    if (!cacheMateriales.has(clave)) {
+      const hex = op.color ?? (src.color ? "#" + src.color.getHexString(THREE.SRGBColorSpace) : "#ffffff");
+      const mapa = src.map ?? null;
+      if (mapa) { mapa.anisotropy = 16; }
+      cacheMateriales.set(clave, pintura(op.color && mapa ? op.color : hex, { mapa }));
+    }
+    m.material = cacheMateriales.get(clave);
+  });
+  const caja0 = new THREE.Box3().setFromObject(obj);
+  const t = caja0.getSize(new THREE.Vector3());
+  const s = op.escala ?? (op.alto ? op.alto / Math.max(t.y, 1e-4) : op.ancho ? op.ancho / Math.max(t.x, t.z, 1e-4) : 1);
+  const g = new THREE.Group();
+  obj.scale.setScalar(s);
+  const c = caja0.getCenter(new THREE.Vector3());
+  obj.position.set(-c.x * s, -caja0.min.y * s, -c.z * s); // centrado y con la base en el suelo
+  g.add(obj);
+  const pos = op.pos ?? [0, 0, 0];
+  g.position.set(pos[0], pos[1] ?? 0, pos[2] ?? 0);
+  g.rotation.set(rad(op.inclina?.[0] ?? 0), rad(op.giro ?? 0), rad(op.inclina?.[1] ?? 0));
+  // medidas ya escaladas, para apoyar cosas encima: pos: [x, mesa.userData.tope, z]
+  g.userData.tope = g.position.y + t.y * s;
+  g.userData.medidas = [t.x * s, t.y * s, t.z * s];
+  marcar(g, op.tinta ?? "mundo", op.sombra !== false);
+  mundo.escena.add(g);
+  return g;
+}
+
 /** Cartel con texto (la cara del texto no se apaga con la sombra, para que se lea). */
 function cartel(mundo, { pos = [0, 0, 0], giro = 0, texto = "CARTEL", ancho = 2, alto = 0.8, fondo = "#f6e7c1", tinta = "#2a1d2a", palo = true } = {}) {
   const g = new THREE.Group();
@@ -1051,13 +1103,13 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
         if (z0 > uNieblaLejos * 0.8) return 0.0;
         float o = 0.0;
         for (int r = 0; r < 3; r++) {
-          float radio = uProj * (r == 0 ? 0.10 : r == 1 ? 0.25 : 0.50) / z0;
+          float radio = uProj * (r == 0 ? 0.07 : r == 1 ? 0.15 : 0.26) / z0;
           radio = min(radio, 140.0);
           for (int i = 0; i < 4; i++) {
             float a = (float(i) + float(r) * 0.37) * 0.7854;
             vec2 off = vec2(cos(a), sin(a)) * radio * uTexel;
             float za = vz(uv + off), zb = vz(uv - off);
-            if (abs(za - z0) > 0.9 || abs(zb - z0) > 0.9) continue;
+            if (abs(za - z0) > 0.5 || abs(zb - z0) > 0.5) continue;
             float res = 2.0 - z0 / za - z0 / zb;
             o += smoothstep(0.004, 0.05, -res);
           }
@@ -1066,7 +1118,7 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
       }
       void main() {
         vec3 col = texture2D(tColor, vUv).rgb;
-        col *= 1.0 - 0.6 * contacto(vUv);
+        col *= 1.0 - 0.5 * contacto(vUv);
         // 4 muestras desplazadas medio píxel: bordes de la tinta suaves, sin escalones ni rayas discontinuas
         vec2 h = uTexel * 0.25;
         float tinta = 0.25 * (tintaEn(vUv + vec2(-h.x, -h.y)) + tintaEn(vUv + vec2(h.x, -h.y)) + tintaEn(vUv + vec2(-h.x, h.y)) + tintaEn(vUv + vec2(h.x, h.y)));
@@ -1115,6 +1167,8 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
     suelo: (op) => suelo(mundo, op), losa: (op) => losa(mundo, op), casa: (op) => casa(mundo, op),
     arbol: (op) => arbol(mundo, op), farola: (op) => farola(mundo, op), banco: (op) => banco(mundo, op),
     caja: (op) => caja(mundo, op), cartel: (op) => cartel(mundo, op), nubes: (op) => nubes(mundo, op),
+    /** Modelo 3D de verdad (mira modelos/CATALOGO.md). Es async: await mundo.modelo(...). */
+    modelo: (nombre, op) => modelo(mundo, nombre, op),
     personaje: (op) => personaje(mundo, op), efecto: (tipo, op) => efecto(mundo, tipo, op),
     pintura, marcar: (obj, tipo, sombra) => { marcar(obj, tipo, sombra); return obj; },
     camara(planos) { mundo.camaraPlanos = crearCamara(planos); return mundo.camaraPlanos; },

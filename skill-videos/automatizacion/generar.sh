@@ -82,6 +82,8 @@ aviso "Creando el proyecto en $PROYECTO"
 mkdir -p "$PADRE"
 (cd "$PADRE" && npx --yes hyperframes init "$(basename "$PROYECTO")" --resolution portrait --non-interactive)
 cp -r "$SKILL/plantilla/." "$PROYECTO/"
+# Los modelos 3D (Kenney, CC0) que carga mundo.modelo(): ./modelos/<pack>/<nombre>.glb
+cp -r "$SKILL/modelos" "$PROYECTO/modelos"
 [ -f "$PROYECTO/escena.js" ] || morir "La plantilla no se ha copiado bien en $PROYECTO."
 
 # --- 2. El encargo -----------------------------------------------------------

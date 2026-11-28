@@ -89,6 +89,8 @@ Lo detalla la skill en los pasos 3 y 4; lo importante, resumido:
 - En `plan.md`, la columna **Tipo** (CON PERSONAJES / SOLO OBJETO) y la columna **Sonido**.
 - **Señales, iconos, flechas, cifras y gráficos van en 2D como pegatina** (capa `.pegatina`), no
   hechos con cajas 3D. Lo que hay que leer, entero en pantalla **también al final del acercamiento**.
+- **Objetos: primero el catálogo de modelos 3D** (`modelos/CATALOGO.md`, `await mundo.modelo(...)`).
+  Comida, muebles, cocina, coches, ciudad, naturaleza, espacio… Si existe, se usa el modelo y no cajas.
 - **Todo se tiene que reconocer en 1 segundo sin sonido.** Nada de bultos y bolas genéricas: emoji
   como pegatina si existe, forma característica si es 3D, y **etiqueta 2D** («PIEL», «BACTERIA»)
   en todo lo microscópico o abstracto. Las etiquetas, enteras dentro de la pantalla.
