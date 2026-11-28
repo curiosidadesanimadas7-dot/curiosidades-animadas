@@ -90,7 +90,7 @@ Lo detalla la skill en los pasos 3 y 4; lo importante, resumido:
 - **Señales, iconos, flechas, cifras y gráficos van en 2D como pegatina** (capa `.pegatina`), no
   hechos con cajas 3D. Lo que hay que leer, entero en pantalla **también al final del acercamiento**.
 - **Objetos: primero el catálogo de modelos 3D** (`modelos/CATALOGO.md`, `await mundo.modelo(...)`).
-  ~2.900 modelos: comida, animales, castillos, piratas, espacio, recreativas… Si existe, se usa el modelo y no
+  ~2.750 modelos: comida, animales, castillos, piratas, espacio, recreativas… Si existe, se usa el modelo y no
   cajas, pero SOLO lo que pinta algo en el tema. Escenarios listos (`mundo.escenario`: mar, cuerpo, nieve,
   desierto, espacio) solo si el vídeo va de eso.
 - **Todo se tiene que reconocer en 1 segundo sin sonido.** Nada de bultos y bolas genéricas: emoji
