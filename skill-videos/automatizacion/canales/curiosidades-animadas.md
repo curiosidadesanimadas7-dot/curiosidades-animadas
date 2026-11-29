@@ -74,23 +74,26 @@ por qué. El título y la portada se escriben desde ESO (lo que está en juego),
 (Ojo: sigue valiendo lo de arriba sobre actualidad: nada de morbo con víctimas reales recientes; la
 muerte o el peligro van como pregunta o historia, no como suceso.)
 
-**La semana temática (desde el 26/11).** El tema del día sale de esta tabla, según el día de la
-semana que pone en el título del encargo:
+**Los 3 pilares (desde el 30/11, Rubén).** El canal ya no va de curiosidades al azar: todo vídeo
+cae en UNO de estos tres pilares. El pilar de hoy lo pone el encargo («Pilar de hoy»); van rotando
+uno por día, así que cada pilar pasa por todos los días de la semana y la reseña del domingo puede
+compararlos sin que el día lo enrede.
 
-| Día | Tema | Por qué ese día |
+| Pilar | Qué entra | Qué NO entra |
 |---|---|---|
-| **Lunes** | 🎮 **Videojuegos**: curiosidades de juegos (cómo se hizo algo, por qué funciona así, récords, secretos) | Los vídeos de juegos rinden algo mejor el lunes y el martes; vuelven de jugar el finde |
-| **Martes** | 🏛️ **Historia**: un hecho o personaje real que suene increíble | El día casi no importa en educación |
-| **Miércoles** | 💻 **Tecnología e internet**: móviles, apps, IA, redes, por qué algo funciona así | Lo usan a diario; el día casi no importa |
-| **Jueves** | 🔬 **Ciencia y espacio** | Buen día para Shorts |
-| **Viernes** | 🤯 **La curiosidad más bestia de la semana**, la mejor bala | El mejor día para Shorts en varios estudios |
-| **Sábado** | 🧍 **Cuerpo humano / «¿qué pasa si…?»**: algo que le pasa a él | Más tiempo libre |
-| **Domingo** | 💸 **Dinero y el mundo**: por qué algo cuesta lo que cuesta, lugares y récords increíbles | El día más flojo: algo fácil de ver |
+| **peligro** — ☠️ Peligros y cuerpo humano | qué te pasa si…, cosas cotidianas que te pueden matar o hacer daño, el cuerpo llevado al límite, animales y fenómenos peligrosos | datos del cuerpo sin riesgo («tenemos 206 huesos») |
+| **dinero** — 💸 Dinero y cosas absurdas del mundo real | lo que cuesta algo y por qué, despilfarros, récords de dinero, leyes y decisiones absurdas, trucos con los que te sacan el dinero | economía de libro de texto |
+| **espacio** — 🚀 Espacio y misterios sin resolver | lo que te pasaría en el espacio, naves y misiones reales, planetas, señales y objetos raros, misterios que la ciencia aún no explica | astronomía sin nada en juego («Júpiter es grande») |
 
-Reglas encima de la tabla:
+Dentro del pilar, el tema sigue teniendo que pasar el filtro de «qué hay en juego» de arriba, y se
+elige el que más flipe. Las tres son temas «de ese estilo» para los escenarios y modelos: espacio →
+escenario `espacio` y naves de la NASA; peligro → `cuerpo`, `mar`, `nieve`, `desierto` cuando
+encajen; dinero → monedas, billetes, cofres, tiendas.
+
+Reglas encima de los pilares:
 1. **Si ha pasado algo TOCHO** (ver arriba: últimas 48 h, en todas partes, comprobable), manda
-   sobre el tema del día.
-2. **Si Rubén ha fijado un tema** («La idea de hoy», más abajo), manda ese.
+   sobre el pilar del día, y en `resumen.json` va `"pilar": "actualidad"`.
+2. **Si Rubén ha fijado un tema** («La idea de hoy», más abajo), manda ese; en `"pilar"`, el que más se le parezca.
 3. **Videojuegos sin copyright:** nada de personajes, logos, mapas ni capturas de ningún juego. Se
    cuenta la curiosidad con nuestros personajes y objetos genéricos (un mando, una pantalla, un
    «bloque» que no sea el de ningún juego). El nombre del juego puede decirse; dibujarlo, no.

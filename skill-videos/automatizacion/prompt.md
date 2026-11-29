@@ -1,6 +1,6 @@
 # Encargo: el vídeo de hoy para `{{CANAL}}` ({{DIA}} {{FECHA}})
 
-**Hoy es {{DIA}}.** Lo primero: busca con WebSearch si en las últimas 48 h ha pasado algo TOCHO (mira
+**Hoy es {{DIA}}. Pilar de hoy: `{{PILAR}}`** (mira «Los 3 pilares» en el brief del canal; si el brief no tiene pilares, ignóralo). Lo primero: busca con WebSearch si en las últimas 48 h ha pasado algo TOCHO (mira
 el brief). Si lo hay, ese es el vídeo. Si no, el tema sale de la semana temática del brief. Un tema
 fijado por Rubén manda sobre los dos.
 
@@ -205,7 +205,8 @@ script, así que la forma es exacta:
   "etiquetas": ["curiosidades", "cuerpo humano", "estómago"],
   "hashtags": ["#shorts", "#curiosidades", "#cuerpohumano", "#digestion"],
   "portada": { "gancho": "Tu tripa ruge", "clave": "LIMPIANDO", "segundo": 12.4 },
-  "forma": "C"
+  "forma": "C",
+  "pilar": "peligro"
 }
 ```
 
@@ -217,6 +218,7 @@ script, así que la forma es exacta:
   a 5, en minúsculas, sin tildes ni eñes, con `#shorts` siempre, y ninguno de relleno.
 - **`portada`**: lo mismo que le pasas a `portada.sh`, apuntado para poder repetirla.
 - **`forma`**: `"A"`, `"B"` o `"C"`, la forma de contarlo que has usado (la usa la reseña de los domingos para ver cuál funciona).
+- **`pilar`**: el pilar del vídeo (`peligro`, `dinero`, `espacio`, o `actualidad` si mandó una noticia tocha). Lo usa la reseña para ver qué pilar funciona.
 
 Cuando termines, di en un párrafo corto: el tema, cuánto dura el vídeo, qué pone la portada y si
 `check` y el repaso han salido limpios.

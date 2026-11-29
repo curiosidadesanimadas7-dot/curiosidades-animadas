@@ -24,6 +24,9 @@ SALIDA="${SALIDA:-$PWD/salida}"
 FECHA="$(TZ=Europe/Madrid date +%Y-%m-%d)"
 DIAS=(domingo lunes martes miércoles jueves viernes sábado)
 DIA="${DIAS[$(TZ=Europe/Madrid date +%w)]}"
+# El pilar del día (30/11): rota uno por día, para que cada pilar pase por todos los días de la semana.
+PILARES=(peligro dinero espacio)
+PILAR="${PILAR:-${PILARES[$(( ( $(date -u -d "$FECHA" +%s) / 86400 + 2 ) % 3 ))]}}"
 NOMBRE="${2:-$FECHA}"
 PROYECTO="$SALIDA/$CANAL/$NOMBRE"
 PADRE="$(dirname "$PROYECTO")"
