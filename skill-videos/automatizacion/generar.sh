@@ -97,6 +97,7 @@ ENCARGO="$PROYECTO/encargo.md"
   sed -e "s|{{CANAL}}|$CANAL|g" \
       -e "s|{{FECHA}}|$FECHA|g" \
       -e "s|{{DIA}}|$DIA|g" \
+      -e "s|{{PILAR}}|$PILAR|g" \
       -e "s|{{HISTORIAL}}|$HISTORIAL|g" \
       "$AQUI/prompt.md"
   echo
