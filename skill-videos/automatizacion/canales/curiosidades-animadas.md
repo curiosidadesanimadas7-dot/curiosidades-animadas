@@ -94,10 +94,7 @@ Reglas encima de los pilares:
 1. **Si ha pasado algo TOCHO** (ver arriba: últimas 48 h, en todas partes, comprobable), manda
    sobre el pilar del día, y en `resumen.json` va `"pilar": "actualidad"`.
 2. **Si Rubén ha fijado un tema** («La idea de hoy», más abajo), manda ese; en `"pilar"`, el que más se le parezca.
-3. **Videojuegos sin copyright:** nada de personajes, logos, mapas ni capturas de ningún juego. Se
-   cuenta la curiosidad con nuestros personajes y objetos genéricos (un mando, una pantalla, un
-   «bloque» que no sea el de ningún juego). El nombre del juego puede decirse; dibujarlo, no.
-4. Dentro del tema del día siguen valiendo todas las reglas de abajo: que flipe, que sea verdad y
+3. Dentro del pilar siguen valiendo todas las reglas de abajo: que flipe, que sea verdad y
    comprobado, y nada de libro de texto.
 
 **El test antes de elegir:** ¿alguien de 17 años lo mandaría a su grupo de amigos? Si la respuesta es
