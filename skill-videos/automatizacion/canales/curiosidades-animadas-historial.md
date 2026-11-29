@@ -9,3 +9,4 @@ No lo borres: es la memoria del canal.
 - 2026-11-26 — por qué el metal parece más frío que la madera aunque estén a la misma temperatura (conducción del calor) — El metal no está más frío que la madera: te roba el calor
 - 2026-11-27 — por qué España ha prohibido los vapers de sabores (real decreto del 24/11, qué lleva la nube de vapor, motivo y giro) — Te quitan el vaper de sandía: por esto lo ha prohibido España
 - 2026-11-28 — por qué no puedes hacerte cosquillas a ti mismo (el cerebelo predice y apaga el roce; experimento con robots de Londres, 1998) — Tú no puedes hacerte cosquillas: tu cerebro apaga el roce
+- 2026-11-29 — el centavo de EE. UU. cuesta 3,69 centavos de fabricar y pierde 85 millones al año (dinero; última acuñación el 12/11/2025) — Esta moneda pierde dinero cada vez que la fabrican
