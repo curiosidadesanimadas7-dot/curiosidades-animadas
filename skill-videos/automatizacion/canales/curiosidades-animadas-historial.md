@@ -10,3 +10,4 @@ No lo borres: es la memoria del canal.
 - 2026-11-27 — por qué España ha prohibido los vapers de sabores (real decreto del 24/11, qué lleva la nube de vapor, motivo y giro) — Te quitan el vaper de sandía: por esto lo ha prohibido España
 - 2026-11-28 — por qué no puedes hacerte cosquillas a ti mismo (el cerebelo predice y apaga el roce; experimento con robots de Londres, 1998) — Tú no puedes hacerte cosquillas: tu cerebro apaga el roce
 - 2026-11-29 — el centavo de EE. UU. cuesta 3,69 centavos de fabricar y pierde 85 millones al año (dinero; última acuñación el 12/11/2025) — Esta moneda pierde dinero cada vez que la fabrican
+- 2026-11-30 — qué te pasa si sales al espacio sin traje (saliva que hierve, inconsciencia en ~15 s, accidente de 1965 en cámara de vacío; espacio) — Sales al espacio sin traje: tienes 15 segundos
