@@ -85,8 +85,14 @@ aviso "Creando el proyecto en $PROYECTO"
 mkdir -p "$PADRE"
 (cd "$PADRE" && npx --yes hyperframes init "$(basename "$PROYECTO")" --resolution portrait --non-interactive)
 cp -r "$SKILL/plantilla/." "$PROYECTO/"
-# Los modelos 3D (Kenney, CC0) que carga mundo.modelo(): ./modelos/<pack>/<nombre>.glb
-cp -r "$SKILL/modelos" "$PROYECTO/modelos"
+# Estilo del vídeo: "2d" (dibujo plano, como el vídeo de referencia) o "3d" (el motor antiguo). Por defecto sigue "3d" hasta que un vídeo completo en 2D salga bien: entonces se cambia aquí a 2d.
+ESTILO_VIDEO="${ESTILO_VIDEO:-3d}"
+if [ "$ESTILO_VIDEO" = "2d" ]; then
+  cp -r "$SKILL/plantilla2d/." "$PROYECTO/"
+else
+  # Los modelos 3D (Kenney, CC0) que carga mundo.modelo(): ./modelos/<pack>/<nombre>.glb
+  cp -r "$SKILL/modelos" "$PROYECTO/modelos"
+fi
 [ -f "$PROYECTO/escena.js" ] || morir "La plantilla no se ha copiado bien en $PROYECTO."
 
 # --- 2. El encargo -----------------------------------------------------------
@@ -94,6 +100,26 @@ cp -r "$SKILL/modelos" "$PROYECTO/modelos"
 # que ya se han contado, para que no repita.
 ENCARGO="$PROYECTO/encargo.md"
 {
+  if [ "$ESTILO_VIDEO" = "2d" ]; then
+    cat <<'ADENDA2D'
+# ⚠️ ESTE VÍDEO ES EN 2D (manda sobre todo lo que pone más abajo)
+
+Desde el 1/12 los vídeos se dibujan en **2D plano**, no en 3D. En la carpeta del proyecto tienes `ESTILO2D.md` y
+`motor/estilo2d.js`: **LEE `ESTILO2D.md` ENTERO antes de montar nada.** Ahí está todo lo que hay (decorados, atrezos, mapa,
+personajes vestidos, cámara) y cómo se cuenta: un corte cada 1-2 segundos, tres lugares como mínimo, planos generales y
+primeros planos de caras, atrezo con texto, un protagonista fijo con su sombrero.
+
+**Ignora de este encargo y de `SKILL.md` todo lo que sea 3D:** `motor/estilo3d.js`, `mundo.casa/arbol/farola/caja/losa/suelo`,
+`mundo.modelo`, `mundo.escenario`, `mundo.planeta`, los modelos 3D y su catálogo, las luces, y los personajes 3D. En 2D la
+escena se monta con `import { crearMundo2d } from "./motor/estilo2d.js"` (mira el `escena.js` de ejemplo).
+
+**Lo que NO cambia:** el guion, la voz, `assets/transcript.json`, los subtítulos (`subtitulos.mjs`), las pegatinas 2D, las
+palabras clave, `sfx.json`, `resumen.json`, la portada, el historial, el pilar de hoy y todas las reglas del brief del canal.
+
+---
+
+ADENDA2D
+  fi
   sed -e "s|{{CANAL}}|$CANAL|g" \
       -e "s|{{FECHA}}|$FECHA|g" \
       -e "s|{{DIA}}|$DIA|g" \

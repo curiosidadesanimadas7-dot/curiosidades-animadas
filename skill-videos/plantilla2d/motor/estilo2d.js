@@ -259,16 +259,22 @@ export function crearMundo2d(cont, { ancho = ANCHO, alto = ALTO } = {}) {
     /** Pone un decorado (de la biblioteca) visible entre `desde` y `hasta` segundos. */
     decorado(nombre, { desde = 0, hasta = 9999, ...op } = {}) {
       const fn = DECORADOS[nombre]; if (!fn) throw new Error(`No hay decorado «${nombre}». Hay: ${Object.keys(DECORADOS).join(", ")}.`);
-      const g = fn(op); capaFondo.appendChild(g);
+      const g = fn(op); g.setAttribute("data-layout-ignore", "true"); capaFondo.appendChild(g);
       mundo.decorados.push({ g, desde, hasta }); return g;
     },
     /** Una cosa suelta dibujada con SVG (un atrezo de la biblioteca o el tuyo), visible entre desde y hasta. */
     atrezo(nombre, { desde = 0, hasta = 9999, frente = false, ...op } = {}) {
       const fn = ATREZOS[nombre]; if (!fn) throw new Error(`No hay atrezo «${nombre}». Hay: ${Object.keys(ATREZOS).join(", ")}.`);
-      const g = fn(op); (frente ? capaFrente : capaFondo).appendChild(g);
+      const g = fn(op); g.setAttribute("data-layout-ignore", "true"); (frente ? capaFrente : capaFondo).appendChild(g);
       mundo.decorados.push({ g, desde, hasta, op }); return g;
     },
+    /** Dibuja lo tuyo con SVG (un decorado o un objeto que no esté en la biblioteca): html = el contenido del <svg>, en coordenadas de pantalla (1080×1920). */
+    dibujar(html, { desde = 0, hasta = 9999, frente = false } = {}) {
+      const g = svgDe(html); g.setAttribute("data-layout-ignore", "true"); (frente ? capaFrente : capaFondo).appendChild(g); mundo.decorados.push({ g, desde, hasta }); return g;
+    },
     personaje: (op) => personaje2d(mundo, op),
+    /** Mapa animado con países, ciudades y flechas: await mundo.mapa({ region, ciudades, flechas, ... }). */
+    mapa: (op) => mapa(mundo, op),
     camara(keys) { mundo.camaraKeys = keys.slice().sort((a, b) => a.t - b.t); },
     render(t) {
       const c = estadoCamara(mundo.camaraKeys, t);
@@ -362,3 +368,176 @@ ATREZOS.cartel = ({ pos = [540, 900], texto = "CAFÉ", ancho = 320, alto = 90, f
   g.innerHTML = `<rect x="${-ancho / 2}" y="${-alto / 2}" width="${ancho}" height="${alto}" rx="8" fill="${fondo}" ${S}/><text x="0" y="${tam * 0.35}" font-family="Archivo Black, Montserrat, sans-serif" font-weight="900" font-size="${tam}" fill="${tinta}" text-anchor="middle">${texto}</text>`;
   return g;
 };
+
+// ───────────────────────────── más decorados (1/12) ─────────────────────────────
+const cielo = (id, a, b, h = 1300, X0 = -210, W = 1500) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="${X0}" y="0" width="${W}" height="${h}" fill="url(#${id})"/>`;
+const ventanaC = (x, y, w, h, marco = "#f4ead6") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#5f8bc0" ${S}/><rect x="${x - 10}" y="${y - 12}" width="${w + 20}" height="14" fill="${marco}" ${S}/><path d="M${x + w / 2} ${y} L${x + w / 2} ${y + h} M${x} ${y + h * 0.5} L${x + w} ${y + h * 0.5}" stroke="${TINTA}" stroke-width="4"/>`;
+const adoquines = (X0, W, y0, filas = 9) => {
+  let h = `<rect x="${X0}" y="${y0}" width="${W}" height="800" fill="#8f8f98"/>`;
+  for (let f = 0; f < filas; f++) { const y = y0 + 20 + f * f * 5 + f * 22; for (let x = X0 - (f % 2) * 50; x < X0 + W; x += 100 + f * 6) h += `<rect x="${x}" y="${y}" width="${96 + f * 6}" height="${20 + f * 3}" rx="8" fill="${f % 2 ? "#9a9aa4" : "#85858f"}" stroke="#6c6c76" stroke-width="2"/>`; }
+  return h;
+};
+
+/** Calle de ciudad vista de frente: fachadas con rótulos y toldos, adoquines, farola, quiosco y tranvía. */
+DECORADOS.calle = ({ rotulos = ["CAFÉ", "SASTRERÍA", "FARMACIA"], colores = ["#f6c89a", "#f6d98a", "#ef9f86"], toldos = ["#2f55b3", "#c9302c", "#2f55b3"], quiosco = "PRENSA", tranvia = "MADRID" } = {}) => {
+  const g = el("g"); let h = ""; const X0 = -210, W = 1500;
+  h += cielo("cielo-calle", "#7fb4e6", "#d7ecf8", 1000);
+  h += `<circle cx="900" cy="120" r="54" fill="#fff3b0" ${S}/>`;
+  const AN = 440;
+  for (let i = 0; i < 4; i++) {
+    const x = -200 + i * (AN + 10), col = colores[i % colores.length];
+    h += `<rect x="${x}" y="160" width="${AN}" height="1000" fill="${col}" ${S}/><rect x="${x}" y="160" width="${AN}" height="34" fill="${claro(col, 0.18)}" ${S}/>`;
+    for (let fila = 0; fila < 3; fila++) for (let c = 0; c < 2; c++) {
+      const vx = x + 54 + c * 190, vy = 240 + fila * 220;
+      h += ventanaC(vx, vy, 120, 150);
+      h += `<rect x="${vx - 14}" y="${vy + 118}" width="148" height="64" fill="none" ${S}/><path d="M${vx - 14} ${vy + 140} L${vx + 134} ${vy + 140}" stroke="${TINTA}" stroke-width="3"/>`;
+      if ((i + fila + c) % 3 === 0) h += `<rect x="${vx + 12}" y="${vy + 150}" width="28" height="28" fill="#d9532c" ${S}/>`;
+    }
+    h += `<rect x="${x}" y="890" width="${AN}" height="270" fill="${oscuro(col, 0.08)}" ${S}/>`;
+    h += `<rect x="${x + 40}" y="930" width="${AN - 80}" height="200" fill="#9ec4e2" ${S}/><path d="M${x + AN / 2} 930 L${x + AN / 2} 1130" stroke="${TINTA}" stroke-width="4"/>`;
+    h += `<rect x="${x + 50}" y="836" width="${AN - 100}" height="52" fill="#2a2530" ${S}/><text x="${x + AN / 2}" y="874" font-family="Archivo Black, Montserrat, sans-serif" font-weight="900" font-size="36" fill="#f6e7c1" text-anchor="middle">${rotulos[i % rotulos.length]}</text>`;
+    for (let k = 0; k < 8; k++) h += `<rect x="${x + 20 + k * 50}" y="900" width="50" height="46" fill="${k % 2 ? "#fff6e6" : toldos[i % toldos.length]}" ${S}/>`;
+  }
+  h += `<rect x="${X0}" y="1160" width="${W}" height="110" fill="#c9c6c4" ${S}/>` + adoquines(X0, W, 1270);
+  h += `<rect x="40" y="540" width="22" height="640" fill="#2f3a35" ${S}/><path d="M18 540 L84 540 L70 450 L32 450Z" fill="#fff0b8" ${S}/><path d="M26 450 L76 450 L51 410Z" fill="#2f3a35" ${S}/>`;
+  h += `<rect x="690" y="880" width="320" height="300" fill="#2f6b45" ${S}/><rect x="670" y="850" width="360" height="46" fill="#245a3a" ${S}/><text x="850" y="885" font-family="Archivo Black, Montserrat, sans-serif" font-weight="900" font-size="34" fill="#f6e7c1" text-anchor="middle">${quiosco}</text>`;
+  for (let k = 0; k < 3; k++) h += `<rect x="${712 + k * 98}" y="930" width="84" height="120" fill="#f4efe0" ${S}/><text x="${754 + k * 98}" y="970" font-family="Montserrat, sans-serif" font-weight="800" font-size="16" fill="${TINTA}" text-anchor="middle">GUERRA</text><path d="M${722 + k * 98} 990 L${786 + k * 98} 990 M${722 + k * 98} 1010 L${786 + k * 98} 1010" stroke="#bdb59c" stroke-width="4"/>`;
+  h += `<g transform="translate(120 1000)"><rect x="0" y="0" width="520" height="170" rx="14" fill="#f0c030" ${S}/><rect x="0" y="108" width="520" height="30" fill="#d6402f" ${S}/>` + [0, 1, 2, 3].map((k) => `<rect x="${24 + k * 120}" y="26" width="96" height="60" rx="6" fill="#a9d4ef" ${S}/>`).join("") + `<rect x="30" y="-30" width="140" height="30" rx="6" fill="#2f55b3" ${S}/><text x="100" y="-8" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" fill="#f6e7c1" text-anchor="middle">${tranvia}</text><circle cx="90" cy="172" r="22" fill="#2a2530" ${S}/><circle cx="430" cy="172" r="22" fill="#2a2530" ${S}/></g>`;
+  g.innerHTML = h; return g;
+};
+
+/** Playa del desembarco: atardecer, mar con barcos, arena con erizos antitanque y alambrada. */
+DECORADOS.playa = ({ cielo1 = "#e8a56a", cielo2 = "#f6dca8" } = {}) => {
+  const g = el("g"); let h = ""; const X0 = -210, W = 1500;
+  h += cielo("cielo-playa", cielo1, cielo2, 900);
+  h += `<circle cx="820" cy="300" r="70" fill="#fff3c0" ${S}/>`;
+  h += `<rect x="${X0}" y="720" width="${W}" height="620" fill="#6d8fa8"/>`;
+  for (let k = 0; k < 14; k++) { const y = 740 + k * 34; h += `<path d="M${X0} ${y} Q${X0 + 100} ${y - 12} ${X0 + 200} ${y} T${X0 + 400} ${y} T${X0 + 600} ${y} T${X0 + 800} ${y} T${X0 + 1000} ${y} T${X0 + 1200} ${y} T${X0 + 1400} ${y} T${X0 + 1500} ${y}" fill="none" stroke="${k % 2 ? "#86a8be" : "#587a92"}" stroke-width="5"/>`; }
+  for (let k = 0; k < 6; k++) { const x = 40 + k * 190, y = 690 + (k % 2) * 20; h += `<path d="M${x} ${y} L${x + 120} ${y} L${x + 100} ${y + 34} L${x + 14} ${y + 34}Z" fill="#59656b" ${S}/><rect x="${x + 40}" y="${y - 24}" width="40" height="24" fill="#6c777c" ${S}/>`; }
+  h += `<path d="M${X0} 1240 Q300 1180 700 1230 T${X0 + W} 1200 L${X0 + W} 1930 L${X0} 1930Z" fill="#e8d3a0" ${S}/><path d="M${X0} 1262 Q300 1202 700 1252 T${X0 + W} 1222" fill="none" stroke="#fff" stroke-width="10" opacity="0.8"/>`;
+  for (let k = 0; k < 4; k++) { const x = 90 + k * 280, y = 1330 + (k % 2) * 40; const d = `M${x - 50} ${y} L${x + 50} ${y + 90} M${x + 50} ${y} L${x - 50} ${y + 90} M${x} ${y - 20} L${x} ${y + 110}`; h += `<path d="${d}" stroke="${TINTA}" stroke-width="16" stroke-linecap="round"/><path d="${d}" stroke="#5a5560" stroke-width="9" stroke-linecap="round"/>`; }
+  h += `<path d="M${X0} 1500 L${X0 + W} 1500" stroke="${TINTA}" stroke-width="5"/>`;
+  for (let k = 0; k < 14; k++) h += `<path d="M${-190 + k * 100} 1500 l14 -14 m-14 14 l14 14 m-14 -14 l-14 -14 m14 14 l-14 14" stroke="${TINTA}" stroke-width="4"/>`;
+  g.innerHTML = h; return g;
+};
+
+/** Palacio: paredes rojas con molduras doradas, bandera, retrato, suelo de ajedrez y alfombra roja. */
+DECORADOS.palacio = ({ bandera = "uk" } = {}) => {
+  const g = el("g"); let h = ""; const X0 = -210, W = 1500;
+  h += `<rect x="${X0}" y="0" width="${W}" height="1240" fill="#a4242c"/>`;
+  for (let k = 0; k < 5; k++) { const x = X0 + 30 + k * 300; h += `<rect x="${x}" y="130" width="230" height="900" fill="none" stroke="#d9b73a" stroke-width="10"/><rect x="${x + 26}" y="156" width="178" height="848" fill="none" stroke="#d9b73a" stroke-width="4"/>`; }
+  h += `<rect x="${X0}" y="1210" width="${W}" height="40" fill="#d9b73a" ${S}/>`;
+  if (bandera === "uk") h += `<g transform="translate(60 40)"><rect x="0" y="0" width="300" height="180" fill="#1f3a80"/><path d="M0 0 L300 180 M300 0 L0 180" stroke="#f6f1e6" stroke-width="36"/><path d="M0 0 L300 180 M300 0 L0 180" stroke="#c9302c" stroke-width="12"/><path d="M150 0 L150 180 M0 90 L300 90" stroke="#f6f1e6" stroke-width="56"/><path d="M150 0 L150 180 M0 90 L300 90" stroke="#c9302c" stroke-width="32"/><rect x="0" y="0" width="300" height="180" fill="none" ${S}/></g><rect x="56" y="40" width="8" height="620" fill="#d9b73a" ${S}/>`;
+  h += `<rect x="520" y="150" width="300" height="360" fill="#d9b73a" ${S}/><rect x="544" y="174" width="252" height="312" fill="#6b3a2a" ${S}/><circle cx="670" cy="300" r="62" fill="#fdf8f3" ${S}/><path d="M580 486 Q670 360 760 486Z" fill="#1f3a80" ${S}/>`;
+  h += `<rect x="${X0}" y="1250" width="${W}" height="800" fill="#ece7dc"/>`;
+  for (let f = 0; f < 8; f++) { const y0 = 1250 + f * f * 9 + f * 18, y1 = 1250 + (f + 1) * (f + 1) * 9 + (f + 1) * 18; for (let c = -6; c < 14; c++) { if ((c + f) % 2) continue; const w0 = 120 + f * 18; h += `<rect x="${X0 + c * w0}" y="${y0}" width="${w0}" height="${y1 - y0}" fill="#2a2530"/>`; } }
+  h += `<path d="M380 1250 L700 1250 L900 1960 L120 1960Z" fill="#c9302c" ${S}/><path d="M410 1250 L170 1960 M670 1250 L850 1960" stroke="#d9b73a" stroke-width="8" fill="none"/>`;
+  g.innerHTML = h; return g;
+};
+
+/** Embajada: fachada de piedra, puerta con escalones, placa y farol. */
+DECORADOS.embajada = ({ placa = "BRITISH EMBASSY" } = {}) => {
+  const g = el("g"); let h = ""; const X0 = -210, W = 1500;
+  h += cielo("cielo-emb", "#8ec1ea", "#dcecf6", 700);
+  h += `<rect x="${X0}" y="120" width="${W}" height="1180" fill="#d8c8a6" ${S}/>`;
+  for (let f = 0; f < 18; f++) for (let c = 0; c < 11; c++) h += `<rect x="${X0 + c * 140 + (f % 2) * 70}" y="${140 + f * 64}" width="136" height="60" fill="${(f + c) % 3 ? "#d8c8a6" : "#ccbb96"}" stroke="#b4a37e" stroke-width="2"/>`;
+  h += `<rect x="330" y="360" width="420" height="700" fill="#5a3a26" ${S}/><rect x="360" y="392" width="360" height="668" fill="#7a4a2c" ${S}/><rect x="380" y="420" width="140" height="240" fill="#6b3f26" ${S}/><rect x="560" y="420" width="140" height="240" fill="#6b3f26" ${S}/><circle cx="690" cy="760" r="14" fill="#d9b73a" ${S}/>`;
+  h += `<rect x="260" y="1060" width="560" height="50" fill="#e8e0cc" ${S}/><rect x="220" y="1110" width="640" height="50" fill="#f0e8d6" ${S}/><rect x="180" y="1160" width="720" height="50" fill="#f6efde" ${S}/>`;
+  h += `<rect x="810" y="540" width="190" height="90" fill="#d9b73a" ${S}/><text x="905" y="580" font-family="Montserrat, sans-serif" font-weight="800" font-size="19" fill="${TINTA}" text-anchor="middle">${placa.split(" ")[0]}</text><text x="905" y="606" font-family="Montserrat, sans-serif" font-weight="800" font-size="19" fill="${TINTA}" text-anchor="middle">${placa.split(" ").slice(1).join(" ")}</text>`;
+  h += `<rect x="150" y="560" width="14" height="260" fill="#2f3a35" ${S}/><rect x="120" y="520" width="74" height="54" rx="6" fill="#fff0b8" ${S}/>`;
+  h += adoquines(X0, W, 1210, 8);
+  g.innerHTML = h; return g;
+};
+
+/** Campo con costa: batería de cañones y carros de combate sobre hierba, mar al fondo. */
+DECORADOS.campo = () => {
+  const g = el("g"); let h = ""; const X0 = -210, W = 1500;
+  h += cielo("cielo-campo", "#9ecbea", "#e4f1f6", 700);
+  h += `<rect x="${X0}" y="520" width="${W}" height="200" fill="#6f95ad"/><path d="M${X0} 560 L${X0 + W} 560 M${X0} 610 L${X0 + W} 610 M${X0} 660 L${X0 + W} 660" stroke="#88abc0" stroke-width="5"/>`;
+  h += `<path d="M${X0} 720 Q300 650 700 720 T${X0 + W} 700 L${X0 + W} 1930 L${X0} 1930Z" fill="#7cb84e" ${S}/>`;
+  for (let k = 0; k < 4; k++) h += `<g transform="translate(${60 + k * 270} ${770 + (k % 2) * 24})"><rect x="0" y="22" width="120" height="30" rx="6" fill="#5b6a44" ${S}/><rect x="30" y="0" width="60" height="26" rx="6" fill="#5b6a44" ${S}/><rect x="60" y="8" width="90" height="8" fill="#4a5738" ${S}/></g>`;
+  h += `<path d="M${X0} 1000 L${X0 + W} 1000" stroke="${TINTA}" stroke-width="4"/>`;
+  for (let k = 0; k < 15; k++) h += `<path d="M${-200 + k * 100} 1000 l0 -50" stroke="${TINTA}" stroke-width="4"/>`;
+  h += `<g transform="translate(180 1060)"><rect x="0" y="40" width="680" height="140" fill="#b9b3a6" ${S}/><rect x="80" y="-30" width="520" height="80" fill="#a8a296" ${S}/><rect x="-200" y="-6" width="360" height="40" fill="#6c6a60" ${S}/></g>`;
+  g.innerHTML = h; return g;
+};
+
+// ───────────────────────────── atrezos que cuentan la historia ─────────────────────────────
+ATREZOS.periodico = ({ pos = [540, 900], cabecera = "DIARIO", titular = "ALEMANIA AVANZA EN EUROPA", sub = "MADRID, ENERO 1941", tam = 1, giro = 0 } = {}) => {
+  const g = el("g", { transform: `translate(${pos[0]} ${pos[1]}) rotate(${giro}) scale(${tam})` });
+  const w = titular.split(" ");
+  g.innerHTML = `<rect x="-170" y="-130" width="340" height="260" fill="#f4efe0" ${S}/><rect x="-170" y="-130" width="340" height="40" fill="${TINTA}"/><text x="0" y="-100" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" fill="#f6e7c1" text-anchor="middle">${cabecera}</text><text x="0" y="-40" font-family="Archivo Black, Montserrat, sans-serif" font-weight="900" font-size="30" fill="#b33a3a" text-anchor="middle">${w.slice(0, 2).join(" ")}</text><text x="0" y="0" font-family="Archivo Black, Montserrat, sans-serif" font-weight="900" font-size="30" fill="${TINTA}" text-anchor="middle">${w.slice(2).join(" ")}</text><text x="0" y="40" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" fill="${TINTA}" text-anchor="middle">${sub}</text>` + [0, 1, 2].map((i) => `<path d="M-140 ${70 + i * 18} L140 ${70 + i * 18}" stroke="#bdb59c" stroke-width="5"/>`).join("");
+  return g;
+};
+ATREZOS.corcho = ({ pos = [540, 800], ancho = 900, alto = 1100, fotos = 12, rotulo = "AGENTE", semilla = 5, hilos = 14 } = {}) => {
+  const g = el("g", { transform: `translate(${pos[0]} ${pos[1]})` }); const r = azar(semilla);
+  let h = `<rect x="${-ancho / 2}" y="${-alto / 2}" width="${ancho}" height="${alto}" rx="16" fill="#b9814c" ${S}/><rect x="${-ancho / 2 + 22}" y="${-alto / 2 + 22}" width="${ancho - 44}" height="${alto - 44}" fill="#d9a56a" ${S}/>`;
+  const pts = []; const filasN = Math.max(1, Math.ceil(fotos / 3) - 1);
+  for (let i = 0; i < fotos; i++) { const c = i % 3, f = Math.floor(i / 3); pts.push([-ancho / 2 + 130 + c * ((ancho - 260) / 2) + (r() - 0.5) * 40, -alto / 2 + 150 + f * ((alto - 300) / filasN) + (r() - 0.5) * 30]); }
+  for (let i = 0; i < hilos; i++) { const a = pts[Math.floor(r() * pts.length)], b = pts[Math.floor(r() * pts.length)]; h += `<path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]}" stroke="#c9302c" stroke-width="4" opacity="0.9"/>`; }
+  pts.forEach(([x, y], i) => { const rot = (r() - 0.5) * 8; h += `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-70" y="-84" width="140" height="170" fill="#f6f1e6" ${S}/><rect x="-56" y="-70" width="112" height="100" fill="#3a3640"/><text x="0" y="12" font-family="Archivo Black, sans-serif" font-weight="900" font-size="64" fill="#f6f1e6" text-anchor="middle">?</text><text x="0" y="62" font-family="Montserrat, sans-serif" font-weight="800" font-size="17" fill="${TINTA}" text-anchor="middle">${rotulo} Nº ${i + 1}</text><circle cx="0" cy="-84" r="9" fill="#c9302c" ${S}/></g>`; });
+  g.innerHTML = h; return g;
+};
+
+// ───────────────────────────── mapa animado ─────────────────────────────
+const ES_PAISES = { "United Kingdom": "INGLATERRA", France: "FRANCIA", Spain: "ESPAÑA", Portugal: "PORTUGAL", Germany: "ALEMANIA", Italy: "ITALIA", Ireland: "IRLANDA", Belgium: "BÉLGICA", Netherlands: "P. BAJOS", Switzerland: "SUIZA", Austria: "AUSTRIA", Poland: "POLONIA", Russia: "RUSIA", Norway: "NORUEGA", Sweden: "SUECIA", Finland: "FINLANDIA", Denmark: "DINAMARCA", Morocco: "MARRUECOS", Algeria: "ARGELIA", Turkey: "TURQUÍA", Greece: "GRECIA", Romania: "RUMANÍA", Ukraine: "UCRANIA", "United States of America": "EE. UU.", Canada: "CANADÁ", Mexico: "MÉXICO", Brazil: "BRASIL", Argentina: "ARGENTINA", China: "CHINA", India: "INDIA", Japan: "JAPÓN", Egypt: "EGIPTO", Libya: "LIBIA", Czechia: "CHEQUIA", Hungary: "HUNGRÍA", Australia: "AUSTRALIA", "South Africa": "SUDÁFRICA", "Saudi Arabia": "ARABIA S.", Iran: "IRÁN", Iraq: "IRAK", Tunisia: "TÚNEZ", Bulgaria: "BULGARIA", Serbia: "SERBIA" };
+export const REGIONES = { europa: [[-14, 34], [34, 61]], mundo: [[-170, -56], [175, 76]], espana: [[-10.5, 35.5], [4.8, 44.2]], mediterraneo: [[-10, 29], [38, 47]], norteamerica: [[-130, 15], [-55, 56]], asia: [[25, 0], [150, 62]], africa: [[-20, -36], [55, 38]], sudamerica: [[-82, -56], [-34, 14]], oriente: [[24, 12], [65, 44]], atlantico: [[-80, 5], [10, 60]] };
+let _geo = null;
+async function cargarGeo() {
+  if (_geo) return _geo;
+  const [d3, topo, datos] = await Promise.all([
+    import("https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/+esm"), import("https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm"),
+    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json").then((r) => r.json()),
+  ]);
+  _geo = { d3, paises: topo.feature(datos, datos.objects.countries).features };
+  return _geo;
+}
+/**
+ * Mapa que se dibuja con países en colores planos, ciudades con su nombre y flechas que se trazan solas.
+ *   await mundo.mapa({ region: "europa", pos:[540,900], ancho: 1000, alto: 1300, desde, hasta,
+ *     ciudades: [{ n: "Londres", lon: -0.12, lat: 51.5 }, ...], resaltar: ["FRANCIA"],
+ *     flechas: [{ de: [-3.7, 40.4], a: [-0.12, 51.5], t: 2, dur: 1.5, color: "#c9302c" }] })
+ */
+async function mapa(mundo, { region = "europa", pos = [540, 900], ancho = 1000, alto = 1300, desde = 0, hasta = 9999, ciudades = [], flechas = [], resaltar = [], nombres = true, frente = false } = {}) {
+  const { d3, paises } = await cargarGeo();
+  const [[x0, y0], [x1, y1]] = REGIONES[region] ?? region;
+  const caja = { type: "MultiPoint", coordinates: [[x0, y0], [x1, y1]] };
+  const proy = d3.geoMercator().fitExtent([[0, 0], [ancho, alto]], caja);
+  const cam = d3.geoPath(proy);
+  const g = el("g", { transform: `translate(${pos[0] - ancho / 2} ${pos[1] - alto / 2})` });
+  const clip = `clip-mapa-${mundo.decorados.length}`;
+  let h = `<defs><clipPath id="${clip}"><rect width="${ancho}" height="${alto}" rx="18"/></clipPath></defs><rect width="${ancho}" height="${alto}" rx="18" fill="#a9cfe0" ${S}/><g clip-path="url(#${clip})">`;
+  const paleta = ["#a8c47a", "#e8c88a", "#f0d9a8", "#c9d98a", "#e6b98a"];
+  paises.forEach((p, i) => {
+    const nom = p.properties.name; const es = ES_PAISES[nom];
+    const col = resaltar.includes(es) ? "#e07a5f" : paleta[(nom.length + i) % paleta.length];
+    h += `<path d="${cam(p) ?? ""}" fill="${col}" stroke="#5a4a3a" stroke-width="1.6"/>`;
+  });
+  if (nombres) paises.forEach((p) => { const es = ES_PAISES[p.properties.name]; if (!es) return; const c = proy(d3.geoCentroid(p)); if (!c || c[0] < 30 || c[0] > ancho - 30 || c[1] < 30 || c[1] > alto - 30) return; h += `<text x="${c[0]}" y="${c[1]}" font-family="Archivo Black, Montserrat, sans-serif" font-weight="900" font-size="${es.length > 8 ? 22 : 28}" fill="#4a3a2a" opacity="0.8" text-anchor="middle" stroke="#f6f1e6" stroke-width="4" paint-order="stroke">${es}</text>`; });
+  for (const c of ciudades) { const [x, y] = proy([c.lon, c.lat]); h += `<circle cx="${x}" cy="${y}" r="9" fill="#2a2530" stroke="#f6f1e6" stroke-width="3"/><text x="${x + 14}" y="${y - 10}" font-family="Montserrat, sans-serif" font-weight="800" font-size="26" fill="${TINTA}" stroke="#f6f1e6" stroke-width="5" paint-order="stroke">${c.n}</text>`; }
+  h += `</g>`;
+  g.innerHTML = h;
+  const flechasG = [];
+  for (const f of flechas) {
+    const A = proy(f.de), B = proy(f.a), mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2 - Math.hypot(B[0] - A[0], B[1] - A[1]) * 0.18;
+    const col = f.color ?? "#c9302c";
+    const p = el("path", { d: `M${A[0]} ${A[1]} Q${mx} ${my} ${B[0]} ${B[1]}`, fill: "none", stroke: col, "stroke-width": 12, "stroke-linecap": "round" });
+    const cab = el("path", { d: "M0 0 L-34 -18 L-34 18Z", fill: col, stroke: TINTA, "stroke-width": 4, "stroke-linejoin": "round" });
+    g.appendChild(p); g.appendChild(cab);
+    flechasG.push({ p, cab, len: p.getTotalLength(), f });
+  }
+  g.setAttribute("data-layout-ignore", "true");
+  (frente ? mundo.capaFrente : mundo.capaFondo).appendChild(g);
+  mundo.decorados.push({ g, desde, hasta });
+  mundo.animaciones.push((t) => {
+    for (const { p, cab, len, f } of flechasG) {
+      const u = suave((t - f.t) / (f.dur ?? 1.2));
+      p.setAttribute("stroke-dasharray", `${len} ${len}`); p.setAttribute("stroke-dashoffset", String(len * (1 - u)));
+      const pt = p.getPointAtLength(len * u), pt2 = p.getPointAtLength(Math.min(len, len * u + 2));
+      const ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+      cab.setAttribute("transform", `translate(${pt.x} ${pt.y}) rotate(${ang})`); cab.setAttribute("display", u > 0.02 ? "inline" : "none");
+    }
+  });
+  return g;
+}
+export { mapa };
