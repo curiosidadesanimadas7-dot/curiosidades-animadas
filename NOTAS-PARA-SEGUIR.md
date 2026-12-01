@@ -1,0 +1,33 @@
+# Notas para seguir (estado a 2/12/2026) — pégalas en una conversación nueva si hace falta
+
+## Qué es esto
+Canal de YouTube **Curiosidades Animadas**, todo automático en GitHub Actions (repo público `curiosidadesanimadas7-dot/curiosidades-animadas`). Cada día a las ~4:30 (Madrid) genera un Short con Claude Sonnet vía `claude -p` en el plan Pro de Rubén, y lo sube privado y programado (se publica solo a las 18:30). Cada domingo a las 21:00 manda la **reseña semanal a su Gmail** (secretos `GMAIL_CORREO` y `GMAIL_CLAVE_APP`; ya no es una issue pública). Modal está parado: no reactivar. Rubén prefiere respuestas breves en español y que se le corrija si se equivoca. Nunca pegar tokens ni claves en el chat; los secretos los crea él. `gh` está instalado e iniciado en su PC.
+
+## Decisiones recientes
+1. **3 pilares** que rotan por día (`generar.sh` calcula el pilar): `peligro`, `dinero`, `espacio`. Cada vídeo lleva `"pilar"` en `resumen.json`; la reseña los compara.
+2. **Filtro «qué hay en juego»** y reglas de gancho en `skill-videos/automatizacion/canales/curiosidades-animadas.md` (fotograma 0 en grande, cifra brutal antes del segundo 3).
+3. **Desde el 2/12 los vídeos diarios son 2D** (`ESTILO_VIDEO=2d` por defecto en `skill-videos/automatizacion/generar.sh`). Si falla: `ESTILO_VIDEO=3d`. Es el primer vídeo completo con el motor 2D: **revisar el del día** (fotogramas, fallos, cupo gastado).
+4. Rubén **autoriza mezclar tramos 3D dentro de los vídeos 2D** cuando ayude a explicar algo.
+5. Rubén dice que **le gustan dos estilos de referencia** (vídeos en la carpeta del proyecto `C:\Users\ruben\Desktop\CURIOSIDADES ANIMADAS YT`):
+   - `videoplayback (2).mp4` — historia del espía Garbo: 2D plano, muñecos vestidos con contorno, decorados cargados de detalle, atrezo con texto (mapa, calendario, periódico, corcho), un corte cada ~1,2 s. **Ya construido** en `skill-videos/plantilla2d/`.
+   - `videoplayback (4).mp4` — «de la 1G a la 5G»: estilo EXPLICATIVO sin personajes, fondo oscuro con degradado y brillo (un color por concepto), objeto héroe pulido y con volumen (móvil, antena, grifo, coche), ondas de neón animadas, iconos (candado, 0101), metáforas visuales, subtítulos pequeños ARRIBA con la palabra clave en recuadro azul. **Pendiente de construir.**
+   - Hay más vídeos en Descargas (`Grabación 2026-11-25 215922.mp4`, `videoplayback (1).mp4`) que Rubén aún no ha confirmado.
+
+## Lo construido (todo en `skill-videos/`)
+- `plantilla2d/motor/estilo2d.js`: muñecos SVG (9 trajes, 10 sombreros, 14 caras, 10 poses, `pj.habla` abre la boca), decorados (`despacho`, `calle`, `playa`, `palacio`, `embajada`, `campo`), atrezos (`calendario`, `documento`, `cartel`, `periodico`, `corcho`), `await mundo.mapa(...)` con datos reales (d3-geo + world-atlas por CDN), cámara con zoom/cortes, `mundo.dibujar(svg)` para lo propio.
+- `plantilla2d/ESTILO2D.md`: la guía que lee Claude cada día. `plantilla2d/index.html`, `escena.js` de ejemplo.
+- `generar.sh` antepone un encargo «ESTE VÍDEO ES EN 2D» e ignora lo 3D.
+- Motor 3D intacto en `plantilla/motor/estilo3d.js`, con 5.023 modelos en `modelos/` (catálogo en `modelos/CATALOGO.md` + `modelos/catalogo/<tema>.md`), escenarios `habitacion, ciudad, bosque, playa, montana, volcan, mar, cuerpo, nieve, desierto, espacio`, personajes vestidos 3D (`traje`) y `mundo.alfombra`.
+- `ESTADO.md` lleva una fila por cada cambio.
+
+## Pendiente (en este orden)
+1. **Revisar el vídeo 2D de mañana** cuando Rubén diga «revisa el vídeo de hoy» (artefacto de la ejecución en Actions; sacar fotogramas con ffmpeg; mirar cupo en claude.ai → Ajustes → Uso).
+2. **Modo explicativo** en `plantilla2d` (estilo `videoplayback (4).mp4`): fondos con degradado y brillo, objetos héroe (móviles, antena, grifo, coche), ondas de neón animadas, contadores, subtítulos arriba con palabra clave en recuadro; decidir 2D con degradados/glow (más barato en cupo) y reservar 3D para volumen real.
+3. **Modo mixto 2D+3D**: un canvas 3D con `estilo3d.js` visible solo en tramos pedidos; copiar `modelos/` al proyecto solo si el vídeo los usa.
+4. Analizar el resto de vídeos de referencia de Rubén (tecnología, espacio…) y añadir lo que falte (decorados, atrezos, efectos).
+5. Elegir con datos qué pilar rinde mejor tras 3-4 semanas de reseñas; ver si los vídeos de 60-75 s rinden más que los de 45 s.
+
+## Cosas a tener en cuenta
+- Cada vídeo se genera con Sonnet; un 2D denso gasta más cupo del Pro (medirlo antes/después).
+- Los vídeos diarios se publican solos a las 18:30; un fallo del motor nuevo se vería en público.
+- Rubén me pidió que le avisara cerca del 85 % de contexto y que, antes de acabarse, le diera todo para pegarlo en otra conversación (este archivo cumple esa función).
