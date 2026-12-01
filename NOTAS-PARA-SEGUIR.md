@@ -21,6 +21,8 @@ Canal de YouTube **Curiosidades Animadas**, todo automático en GitHub Actions (
 - Motor 3D intacto en `plantilla/motor/estilo3d.js`, con 5.023 modelos en `modelos/` (catálogo en `modelos/CATALOGO.md` + `modelos/catalogo/<tema>.md`), escenarios `habitacion, ciudad, bosque, playa, montana, volcan, mar, cuerpo, nieve, desierto, espacio`, personajes vestidos 3D (`traje`) y `mundo.alfombra`.
 - `ESTADO.md` lleva una fila por cada cambio.
 
+- **Separación 2D/3D (2/12):** en 2D, `generar.sh` usa `automatizacion/prompt2d.md` y `skill-videos/SKILL2D.md` (sin nada de 3D), copia `plantilla2d/` y borra `motor/estilo3d.js`; `plantilla2d/index.html` ya no carga three.js. El 3D sigue en `prompt.md`/`SKILL.md`/`plantilla/` para `ESTILO_VIDEO=3d`.
+
 ## Pendiente (en este orden)
 1. **Revisar el vídeo 2D de mañana** cuando Rubén diga «revisa el vídeo de hoy» (artefacto de la ejecución en Actions; sacar fotogramas con ffmpeg; mirar cupo en claude.ai → Ajustes → Uso).
 2. **Modo explicativo** en `plantilla2d` (estilo `videoplayback (4).mp4`): fondos con degradado y brillo, objetos héroe (móviles, antena, grifo, coche), ondas de neón animadas, contadores, subtítulos arriba con palabra clave en recuadro; decidir 2D con degradados/glow (más barato en cupo) y reservar 3D para volumen real.
