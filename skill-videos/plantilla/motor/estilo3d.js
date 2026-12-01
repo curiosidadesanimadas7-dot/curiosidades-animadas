@@ -71,6 +71,36 @@ export const LUCES = {
     saturacion: 1.25, ventanas: 1, farolas: 1,
   },
   // escenarios (29/11): úsalos con mundo.escenario(nombre) y luz: nombre en la cámara
+  interior: {
+    lit: [1.08, 0.98, 0.84], shade: [0.5, 0.45, 0.6],
+    cieloArriba: "#d8c7b0", cieloHorizonte: "#e9dcc8",
+    nieblaCerca: 30, nieblaLejos: 120, sol: { az: 140, el: 50 },
+    saturacion: 1.05, ventanas: 0, farolas: 0,
+  },
+  bosque: {
+    lit: [1.0, 1.04, 0.78], shade: [0.34, 0.5, 0.52],
+    cieloArriba: "#6fa4c8", cieloHorizonte: "#d6ecc6",
+    nieblaCerca: 10, nieblaLejos: 95, sol: { az: 125, el: 38 },
+    saturacion: 1.12, ventanas: 0, farolas: 0,
+  },
+  playa: {
+    lit: [1.2, 1.02, 0.82], shade: [0.5, 0.5, 0.74],
+    cieloArriba: "#2f9ae0", cieloHorizonte: "#cfeaf6",
+    nieblaCerca: 40, nieblaLejos: 520, sol: { az: 120, el: 52 },
+    saturacion: 1.15, ventanas: 0, farolas: 0,
+  },
+  montana: {
+    lit: [1.0, 1.02, 1.1], shade: [0.42, 0.5, 0.78],
+    cieloArriba: "#3d7fd0", cieloHorizonte: "#d7e6f6",
+    nieblaCerca: 40, nieblaLejos: 520, sol: { az: 130, el: 30 },
+    saturacion: 1.08, ventanas: 0, farolas: 0,
+  },
+  volcan: {
+    lit: [1.3, 0.8, 0.5], shade: [0.34, 0.2, 0.34],
+    cieloArriba: "#35101c", cieloHorizonte: "#c4492a",
+    nieblaCerca: 25, nieblaLejos: 330, sol: { az: 140, el: 28 },
+    saturacion: 1.15, ventanas: 0, farolas: 0,
+  },
   mar: {
     lit: [0.78, 1.0, 1.06], shade: [0.2, 0.34, 0.52],
     cieloArriba: "#0b4f93", cieloHorizonte: "#1a8db5",
@@ -775,8 +805,12 @@ function malla(geo, mat, pos, rot) {
 
 /** Suelo enorme: se funde con el horizonte gracias a la niebla. */
 function suelo(mundo, { tipo = "adoquin", color = "#c9b8a0", metrosPorTextura = 4, tam = 1600 } = {}) {
+  // Escenario lejos del origen (varios lugares en un vídeo): su suelo es más pequeño y 2 cm más alto
+  // que el grande, para tapar al de abajo sin pelearse con él.
+  const E = mundo._esc, lejos = E && Math.hypot(E[0], E[2]) > 1;
+  if (lejos) tam = 380;
   const mapa = texturaDe(pintarSuelo(tipo, color, 3), [tam / metrosPorTextura, tam / metrosPorTextura]);
-  const m = malla(new THREE.PlaneGeometry(tam, tam), pintura("#ffffff", { mapa }), [0, 0, 0], [-Math.PI / 2, 0, 0]);
+  const m = malla(new THREE.PlaneGeometry(tam, tam), pintura("#ffffff", { mapa }), lejos ? [E[0], 0.02, E[2]] : [0, 0, 0], [-Math.PI / 2, 0, 0]);
   marcar(m, "mundo", false);
   mundo.escena.add(m); return m;
 }
@@ -1069,6 +1103,157 @@ function texturaVenas(semilla) {
   return texturaDe(c, [6, 1]);
 }
 
+// ───────────────────── más escenarios y fondos (1/12) ─────────────────────
+/** Alfombra a ras de suelo, ya con la altura buena (nada de cajas finas a y=0, que parpadean). */
+function alfombra(mundo, { pos = [0, 0], ancho = 3, fondo = 2, color = "#c0392b", borde = null, giro = 0, y = 0 } = {}) {
+  const g = new THREE.Group();
+  g.add(malla(new THREE.BoxGeometry(ancho, 0.04, fondo), pintura(borde ?? oscurecer(color, 0.25), { suave: 0.3 }), [0, 0.02, 0]));
+  g.add(malla(new THREE.BoxGeometry(ancho * 0.84, 0.05, fondo * 0.8), pintura(color, { suave: 0.3 }), [0, 0.025, 0]));
+  g.position.set(pos[0], y, pos[1]); g.rotation.y = rad(giro); marcar(g, "mundo", false); mundo.escena.add(g); return g;
+}
+
+/** Habitación con paredes (fondo, izquierda y derecha), ventana y rodapié. El frente queda abierto para la cámara. */
+function habitacion(mundo, op = {}) {
+  const C = op.centro ?? [0, 0, 0];
+  const W = op.ancho ?? 9, D = op.fondo ?? 8, H = op.alto ?? 3.4;
+  const col = op.color ?? "#e9c9a2", cz = C[2];
+  suelo(mundo, { tipo: "cesped", color: "#6d8f4e", metrosPorTextura: 4 });
+  const mapa = texturaDe(pintarSuelo("madera", op.suelo ?? "#b9854f", 4), [W / 2, D / 2]);
+  const piso = malla(new THREE.PlaneGeometry(W, D), pintura("#ffffff", { mapa }), [C[0], 0.03, cz], [-Math.PI / 2, 0, 0]);
+  marcar(piso, "mundo", false); mundo.escena.add(piso);
+  const pared = pintura(col, { suave: 0.1 }), friso = pintura(oscurecer(col, 0.2));
+  const fondoP = malla(new THREE.BoxGeometry(W + 0.4, H, 0.2), pared, [C[0], H / 2, cz - D / 2]);
+  const izq = malla(new THREE.BoxGeometry(0.2, H, D), pared, [C[0] - W / 2 - 0.1, H / 2, cz]);
+  const der = malla(new THREE.BoxGeometry(0.2, H, D), pared, [C[0] + W / 2 + 0.1, H / 2, cz]);
+  for (const m of [fondoP, izq, der]) { marcar(m); mundo.escena.add(m); }
+  const rodF = malla(new THREE.BoxGeometry(W, 0.16, 0.06), friso, [C[0], 0.11, cz - D / 2 + 0.13]);
+  const rodI = malla(new THREE.BoxGeometry(0.06, 0.16, D), friso, [C[0] - W / 2 + 0.03, 0.11, cz]);
+  const rodD = malla(new THREE.BoxGeometry(0.06, 0.16, D), friso, [C[0] + W / 2 - 0.03, 0.11, cz]);
+  for (const m of [rodF, rodI, rodD]) { marcar(m, "mundo", false); mundo.escena.add(m); }
+  // ventana en la pared del fondo
+  const [cv] = lienzo(8, 8); cv.getContext("2d").fillStyle = "#fff"; cv.getContext("2d").fillRect(0, 0, 8, 8);
+  const marco = malla(new THREE.BoxGeometry(2.2, 1.6, 0.08), pintura("#f4ead6"), [C[0] + W * 0.18, H * 0.58, cz - D / 2 + 0.14]);
+  const cristal = malla(new THREE.BoxGeometry(1.9, 1.3, 0.05), pintura("#bfe3ff", { emisivo: cv, colorEmisivo: "#cfe9ff" }), [C[0] + W * 0.18, H * 0.58, cz - D / 2 + 0.19]);
+  const cruz1 = malla(new THREE.BoxGeometry(0.07, 1.3, 0.06), pintura("#f4ead6"), [C[0] + W * 0.18, H * 0.58, cz - D / 2 + 0.22]);
+  const cruz2 = malla(new THREE.BoxGeometry(1.9, 0.07, 0.06), pintura("#f4ead6"), [C[0] + W * 0.18, H * 0.58, cz - D / 2 + 0.22]);
+  for (const m of [marco, cristal, cruz1, cruz2]) { marcar(m, "mundo", false); mundo.escena.add(m); }
+  if (op.alfombra !== false) alfombra(mundo, { pos: [C[0] - W * 0.05, cz + D * 0.05], ancho: W * 0.45, fondo: D * 0.4, color: op.colorAlfombra ?? "#c0392b", y: 0.03 });
+}
+
+/** Calle de ciudad: asfalto con raya, aceras, casas a los dos lados, farolas y árboles. La calle va a lo largo de -Z. */
+function ciudad(mundo, op = {}) {
+  const C = op.centro ?? [0, 0, 0];
+  suelo(mundo, { tipo: "asfalto", color: "#4b4b55", metrosPorTextura: 6 });
+  const r = azar(op.semilla ?? 13);
+  const colores = ["#d98a5f", "#e6c069", "#8fb7d9", "#c97b84", "#9cc79a", "#b9a1d6", "#e3d2b4"];
+  for (const lado of [-1, 1]) {
+    losa(mundo, { desde: [lado < 0 ? -8 : 5, -190], hasta: [lado < 0 ? -5 : 8, 30], alto: 0.14, tipo: "baldosa", color: "#c9c6c4" });
+    for (let i = 0; i < 14; i++) {
+      const z = C[2] + 14 - i * 13;
+      casa(mundo, { pos: [C[0] + lado * 14, z], giro: lado < 0 ? 90 : -90, ancho: 10 + Math.floor(r() * 3), alto: 5 + Math.floor(r() * 10), fondo: 10, color: colores[Math.floor(r() * colores.length)], semilla: 3 + i + (lado > 0 ? 40 : 0) });
+    }
+    for (let i = 0; i < 14; i++) farola(mundo, { pos: [C[0] + lado * 6.4, C[2] + 10 - i * 14] });
+    for (let i = 0; i < 9; i++) arbol(mundo, { pos: [C[0] + lado * 6.8, C[2] + 3 - i * 20], alto: 4.5 + r() * 2, semilla: 5 + i });
+  }
+  const raya = pintura("#f3e7b0", { recibe: false });
+  for (let i = 0; i < 40; i++) { const m = malla(new THREE.PlaneGeometry(0.25, 3), raya, [C[0], 0.03, C[2] + 20 - i * 6], [-Math.PI / 2, 0, 0]); marcar(m, "mundo", false); mundo.escena.add(m); }
+}
+
+/** Bosque: muchos árboles alrededor de un claro (el camino libre va por el centro), rocas y polen en el aire. */
+function bosque(mundo, op = {}) {
+  const C = op.centro ?? [0, 0, 0];
+  suelo(mundo, { tipo: "cesped", color: op.color ?? "#5f9a45", metrosPorTextura: 5 });
+  const r = azar(op.semilla ?? 5);
+  const verdes = ["#4f9a3f", "#5fae4a", "#3f8a4a", "#7ab648", "#2f7a46"];
+  for (let i = 0; i < 90; i++) {
+    const x = C[0] + (r() - 0.5) * 90, z = C[2] + 8 - r() * 100;
+    if (Math.abs(x - C[0]) < 3.6 && z > C[2] - 30) continue;
+    arbol(mundo, { pos: [x, z], alto: 4 + r() * 6, color: verdes[Math.floor(r() * verdes.length)], semilla: 1 + i });
+  }
+  const roca = pintura("#8f8c93", { suave: 0.2 });
+  for (let i = 0; i < 16; i++) {
+    const m = malla(new THREE.DodecahedronGeometry(0.4 + r() * 0.9, 0), roca, [C[0] + (r() - 0.5) * 30, 0.2, C[2] + 4 - r() * 40], [r() * 3, r() * 3, 0]);
+    m.scale.y = 0.6; marcar(m); mundo.escena.add(m);
+  }
+  particulas(mundo, { cantidad: 140, centro: C, caja: [26, 7, 26], color: "#fff6c0", tam: 4, vel: [0.1, 0.12, 0], vaiven: 0.5, opacidad: 0.7, semilla: 61 });
+}
+
+/** Playa: arena, mar al fondo con espuma, palmeras y nubes. El mar está a lo largo de -Z (a unos 28 m). */
+function playa(mundo, op = {}) {
+  const C = op.centro ?? [0, 0, 0];
+  suelo(mundo, { tipo: "arena", color: op.color ?? "#f0dca8", metrosPorTextura: 5 });
+  const AN = Math.hypot(C[0], C[2]) > 1 ? 500 : 1600; // si hay varios lugares, el mar no tapa a los demás
+  const mar = malla(new THREE.PlaneGeometry(AN, 800), pintura("#25a9cc", { suave: 0.3, mezclaSombra: 0.4 }), [C[0], 0.02, C[2] - 428], [-Math.PI / 2, 0, 0]);
+  marcar(mar, "mundo", false); mundo.escena.add(mar);
+  const hondo = malla(new THREE.PlaneGeometry(AN, 500), pintura("#1b7fb8", { suave: 0.3, mezclaSombra: 0.4 }), [C[0], 0.03, C[2] - 560], [-Math.PI / 2, 0, 0]);
+  marcar(hondo, "mundo", false); mundo.escena.add(hondo);
+  const espuma = [];
+  for (let k = 0; k < 3; k++) {
+    const e = malla(new THREE.PlaneGeometry(AN, 1.6 - k * 0.4), pintura("#f6fcff", { recibe: false, mezclaSombra: 0.2 }), [C[0], 0.05 + k * 0.01, C[2] - 28 - k * 3.2], [-Math.PI / 2, 0, 0]);
+    marcar(e, "mundo", false); mundo.escena.add(e); espuma.push(e);
+  }
+  mundo.animaciones.push((t) => { espuma.forEach((e, k) => { e.position.z = C[2] - 28 - k * 3.2 + Math.sin(t * 0.8 + k) * 0.7; }); });
+  const r = azar(op.semilla ?? 8);
+  for (let i = 0; i < 7; i++) {
+    const g = new THREE.Group(); const alto = 5 + r() * 2.5;
+    const tr = malla(new THREE.CylinderGeometry(0.14, 0.22, alto, 8), pintura("#9a6b3f"), [0, alto / 2, 0]); tr.rotation.z = 0.18; g.add(tr);
+    for (let k = 0; k < 7; k++) {
+      const h = malla(new THREE.ConeGeometry(0.28, 2.1, 4), pintura(k % 2 ? "#2f9a4a" : "#3fae52", { suave: 0.2 }), [Math.cos(k * 0.9) * 1.1 + 0.45, alto - 0.1, Math.sin(k * 0.9) * 1.1]);
+      h.rotation.set(Math.sin(k * 0.9) * 1.1, 0, -Math.cos(k * 0.9) * 1.1 + 1.57); h.scale.y = 1; g.add(h);
+    }
+    g.position.set(C[0] + (r() - 0.5) * 40, 0, C[2] - 4 - r() * 18); marcar(g); mundo.escena.add(g);
+  }
+  nubes(mundo, { cantidad: 7 });
+}
+
+/** Montañas nevadas al fondo, pinos y nieve cayendo. */
+function montana(mundo, op = {}) {
+  const C = op.centro ?? [0, 0, 0];
+  suelo(mundo, { tipo: "arena", color: op.color ?? "#eef3f8", metrosPorTextura: 6 });
+  const r = azar(op.semilla ?? 4);
+  for (let i = 0; i < 11; i++) {
+    const x = C[0] + (i - 5) * 55 + (r() - 0.5) * 30, h = 90 + r() * 90, R = 55 + r() * 35, z = C[2] - 170 - r() * 120;
+    const roca = malla(new THREE.ConeGeometry(R, h, 7), pintura("#7a869b", { suave: 0.3 }), [x, h / 2 - 1, z]);
+    const cima = malla(new THREE.ConeGeometry(R * 0.42, h * 0.42, 7), pintura("#ffffff", { suave: 0.3 }), [x, h - h * 0.21 - 1, z]);
+    for (const m of [roca, cima]) { marcar(m); mundo.escena.add(m); }
+  }
+  for (let i = 0; i < 40; i++) {
+    const x = C[0] + (r() - 0.5) * 70, z = C[2] + 6 - r() * 70;
+    if (Math.abs(x - C[0]) < 3) continue;
+    const g = new THREE.Group(), alto = 4 + r() * 4;
+    g.add(malla(new THREE.CylinderGeometry(0.15, 0.2, alto * 0.3, 8), pintura("#6b4a33"), [0, alto * 0.15, 0]));
+    for (let k = 0; k < 3; k++) g.add(malla(new THREE.ConeGeometry(alto * (0.34 - k * 0.08), alto * 0.42, 9), pintura(k === 2 ? "#e9f1f4" : "#2f6a4a", { suave: 0.15 }), [0, alto * (0.4 + k * 0.22), 0]));
+    g.position.set(x, 0, z); marcar(g); mundo.escena.add(g);
+  }
+  particulas(mundo, { cantidad: 600, centro: C, caja: [22, 12, 22], color: "#ffffff", tam: 6, vel: [0.3, -0.9, 0], vaiven: 0.3, semilla: 71 });
+}
+
+/** Volcán: ceniza oscura, un volcán enorme con el cráter encendido, ríos de lava y chispas que suben. */
+function volcan(mundo, op = {}) {
+  const C = op.centro ?? [0, 0, 0];
+  suelo(mundo, { tipo: "tierra", color: op.color ?? "#3d3036", metrosPorTextura: 5 });
+  const [cm] = lienzo(8, 8); cm.getContext("2d").fillStyle = "#fff"; cm.getContext("2d").fillRect(0, 0, 8, 8);
+  const lava = () => pintura("#ff7a1f", { emisivo: cm, colorEmisivo: "#ff6a1a", recibe: false });
+  const V = [C[0] + (op.x ?? 0), C[2] - 240];
+  const cuerpo = malla(new THREE.CylinderGeometry(16, 95, 120, 28), pintura("#4a3a42", { suave: 0.25 }), [V[0], 60, V[1]]);
+  const boca = malla(new THREE.CylinderGeometry(15, 16, 3, 24), lava(), [V[0], 121, V[1]]);
+  for (const m of [cuerpo, boca]) { marcar(m); mundo.escena.add(m); }
+  const r = azar(op.semilla ?? 6);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * 6.283 + r() * 0.4;
+    const rio = malla(new THREE.PlaneGeometry(4 + r() * 3, 108), lava(), [V[0] + Math.sin(a) * 40, 58, V[1] + Math.cos(a) * 40], [0, 0, 0]);
+    rio.lookAt(V[0] + Math.sin(a) * 200, 0, V[1] + Math.cos(a) * 200); rio.rotateX(-0.9);
+    marcar(rio, "mundo", false); mundo.escena.add(rio);
+  }
+  const roca = pintura("#2b2227", { suave: 0.2 });
+  for (let i = 0; i < 25; i++) {
+    const m = malla(new THREE.DodecahedronGeometry(0.5 + r() * 1.3, 0), roca, [C[0] + (r() - 0.5) * 50, 0.3, C[2] + 4 - r() * 60], [r() * 3, r() * 3, 0]);
+    m.scale.y = 0.7; marcar(m); mundo.escena.add(m);
+  }
+  particulas(mundo, { cantidad: 260, centro: [V[0], 100, V[1]], caja: [40, 70, 40], color: "#ffb347", tam: 7, vel: [0.2, 3.2, 0], vaiven: 1.2, semilla: 81 });
+  particulas(mundo, { cantidad: 160, centro: C, caja: [24, 8, 24], color: "#ff9a3c", tam: 4, vel: [0.1, 0.8, 0], vaiven: 0.6, opacidad: 0.7, semilla: 83 });
+}
+
 /**
  * Escenario listo: pone el suelo, el fondo y lo que se mueve. Después, en la cámara, luz: "<nombre>".
  *   "espacio"  → estrellas (los planetas, con mundo.planeta)
@@ -1076,9 +1261,19 @@ function texturaVenas(semilla) {
  *   "cuerpo"   → túnel de una vena (a lo largo del eje Z) con glóbulos rojos que pasan
  *   "nieve"    → suelo nevado y copos cayendo
  *   "desierto" → arena, dunas y calima
+ *   "habitacion" → cuarto con paredes, ventana y alfombra (luz: "interior")
+ *   "ciudad"   → calle con casas, aceras, farolas y árboles (luz: dia/atardecer/noche)
+ *   "bosque"   → árboles alrededor de un claro, rocas y polen (luz: bosque)
+ *   "playa"    → arena, mar con espuma, palmeras (luz: playa)
+ *   "montana"  → picos nevados, pinos y nieve (luz: montana)
+ *   "volcan"   → volcán con lava y chispas (luz: volcan)
  * op.centro: dónde pasa la acción (por defecto [0,0,0]).
  */
 function escenario(mundo, nombre, op = {}) {
+  mundo._esc = op.centro ?? [0, 0, 0];
+  try { escenario0(mundo, nombre, op); } finally { mundo._esc = null; }
+}
+function escenario0(mundo, nombre, op = {}) {
   const C = op.centro ?? [0, 0, 0];
   if (nombre === "espacio") { estrellas(mundo, op); return; }
   if (nombre === "mar") {
@@ -1139,7 +1334,13 @@ function escenario(mundo, nombre, op = {}) {
     particulas(mundo, { cantidad: 160, centro: C, caja: [20, 3, 20], color: "#f6deae", tam: 4, vel: [1.6, 0, 0.3], vaiven: 0.2, opacidad: 0.6, semilla: 51 });
     return;
   }
-  throw new Error(`No hay escenario «${nombre}». Hay: espacio, mar, cuerpo, nieve, desierto.`);
+  if (nombre === "habitacion") { habitacion(mundo, op); return; }
+  if (nombre === "ciudad") { ciudad(mundo, op); return; }
+  if (nombre === "bosque") { bosque(mundo, op); return; }
+  if (nombre === "playa") { playa(mundo, op); return; }
+  if (nombre === "montana") { montana(mundo, op); return; }
+  if (nombre === "volcan") { volcan(mundo, op); return; }
+  throw new Error(`No hay escenario «${nombre}». Hay: espacio, mar, cuerpo, nieve, desierto, habitacion, ciudad, bosque, playa, montana, volcan.`);
 }
 
 /** Cartel con texto (la cara del texto no se apaga con la sombra, para que se lea). */
@@ -1421,6 +1622,8 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
     estrellas: (op) => estrellas(mundo, op), planeta: (op) => planeta(mundo, op),
     /** Escenarios listos: espacio, mar, cuerpo, nieve, desierto (y luz: el mismo nombre). Partículas sueltas: mundo.particulas(op). */
     escenario: (nombre, op) => escenario(mundo, nombre, op), particulas: (op) => particulas(mundo, op),
+    /** Alfombra a ras de suelo (úsala en vez de una caja fina a y=0: esa parpadea). */
+    alfombra: (op) => alfombra(mundo, op),
     personaje: (op) => personaje(mundo, op), efecto: (tipo, op) => efecto(mundo, tipo, op),
     pintura, marcar: (obj, tipo, sombra) => { marcar(obj, tipo, sombra); return obj; },
     camara(planos) { mundo.camaraPlanos = crearCamara(planos); return mundo.camaraPlanos; },
@@ -1469,6 +1672,15 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
     async listo() {
       try { await document.fonts.ready; } catch (e) { /* sin fuentes: sigue */ }
       for (const exp of Object.keys(EXPRESIONES)) for (const p of [0, 1, 2]) renderer.initTexture(texturaCara(exp, p));
+      // Antiparpadeo (1/12): lo plano pegado al suelo (alfombras, rayas, manchas) se sube 1 cm, porque a la
+      // misma altura que el suelo pelea con él y «aparece y desaparece» al mover la cámara.
+      escena.updateMatrixWorld(true);
+      const caja = new THREE.Box3(), tam = new THREE.Vector3();
+      escena.traverse((m) => {
+        if (!m.isMesh || m.userData.tinta === "personaje" || m.userData.sinAntiparpadeo) return;
+        caja.setFromObject(m); if (caja.isEmpty()) return; caja.getSize(tam);
+        if (tam.y < 0.09 && caja.min.y > -0.03 && caja.min.y < 0.03 && Math.max(tam.x, tam.z) > 0.4 && Math.max(tam.x, tam.z) < 500) m.position.y += 0.012;
+      });
       await renderer.compileAsync(escena, cam);
       // primer fotograma de calentamiento + lectura de un píxel: así la GPU termina antes del primer seek
       mundo.render(0);

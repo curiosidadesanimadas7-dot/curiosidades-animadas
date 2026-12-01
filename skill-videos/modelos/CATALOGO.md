@@ -1,6 +1,6 @@
 # Catálogo de modelos 3D — ÍNDICE
 
-5023 modelos gratuitos con permiso de uso comercial (Kenney, KayKit y Poly Haven: CC0; NASA: dominio
+5022 modelos gratuitos con permiso de uso comercial (Kenney, KayKit y Poly Haven: CC0; NASA: dominio
 público, sin usar sus logotipos). Se cargan con `await mundo.modelo("<carpeta>/<nombre>", { pos, alto, giro })`
 y salen con la misma luz y tinta que el resto del mundo.
 
@@ -16,7 +16,7 @@ y salen con la misma luz y tinta que el resto del mundo.
 |---|---|---|
 | `catalogo/espacio.md` | **Espacio** (380) | cohetes, naves y sondas REALES de la NASA, astronautas, rover, bases en otros planetas, interior de naves |
 | `catalogo/comida.md` | **Comida y cocina** (366) | fruta, platos, hamburguesas, pizza, latas, ingredientes, utensilios, restaurante |
-| `catalogo/casa.md` | **Casa y muebles** (339) | salón, cocina, baño, dormitorio, electrodomésticos, lámparas, decoración, libros |
+| `catalogo/casa.md` | **Casa y muebles** (338) | salón, cocina, baño, dormitorio, electrodomésticos, lámparas, decoración, libros |
 | `catalogo/tecnologia.md` | **Tecnología, ciencia y herramientas** (343) | portátil, consola, mando, cámara, reloj, bombilla, microscopio, química, herramientas, fábrica, objetos varios |
 | `catalogo/ciudad.md` | **Ciudad, tiendas y transporte** (1063) | edificios, calles, carreteras, tiendas y súper, coches, trenes, barcos, carreras |
 | `catalogo/naturaleza.md` | **Naturaleza y animales** (495) | árboles, cactus, rocas, cuevas, acampada, ANIMALES |
