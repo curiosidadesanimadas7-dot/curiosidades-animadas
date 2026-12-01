@@ -568,8 +568,9 @@ export const NOMBRES_POSES = Object.keys(POSES);
 /**
  * Crea un personaje 3D del estilo: cabeza de judía blanca, cuerpo de alubia,
  * piernas y brazos de palito ciruela con manos de punto, contorno ciruela.
- * op: { ropa, piel, sombrero: 'gorra'|'sombrero'|'cocinero'|'pelo'|'casco'|'gorro'|null,
- *       colorSombrero, bigote, nino, escala, semilla }
+ * op: { ropa, piel, sombrero: 'gorra'|'sombrero'|'cocinero'|'pelo'|'casco'|'gorro'|'quepis'|'osito'|null,
+ *       colorSombrero, bigote, nino, escala, semilla,
+ *       traje: 'americana'|'traje'|'oficinista'|'soldado'|'militar'|'guardia'|'medico'|'obrero'|'vestido' → personaje VESTIDO estilo referencia (+ ropa/pantalon para cambiar colores) }
  * Después rellena sus pistas (todas en segundos):
  *   pj.camino = [[t, x, z, y?], ...] dónde está (y = altura del suelo, p. ej. 0,15 en la acera); entre puntos distintos, anda
  *   pj.mirar  = [[t, grados], ...]    hacia dónde mira cuando está quieto (0 = hacia +z)
@@ -577,10 +578,31 @@ export const NOMBRES_POSES = Object.keys(POSES);
  *   pj.poses  = [[t, 'saludo'], ...]  brazos (ver NOMBRES_POSES)
  *   pj.saltos = [t, ...]              un saltito de alegría o susto
  */
+export const TRAJES = {
+  // personajes VESTIDOS, como los del vídeo de referencia (desde el 1/12): cabeza grande, cuerpo con ropa de verdad,
+  // brazos con manga, manos blancas, piernas cortas con zapatos.
+  americana: { ropa: "#8a5a33", pantalon: "#6e4524", zapato: "#241812", camisa: "#f6f1e6", corbata: "#2f55b3", botones: true },
+  traje:     { ropa: "#39486f", pantalon: "#2e3a58", zapato: "#1c1a22", camisa: "#f6f1e6", corbata: "#b33a3a", botones: true },
+  oficinista:{ ropa: "#e8e4da", pantalon: "#4a4660", zapato: "#241812", camisa: "#f6f1e6", corbata: "#b33a3a" },
+  soldado:   { ropa: "#6b7a4a", pantalon: "#5c6a3e", zapato: "#2a2118", cinturon: "#4a3a24", bolsas: true, botones: true },
+  militar:   { ropa: "#2f4a8a", pantalon: "#2b3f78", zapato: "#15141a", camisa: "#f6f1e6", corbata: "#202642", banda: "#c9a227", medallas: true, botones: true },
+  guardia:   { ropa: "#c9302c", pantalon: "#1c1a22", zapato: "#111111", cinturon: "#e8e0c8", botones: true },
+  medico:    { ropa: "#f4f6f8", pantalon: "#dfe6ee", zapato: "#e8ecf0", camisa: "#f4f6f8" },
+  obrero:    { ropa: "#3d6fb3", pantalon: "#2f5688", zapato: "#2a1d18", cinturon: "#6b4a2a" },
+  vestido:   { ropa: "#d9534f", pantalon: "#7a3d60", zapato: "#2a1d18" },
+};
 export function personaje(mundo, op = {}) {
   const W = 0.46 * (op.escala ?? 1) * (op.nino ? 0.86 : 1);
   const R = W / 2, HH = 0.93 * W;
-  const piernas = (op.nino ? 1.0 : 1.4) * HH, torsoAlto = (op.nino ? 0.85 : 1.1) * HH;
+  const TJ = op.traje ? { ...(TRAJES[op.traje] ?? TRAJES.traje), ...(op.ropa ? { ropa: op.ropa } : {}), ...(op.pantalon ? { pantalon: op.pantalon } : {}) } : null;
+  const piernas = TJ ? 0.62 * HH : (op.nino ? 1.0 : 1.4) * HH, torsoAlto = TJ ? 1.0 * HH : (op.nino ? 0.85 : 1.1) * HH;
+  // dibuja una pieza de ropa con su contorno de tinta
+  const pieza = (padre, geo, mat, pos, rot, esc) => {
+    const m = new THREE.Mesh(geo, mat); if (pos) m.position.set(...pos); if (rot) m.rotation.set(...rot); if (esc) m.scale.set(...esc);
+    padre.add(m);
+    const h = casco(geo, 0.014 * W, 0.02 * W); if (pos) h.position.set(...pos); if (rot) h.rotation.set(...rot); if (esc) h.scale.set(...esc);
+    padre.add(h); return m;
+  };
   const tinta = plano(ESTILO.tintaPersonaje);
   const raiz = new THREE.Group();     // posición en el suelo y giro
   const cuerpo = new THREE.Group();   // sube/baja al andar e inclina
@@ -617,8 +639,25 @@ export function personaje(mundo, op = {}) {
   }
   const torso = new THREE.Group();
   torso.position.y = piernas + (torsoAlto + 0.12 * HH) / 2 - 0.04 * HH;
-  torso.add(new THREE.Mesh(geoTor, pintura(op.ropa ?? "#d9534f", { suave: 0.35, mezclaSombra: 0.85 })));
+  torso.add(new THREE.Mesh(geoTor, pintura(TJ?.ropa ?? op.ropa ?? "#d9534f", { suave: 0.35, mezclaSombra: 0.85, ...(TJ ? { neutro: 0.4 } : {}) })));
   torso.add(casco(geoTor, 0.018 * W, 0.035 * W));
+  if (TJ) {
+    const zf = tw * 0.5 * 0.82;                       // cara delantera del torso
+    const yAlto = (torsoAlto + 0.12 * HH) / 2;
+    const mc = (c, o = {}) => pintura(c, { suave: 0.3, mezclaSombra: 0.8, ...o });
+    if (TJ.camisa) {   // cuello y camisa en V
+      pieza(torso, new THREE.ConeGeometry(tw * 0.2, tw * 0.5, 3), mc(TJ.camisa), [0, yAlto - 0.2 * W, zf * 0.92], [Math.PI, 0, 0], [1.2, 0.7, 0.35]);
+    }
+    if (TJ.corbata) {
+      pieza(torso, new THREE.ConeGeometry(0.05 * W, 0.34 * W, 4), mc(TJ.corbata), [0, yAlto - 0.36 * W, zf * 1.0], [Math.PI, 0, 0], [1, 1, 0.4]);
+      pieza(torso, new THREE.SphereGeometry(0.04 * W, 8, 6), mc(TJ.corbata), [0, yAlto - 0.18 * W, zf * 1.0]);
+    }
+    if (TJ.botones) for (let k = 0; k < 3; k++) torso.add(new THREE.Mesh(new THREE.SphereGeometry(0.018 * W, 6, 5), mc("#e9d8a0")).translateX(0.1 * W * (k % 2 ? 1 : -1) * 0).translateY(-0.04 * W - k * 0.2 * W).translateZ(zf * 1.02));
+    if (TJ.cinturon) pieza(torso, new THREE.CylinderGeometry(tw * 0.5 * 0.9, tw * 0.5 * 0.9, 0.07 * W, 20), mc(TJ.cinturon), [0, -yAlto + 0.3 * W, 0], null, [1, 1, 0.82]);
+    if (TJ.bolsas) for (const lado of [-1, 1]) pieza(torso, new THREE.BoxGeometry(0.15 * W, 0.15 * W, 0.06 * W), mc(TJ.cinturon ?? "#4a3a24"), [lado * 0.22 * W, -yAlto + 0.42 * W, zf * 0.98]);
+    if (TJ.banda) pieza(torso, new THREE.BoxGeometry(0.08 * W, 1.0 * W, 0.04 * W), mc(TJ.banda), [0.05 * W, 0.02 * W, zf * 1.0], [0, 0, 0.75]);
+    if (TJ.medallas) for (let k = 0; k < 3; k++) pieza(torso, new THREE.CylinderGeometry(0.035 * W, 0.035 * W, 0.015 * W, 10), mc(k % 2 ? "#d9b73a" : "#c14a3a"), [-0.2 * W + k * 0.08 * W, 0.18 * W, zf * 1.02], [Math.PI / 2, 0, 0]);
+  }
   cuerpo.add(torso);
 
   // piernas: un trazo de 0,055 W, pies redondeados hacia delante
@@ -626,6 +665,12 @@ export function personaje(mundo, op = {}) {
   const crearPierna = (lado) => {
     const g = new THREE.Group();
     g.position.set(lado * 0.15 * W, piernas, 0);
+    if (TJ) {
+      const gp = 0.13 * W;
+      pieza(g, new THREE.CapsuleGeometry(gp / 2, piernas - gp * 1.1, 6, 12), pintura(TJ.pantalon, { suave: 0.3, mezclaSombra: 0.8, neutro: 0.4 }), [0, -piernas / 2 + gp * 0.2, 0]);
+      pieza(g, new THREE.SphereGeometry(0.1 * W, 14, 10), pintura(TJ.zapato, { suave: 0.3, mezclaSombra: 0.6 }), [lado * 0.01 * W, -piernas + 0.055 * W, 0.06 * W], null, [0.95, 0.6, 1.5]);
+      cuerpo.add(g); return g;
+    }
     const pierna = new THREE.Mesh(new THREE.CylinderGeometry(grosor / 2, grosor / 2, piernas, 8), tinta);
     pierna.position.y = -piernas / 2; g.add(pierna);
     const pie = new THREE.Mesh(new THREE.CapsuleGeometry(0.035 * W, 0.15 * W, 4, 8), tinta);
@@ -640,6 +685,16 @@ export function personaje(mundo, op = {}) {
   const crearBrazo = (lado) => {
     const hombro = new THREE.Group();
     hombro.position.set(lado * tw * 0.42, piernas + torsoAlto * 0.78, 0);
+    if (TJ) {
+      const ga = 0.105 * W, matM = pintura(TJ.ropa, { suave: 0.3, mezclaSombra: 0.8, neutro: 0.4 });
+      pieza(hombro, new THREE.CapsuleGeometry(ga / 2, largoBrazo / 2 - ga * 0.6, 5, 10), matM, [0, -largoBrazo / 4, 0]);
+      const codo = new THREE.Group(); codo.position.y = -largoBrazo / 2; hombro.add(codo);
+      pieza(codo, new THREE.CapsuleGeometry(ga * 0.46, largoBrazo / 2 - ga * 0.6, 5, 10), matM, [0, -largoBrazo / 4, 0]);
+      const mano = new THREE.Group(); mano.position.y = -largoBrazo / 2; codo.add(mano);
+      pieza(mano, new THREE.SphereGeometry(0.075 * W, 14, 10), pintura("#fbf6ee", { suave: 0.5, mezclaSombra: 0.3, neutro: 0.6 }), [0, -0.02 * W, 0]);
+      cuerpo.add(hombro);
+      return { hombro, codo, mano, lado };
+    }
     const a = new THREE.Mesh(new THREE.CylinderGeometry(grosor * 0.46, grosor * 0.46, largoBrazo / 2, 8), tinta);
     a.position.y = -largoBrazo / 4; hombro.add(a);
     const codo = new THREE.Group(); codo.position.y = -largoBrazo / 2; hombro.add(codo);
@@ -720,7 +775,7 @@ function sombreroPara(cabeza, tipo, color, W, R) {
   if (!tipo) return;
   const g = new THREE.Group();
   const top = R * 0.93;
-  const mat = pintura(color ?? (tipo === "cocinero" ? "#fbfbfb" : tipo === "casco" ? "#f2c230" : tipo === "pelo" ? "#3a2a24" : "#3b6fc4"), { suave: 0.3, mezclaSombra: 0.8 });
+  const mat = pintura(color ?? (tipo === "cocinero" ? "#fbfbfb" : tipo === "casco" ? "#f2c230" : tipo === "osito" ? "#1c1a22" : tipo === "quepis" ? "#2f4a8a" : tipo === "pelo" ? "#3a2a24" : "#3b6fc4"), { suave: 0.3, mezclaSombra: 0.8 });
   const add = (geo, pos, rot, esc) => {
     const m = new THREE.Mesh(geo, mat); if (pos) m.position.set(...pos); if (rot) m.rotation.set(...rot); if (esc) m.scale.set(...esc);
     g.add(m); const h = casco(geo, 0.016 * W, 0.02 * W); h.position.copy(m.position); h.rotation.copy(m.rotation); h.scale.copy(m.scale); g.add(h);
@@ -736,6 +791,13 @@ function sombreroPara(cabeza, tipo, color, W, R) {
   } else if (tipo === "cocinero") {
     add(new THREE.CylinderGeometry(R * 0.72, R * 0.72, R * 0.8, 32), [0, top * 1.12, 0]);
     add(new THREE.SphereGeometry(R * 0.92, 24, 16), [0, top * 1.68, 0], null, [1, 0.62, 1]);
+  } else if (tipo === "quepis") {       // gorra de plato de militar: copa alta, banda y visera
+    add(new THREE.CylinderGeometry(R * 0.98, R * 1.02, R * 0.42, 32), [0, top * 0.5, 0]);
+    add(new THREE.CylinderGeometry(R * 1.12, R * 0.98, R * 0.12, 32), [0, top * 0.78, 0]);
+    add(new THREE.CylinderGeometry(R * 0.75, R * 0.75, 0.03 * W, 24, 1, false, -Math.PI / 2, Math.PI), [0, top * 0.36, R * 0.85], [0.18, 0, 0], [1, 1, 1.2]);
+  } else if (tipo === "osito") {         // gorro alto negro de guardia real
+    add(new THREE.CylinderGeometry(R * 0.78, R * 0.9, R * 1.25, 24), [0, top * 1.12, 0]);
+    add(new THREE.SphereGeometry(R * 0.78, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), [0, top * 1.12 + R * 0.62, 0]);
   } else if (tipo === "pelo") {
     add(new THREE.SphereGeometry(R * 1.03, 32, 16, Math.PI * 0.85, Math.PI * 1.3, 0, Math.PI * 0.62), [0, 0, -0.01 * W], null, [1, 0.94, 1]);
   }
