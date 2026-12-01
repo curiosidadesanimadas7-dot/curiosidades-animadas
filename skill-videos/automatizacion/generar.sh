@@ -85,8 +85,8 @@ aviso "Creando el proyecto en $PROYECTO"
 mkdir -p "$PADRE"
 (cd "$PADRE" && npx --yes hyperframes init "$(basename "$PROYECTO")" --resolution portrait --non-interactive)
 cp -r "$SKILL/plantilla/." "$PROYECTO/"
-# Estilo del vídeo: "2d" (dibujo plano, como el vídeo de referencia) o "3d" (el motor antiguo). Por defecto sigue "3d" hasta que un vídeo completo en 2D salga bien: entonces se cambia aquí a 2d.
-ESTILO_VIDEO="${ESTILO_VIDEO:-3d}"
+# Estilo del vídeo: "2d" (dibujo plano, como el vídeo de referencia) o "3d" (el motor antiguo). Por defecto "2d" desde el 2/12 (Rubén). Si falla: ESTILO_VIDEO=3d.
+ESTILO_VIDEO="${ESTILO_VIDEO:-2d}"
 if [ "$ESTILO_VIDEO" = "2d" ]; then
   cp -r "$SKILL/plantilla2d/." "$PROYECTO/"
 else
