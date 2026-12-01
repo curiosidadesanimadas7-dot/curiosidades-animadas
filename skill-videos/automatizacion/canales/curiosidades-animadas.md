@@ -110,6 +110,12 @@ Reglas encima de los pilares:
   - **El primer plano ya se mueve** en el fotograma 0: la acción empezada, la cámara empujando
     fuerte. Nada de un plano general quieto, ni un personaje que aparece andando.
   - Nada de «hoy te voy a contar», «¿sabías que…?» ni saludos.
+  - **El fotograma 0 es el objeto o la cara EN GRANDE** (la moneda gigante, el reloj, la cara de susto),
+    **nunca un plano general con el personaje pequeño** (desde el 1/12: el vídeo del 1/12 empezó con un
+    dormitorio general y se vio flojo; el de la moneda gigante, bien).
+  - **La cifra o el hecho brutal llega antes del segundo 3.** El contexto (fecha, lugar, nombres) va
+    DESPUÉS, no antes: nada de empezar como una crónica («Es diciembre de 1963 en California…»).
+  - **Si la primera frase es una pregunta,** la siguiente suelta ya el dato que asusta o sorprende.
 
   Funciona:
   - **Una pregunta que le reta:** «¿No te sale ni una flexión? No es que seas débil.»
