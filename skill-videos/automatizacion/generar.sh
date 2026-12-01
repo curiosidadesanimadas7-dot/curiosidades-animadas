@@ -89,6 +89,7 @@ cp -r "$SKILL/plantilla/." "$PROYECTO/"
 ESTILO_VIDEO="${ESTILO_VIDEO:-2d}"
 if [ "$ESTILO_VIDEO" = "2d" ]; then
   cp -r "$SKILL/plantilla2d/." "$PROYECTO/"
+  rm -f "$PROYECTO/motor/estilo3d.js"      # nada del motor 3D en un vídeo 2D
 else
   # Los modelos 3D (Kenney, CC0) que carga mundo.modelo(): ./modelos/<pack>/<nombre>.glb
   cp -r "$SKILL/modelos" "$PROYECTO/modelos"
@@ -109,7 +110,7 @@ Desde el 1/12 los vídeos se dibujan en **2D plano**, no en 3D. En la carpeta de
 personajes vestidos, cámara) y cómo se cuenta: un corte cada 1-2 segundos, tres lugares como mínimo, planos generales y
 primeros planos de caras, atrezo con texto, un protagonista fijo con su sombrero.
 
-**Ignora de este encargo y de `SKILL.md` todo lo que sea 3D:** `motor/estilo3d.js`, `mundo.casa/arbol/farola/caja/losa/suelo`,
+**Ignora de este encargo y de `SKILL2D.md` todo lo que sea 3D (si aparece):** `motor/estilo3d.js`, `mundo.casa/arbol/farola/caja/losa/suelo`,
 `mundo.modelo`, `mundo.escenario`, `mundo.planeta`, los modelos 3D y su catálogo, las luces, y los personajes 3D. En 2D la
 escena se monta con `import { crearMundo2d } from "./motor/estilo2d.js"` (mira el `escena.js` de ejemplo).
 
@@ -125,7 +126,7 @@ ADENDA2D
       -e "s|{{DIA}}|$DIA|g" \
       -e "s|{{PILAR}}|$PILAR|g" \
       -e "s|{{HISTORIAL}}|$HISTORIAL|g" \
-      "$AQUI/prompt.md"
+      "$([ "$ESTILO_VIDEO" = "2d" ] && echo "$AQUI/prompt2d.md" || echo "$AQUI/prompt.md")"
   echo
   echo "---"
   echo
