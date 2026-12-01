@@ -58,11 +58,15 @@ const CARAS = {
   triste:   { ojos: "puntos", cejas: [-10, -10], boca: "triste" },
   susto:    { ojos: "grandes", cejas: [-10, -10], boca: "grande" },
   guino:    { ojos: "guino", cejas: [-6, 2], boca: "risa" },
-  sereno:   { ojos: "cerrados", cejas: [0, 0], boca: "risa" },
+  sereno:   { ojos: "cerrados", cejas: [0, 0], boca: "sonrisa" },
+  astuto:   { ojos: "parpado", cejas: [-10, 6], boca: "sonrisa" },
+  serio:    { ojos: "parpado", cejas: [4, 4], boca: "recta" },
+  furioso:  { ojos: "puntos", cejas: [22, 22], boca: "dientes" },
+  carcajada:{ ojos: "arco", cejas: [-10, -10], boca: "grande" },
 };
 export const NOMBRES_CARAS = Object.keys(CARAS);
 
-function dibujarCara(nombre, parpadeo) {
+function dibujarCara(nombre, parpadeo, hablar = -1, piel = "#fdf8f3") {
   const c = CARAS[nombre] ?? CARAS.normal;
   let o = "";
   const ex = 42, ey = -8;
@@ -70,12 +74,14 @@ function dibujarCara(nombre, parpadeo) {
     if (parpadeo || c.ojos === "cerrados") return `<path d="M${x - 15} ${ey} Q${x} ${ey + 8} ${x + 15} ${ey}" fill="none" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/>`;
     if (c.ojos === "arco") return `<path d="M${x - 15} ${ey + 6} Q${x} ${ey - 14} ${x + 15} ${ey + 6}" fill="none" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/>`;
     if (c.ojos === "guino" && k > 0) return `<path d="M${x - 15} ${ey + 6} Q${x} ${ey - 14} ${x + 15} ${ey + 6}" fill="none" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/>`;
+    if (c.ojos === "parpado") return `<ellipse cx="${x}" cy="${ey + 2}" rx="12" ry="13" fill="${TINTA}"/><path d="M${x - 19} ${ey - 12} L${x + 19} ${ey - 12} L${x + 19} ${ey + 1} L${x - 19} ${ey + 1}Z" fill="${piel}"/><path d="M${x - 19} ${ey + 1} L${x + 19} ${ey + 1}" stroke="${TINTA}" stroke-width="7" stroke-linecap="round"/>`;
     if (c.ojos === "grandes") return `<ellipse cx="${x}" cy="${ey}" rx="17" ry="20" fill="#fff" stroke="${TINTA}" stroke-width="4"/><circle cx="${x}" cy="${ey + 1}" r="7" fill="${TINTA}"/>`;
     return `<ellipse cx="${x}" cy="${ey}" rx="10" ry="12" fill="${TINTA}"/><circle cx="${x + 3}" cy="${ey - 4}" r="3" fill="#fff"/>`;
   };
   o += ojo(-ex, -1) + ojo(ex, 1);
-  const ceja = (x, a) => `<path d="M${x - 20} ${ey - 30 + a * 0.5} L${x + 20} ${ey - 30 - a * 0.5}" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/>`;
-  o += `<g>${ceja(-ex, -c.cejas[0] * -1)}${ceja(ex, c.cejas[1] * -1)}</g>`;
+  // v > 0: ceja de enfado (el extremo de dentro más bajo); v < 0: de pena o duda (el de dentro más alto)
+  const ceja = (x, lado, v) => `<path d="M${x - 20} ${ey - 32 + (lado < 0 ? -v : v) / 2} L${x + 20} ${ey - 32 + (lado < 0 ? v : -v) / 2}" stroke="${TINTA}" stroke-width="9" stroke-linecap="round"/>`;
+  o += ceja(-ex, -1, c.cejas[0]) + ceja(ex, 1, c.cejas[1]);
   const my = 52;
   const b = {
     recta: `<path d="M-18 ${my} L18 ${my}" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/>`,
@@ -84,7 +90,11 @@ function dibujarCara(nombre, parpadeo) {
     o: `<ellipse cx="0" cy="${my + 4}" rx="13" ry="18" fill="#7a1f2b" stroke="${TINTA}" stroke-width="5"/>`,
     torcida: `<path d="M-20 ${my + 4} Q0 ${my - 8} 22 ${my - 6}" fill="none" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/>`,
     triste: `<path d="M-22 ${my + 10} Q0 ${my - 10} 22 ${my + 10}" fill="none" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/>`,
-  }[c.boca];
+    sonrisa: `<path d="M-26 ${my - 4} Q0 ${my + 22} 26 ${my - 4}" fill="none" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/>`,
+    dientes: `<path d="M-34 ${my - 6} Q0 ${my - 18} 34 ${my - 6} L30 ${my + 22} Q0 ${my + 30} -30 ${my + 22}Z" fill="#fdf8f3" stroke="${TINTA}" stroke-width="5" stroke-linejoin="round"/><path d="M-32 ${my + 8} L32 ${my + 8} M-14 ${my - 12} L-14 ${my + 26} M0 ${my - 14} L0 ${my + 28} M14 ${my - 12} L14 ${my + 26}" stroke="${TINTA}" stroke-width="3"/>`,
+    media: `<ellipse cx="0" cy="${my + 4}" rx="20" ry="11" fill="#7a1f2b" stroke="${TINTA}" stroke-width="5"/>`,
+    abierta: `<path d="M-30 ${my - 6} Q0 ${my - 14} 30 ${my - 6} Q34 ${my + 40} 0 ${my + 44} Q-34 ${my + 40} -30 ${my - 6}Z" fill="#7a1f2b" stroke="${TINTA}" stroke-width="5" stroke-linejoin="round"/><path d="M-18 ${my + 28} Q0 ${my + 14} 18 ${my + 28} Q0 ${my + 42} -18 ${my + 28}" fill="#e0647a"/>`,
+  }[hablar >= 0 && !["risa", "grande", "dientes", "o"].includes(c.boca) ? ["recta", "media", "abierta", "media"][hablar] : hablar >= 0 && c.boca !== "dientes" ? ["grande", "media", "grande", "risa"][hablar] : c.boca];
   return o + b;
 }
 
@@ -169,7 +179,7 @@ export function personaje2d(mundo, op = {}) {
 
   // cabeza
   const cabeza = el("g", { transform: "translate(0 -376)" });
-  cabeza.innerHTML = `<circle cx="0" cy="0" r="124" fill="${piel}" ${sw}/><ellipse cx="-70" cy="30" rx="22" ry="14" fill="#f3b9b0" opacity="0.55"/><ellipse cx="70" cy="30" rx="22" ry="14" fill="#f3b9b0" opacity="0.55"/>`;
+  cabeza.innerHTML = `<circle cx="0" cy="0" r="124" fill="${piel}" ${sw}/>`;
   const gCara = el("g"); cabeza.appendChild(gCara);
   if (op.bigote) cabeza.appendChild(el("path", { d: "M-38 32 Q-20 18 0 30 Q20 18 38 32 Q20 44 0 38 Q-20 44 -38 32Z", fill: TINTA }));
   if (op.gafas) cabeza.appendChild(svgDe(`<circle cx="-42" cy="-8" r="26" fill="none" stroke="${TINTA}" stroke-width="5"/><circle cx="42" cy="-8" r="26" fill="none" stroke="${TINTA}" stroke-width="5"/><path d="M-16 -8 L16 -8" stroke="${TINTA}" stroke-width="5"/>`));
@@ -182,7 +192,8 @@ export function personaje2d(mundo, op = {}) {
   const pj = {
     raiz, pos: op.pos ?? [540, 1500], escala: op.escala ?? 1, flip: !!op.flip,
     camino: null,                 // [[t, x, y], ...] (si no, se queda en pos)
-    caras: [[0, "normal"]], poses: [[0, "abajo"]], saltos: [], visible: null,   // visible: [[desde, hasta], ...]
+    caras: [[0, "normal"]], poses: [[0, "abajo"]], saltos: [], visible: null,
+    habla: [],                    // [[desde, hasta], ...] cuando habla: abre y cierra la boca y mueve la cabeza   // visible: [[desde, hasta], ...]
     mirar: [],                    // [[t, -1|1]] hacia dónde se vuelve (1 = derecha)
     actualizar(t) {
       if (pj.visible && !pj.visible.some(([a, b]) => t >= a && t < b)) { raiz.setAttribute("display", "none"); return; }
@@ -204,7 +215,9 @@ export function personaje2d(mundo, op = {}) {
       const bote = pose.bote ? Math.abs(Math.sin(t * 9)) * 14 : 0;
       const respira = Math.sin(t * 2.4 + pj.pos[0]) * 2.5;
       raiz.setAttribute("transform", `translate(${x} ${y - salto - bote}) scale(${sx} ${pj.escala})`);
-      cabeza.setAttribute("transform", `translate(0 ${-376 + respira})`);
+      const hab = pj.habla.some(([a, b]) => t >= a && t < b);
+      const incl = hab ? Math.sin(t * 4.3 + pj.pos[0]) * 2.2 : 0, bot = hab ? Math.abs(Math.sin(t * 8.5)) * 3 : 0;
+      cabeza.setAttribute("transform", `translate(0 ${-376 + respira - bot}) rotate(${incl})`);
       tronco.setAttribute("transform", `translate(0 ${respira * 0.4})`);
       const ola = (b, base) => (pose.ola && ((pose.ola === "de" && b.lado === 1) || (pose.ola === "iz" && b.lado === -1)) ? Math.sin(t * 11) * 14 : 0) + base;
       bi.hombro.setAttribute("transform", `translate(${-90} ${-232 + respira * 0.4}) rotate(${ola(bi, pose.iz[0])})`);
@@ -215,8 +228,9 @@ export function personaje2d(mundo, op = {}) {
       const nombre = valorEn(pj.caras, t) ?? "normal";
       let p = false;
       for (const tb of parpadeos) { if (t >= tb && t < tb + 0.12) p = true; }
-      const clave = nombre + (p ? "-p" : "");
-      if (gCara.dataset.k !== clave) { gCara.innerHTML = dibujarCara(nombre, p); gCara.dataset.k = clave; }
+      const fase = hab ? Math.floor(((t * 9 + Math.sin(t * 5.3) * 2) % 4 + 4) % 4) : -1;
+      const clave = nombre + (p ? "-p" : "") + fase;
+      if (gCara.dataset.k !== clave) { gCara.innerHTML = dibujarCara(nombre, p, fase, piel); gCara.dataset.k = clave; }
     },
   };
   mundo.personajes.push(pj);

@@ -19,8 +19,8 @@ devuelve `mundo`; `index.html` llama a `mundo.render(t)` en cada fotograma. Todo
   o traje según la época y el oficio.
 - **Atrezo con texto** para lo importante: fechas con `calendario`, noticias con `periodico`, informes con `documento`,
   rótulos con `cartel`, lugares y movimientos con `await mundo.mapa(...)`, redes de personas con `corcho`.
-- **Las caras cuentan la emoción:** cambia `caras` en cada plano (`feliz`, `risa`, `sorpresa`, `susto`, `enfado`, `duda`,
-  `triste`, `guino`, `sereno`, `normal`) y `poses` de brazos.
+- **Las caras cuentan la emoción:** cambia `caras` en cada plano (mira la lista de caras más abajo) y `poses` de brazos; el que
+  habla lleva `habla`. Los primeros planos de caras son lo que más engancha: úsalos a menudo.
 
 ## Los 1080×1920 de pantalla
 
@@ -72,6 +72,10 @@ Los países y los nombres (en español) vienen de datos reales; las ciudades y l
 - Pistas (segundos): `pj.caras = [[t, "feliz"], …]`, `pj.poses = [[t, "saludo"], …]` (abajo, sorpresa, arriba, saludo,
   senalar, pensar, llevar, celebrar, cruzados, caderas), `pj.camino = [[t, x, y], …]` (se desliza entre puntos),
   `pj.mirar = [[t, 1 | -1]]`, `pj.saltos = [t, …]`, `pj.visible = [[desde, hasta], …]` (si no, está siempre).
+- **Caras (copiadas de la referencia):** `normal`, `feliz`, `risa`, `carcajada`, `sorpresa`, `susto`, `enfado`, `furioso` (dientes
+  apretados), `duda`, `triste`, `guino`, `sereno` (ojos cerrados y sonrisa), `astuto` y `serio` (ojos entornados con párpado).
+- **Hablar:** `pj.habla = [[desde, hasta], …]` en los tramos en que ese personaje habla o grita: abre y cierra la boca y mueve la
+  cabeza. Ponlo en CADA plano en que alguien habla (los tiempos salen de `transcript.json`); en el resto está quieto con la boca cerrada.
 - Parpadea y respira solo.
 
 ## Cámara (`mundo.camara([...])`)
