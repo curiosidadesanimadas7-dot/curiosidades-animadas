@@ -23,7 +23,7 @@ Canal de YouTube **Curiosidades Animadas**, todo automático en GitHub Actions (
 
 - **Separación 2D/3D (2/12):** en 2D, `generar.sh` usa `automatizacion/prompt2d.md` y `skill-videos/SKILL2D.md` (sin nada de 3D), copia `plantilla2d/` y borra `motor/estilo3d.js`; `plantilla2d/index.html` ya no carga three.js. El 3D sigue en `prompt.md`/`SKILL.md`/`plantilla/` para `ESTILO_VIDEO=3d`.
 
-- **Vídeo de reserva (3/12):** `.github/workflows/video-reserva.yml` hace cada día a las 14:40 (Madrid) un short igual, SIN subirlo a YouTube (sin claves de YouTube), con el pilar siguiente al del día (`PILAR_DESPLAZA=1`), y lo guarda como release `reserva-AAAA-MM-DD` del repo (video.mp4, portada.jpg, resumen.json, guion.md). `skill-videos/automatizacion/descargar-reserva.ps1` los baja a `videos-reserva/` en el PC de Rubén. Gasta otra ventana del plan Pro: medir el consumo.
+- **Vídeo de reserva (3/12): quitado el mismo día.** Rubén prefirió dejar ese hueco de cupo (14:40) para el canal nuevo. Si hace falta una reserva puntual, se genera a mano cuando sobre cupo (`PILAR_DESPLAZA` en `generar.sh` permite otro pilar).
 
 ## Pendiente (en este orden)
 1. **Revisar el vídeo 2D de mañana** cuando Rubén diga «revisa el vídeo de hoy» (artefacto de la ejecución en Actions; sacar fotogramas con ffmpeg; mirar cupo en claude.ai → Ajustes → Uso).
