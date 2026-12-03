@@ -13,3 +13,4 @@ No lo borres: es la memoria del canal.
 - 2026-11-30 — qué te pasa si sales al espacio sin traje (saliva que hierve, inconsciencia en ~15 s, accidente de 1965 en cámara de vacío; espacio) — Sales al espacio sin traje: tienes 15 segundos
 - 2026-12-01 — Randy Gardner: 11 días sin dormir en 1963 (qué le pasó al cerebro; peligro) — 11 días sin dormir: lo que le pasó a este chico de 17 años
 - 2026-12-02 — las dos pizzas pagadas con 10.000 bitcoins en 2010 (hoy valdrían cientos de millones; dinero) — Dos pizzas que hoy valdrían cientos de millones
+- 2026-12-03 — la señal Wow! de 1977: 72 segundos captados por el radiotelescopio Big Ear y nunca repetidos (espacio, misterio) — Una señal duró 72 segundos y nadie la ha vuelto a oír
