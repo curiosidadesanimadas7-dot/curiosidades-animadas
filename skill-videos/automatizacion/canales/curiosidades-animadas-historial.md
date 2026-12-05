@@ -15,3 +15,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-02 — las dos pizzas pagadas con 10.000 bitcoins en 2010 (hoy valdrían cientos de millones; dinero) — Dos pizzas que hoy valdrían cientos de millones
 - 2026-12-03 — la señal Wow! de 1977: 72 segundos captados por el radiotelescopio Big Ear y nunca repetidos (espacio, misterio) — Una señal duró 72 segundos y nadie la ha vuelto a oír
 - 2026-12-04 — Roy Sullivan: el guardabosques al que le cayeron siete rayos entre 1942 y 1977 y sobrevivió (peligro) — Le cayeron 7 rayos y sobrevivió a todos
+- 2026-12-05 — el billete de 100 billones de Zimbabue: precios que se duplicaban cada 24 h 42 min en 2008-2009 (dinero) — Este billete dice 100 billones y no daba ni para un pan
