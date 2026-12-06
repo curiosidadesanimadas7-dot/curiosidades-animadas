@@ -71,5 +71,12 @@
     "titulo": "Este billete dice 100 billones y no daba ni para un pan",
     "forma": "C",
     "pilar": "dinero"
+  },
+  {
+    "publishAt": "2026-12-06T18:30:00+01:00",
+    "videoId": "B4VbnLk8jjQ",
+    "titulo": "Tu hola tardaría un día en llegar a la Voyager 1",
+    "forma": "C",
+    "pilar": "espacio"
   }
 ]
