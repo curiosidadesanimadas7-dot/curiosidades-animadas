@@ -17,3 +17,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-04 — Roy Sullivan: el guardabosques al que le cayeron siete rayos entre 1942 y 1977 y sobrevivió (peligro) — Le cayeron 7 rayos y sobrevivió a todos
 - 2026-12-05 — el billete de 100 billones de Zimbabue: precios que se duplicaban cada 24 h 42 min en 2008-2009 (dinero) — Este billete dice 100 billones y no daba ni para un pan
 - 2026-12-06 — Voyager 1 a un día luz de la Tierra: tu mensaje tardaría un día en llegar (espacio, hito del 18/11/2026) — Tu hola tardaría un día en llegar a la Voyager 1
+- 2026-12-07 — intoxicación por agua: los riñones sacan ~1 L/h y el exceso diluye la sal y hincha las células (peligro) — Beber agua puede matarte: tus riñones tienen un límite
