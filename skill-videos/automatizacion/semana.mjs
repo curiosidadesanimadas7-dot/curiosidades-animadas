@@ -73,7 +73,7 @@ const videos = info
       hora_madrid: publicado(v).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }),
       semana: publicado(v) >= desde ? "esta" : "anterior",
       duracion_s: seg(v.contentDetails.duration),
-      tema: temaDe(v.snippet.title), forma: l.forma || null, pilar: l.pilar || null,
+      tema: temaDe(v.snippet.title), forma: l.forma || null, pilar: l.pilar || null, estilo: l.estilo || null,
       publico: { vistas: +v.statistics.viewCount || 0, me_gusta: +v.statistics.likeCount || 0, comentarios: +v.statistics.commentCount || 0 },
     };
   })

@@ -85,8 +85,10 @@ aviso "Creando el proyecto en $PROYECTO"
 mkdir -p "$PADRE"
 (cd "$PADRE" && npx --yes hyperframes init "$(basename "$PROYECTO")" --resolution portrait --non-interactive)
 cp -r "$SKILL/plantilla/." "$PROYECTO/"
-# Estilo del vídeo: "2d" (dibujo plano, como el vídeo de referencia) o "3d" (el motor antiguo). Por defecto "2d" desde el 2/12 (Rubén). Si falla: ESTILO_VIDEO=3d.
-ESTILO_VIDEO="${ESTILO_VIDEO:-2d}"
+# Estilo del vídeo: "2d" (dibujo plano) o "3d" (el motor antiguo). Desde el 10/12 se ALTERNAN, un día cada uno, para
+# comparar con datos (los 2D se estancaban en ~1.000 visitas). 10/12 = 3d, 11/12 = 2d… Para forzar: ESTILO_VIDEO=2d|3d.
+ESTILO_VIDEO="${ESTILO_VIDEO:-$([ $(( $(date -u -d "$FECHA" +%s) / 86400 % 2 )) -eq 1 ] && echo 3d || echo 2d)}"
+echo "$ESTILO_VIDEO" > "$PROYECTO/estilo.txt"   # lo recoge subir.mjs para la reseña
 if [ "$ESTILO_VIDEO" = "2d" ]; then
   cp -r "$SKILL/plantilla2d/." "$PROYECTO/"
   rm -f "$PROYECTO/motor/estilo3d.js"      # nada del motor 3D en un vídeo 2D

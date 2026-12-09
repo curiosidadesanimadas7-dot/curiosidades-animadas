@@ -30,8 +30,11 @@ semana para Rubén, el dueño del canal. La lee en el móvil un domingo por la n
 5. **Los pilares** (`pilar`: peligro, dinero, espacio): para cada uno, cuántos vídeos, vistas medias, % medio
    visto y retención a los 3 s, en una tabla. Los vídeos sin `pilar` son de antes del 30/11: déjalos fuera
    de esta tabla. Con menos de 3 vídeos por pilar, dilo: aún no da para decidir.
-6. **Otros patrones** (días, formas A/B/C, duración), cada uno con cuántos vídeos lo respaldan.
-7. **Qué cambiaría la semana que viene:** 2 o 3 cambios CONCRETOS que salen de los datos de arriba
+6. **3D contra 2D** (`estilo`): desde el 10/12 se alternan un día cada uno. Tabla con, para cada estilo, cuántos vídeos,
+   vistas medias, % medio visto y retención a los 3 s. Compara solo vídeos de la misma antigüedad cuando puedas y di cuántos hay
+   detrás; con menos de 5 por estilo, di que aún no da para decidir.
+7. **Otros patrones** (días, formas A/B/C, duración), cada uno con cuántos vídeos lo respaldan.
+8. **Qué cambiaría la semana que viene:** 2 o 3 cambios CONCRETOS que salen de los datos de arriba
    (no consejos genéricos de YouTube). Si los datos no dan para recomendar nada, dilo.
 
 Nada más: ni saludo ni despedida.
