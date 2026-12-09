@@ -92,7 +92,7 @@ Lo detalla la skill en los pasos 3 y 4; lo importante, resumido:
 - **Objetos: primero el catálogo de modelos 3D** (`modelos/CATALOGO.md` es el índice: lee SOLO el archivo
   del tema en `modelos/catalogo/`; lo suelto, con Grep por su nombre en inglés. `await mundo.modelo(...)`).
   ~5.000 modelos: objetos reales cotidianos (carpeta objetos/), comida, animales, castillos, piratas, espacio, recreativas… Si existe, se usa el modelo y no
-  cajas, pero SOLO lo que pinta algo en el tema. **Personajes siempre VESTIDOS** (`mundo.personaje({ traje, sombrero, bigote })`, mira SKILL.md): ropa y complementos que encajen con la época y el oficio. **Lugares: el fondo cambia según lo que se cuenta, mínimo 3 lugares distintos por vídeo**
+  cajas, pero SOLO lo que pinta algo en el tema. **Personajes: cuerpo de un solo color, SIN `traje`** (`mundo.personaje({ ropa, sombrero, bigote })`). **Lugares: el fondo cambia según lo que se cuenta, mínimo 3 lugares distintos por vídeo**
   (`mundo.escenario`: habitacion, ciudad, bosque, playa, montana, volcan, mar, cuerpo, nieve, desierto, espacio; varios en el mismo
   vídeo = centros a 400 m uno de otro, y `corte: true` en el primer plano de cada lugar; la casa, como mucho 1-2 planos). Alterna ángulos (alto, cenital, picado, a ras de suelo, lateral).
   Cosas planas en el suelo con `mundo.alfombra` (nunca una caja fina a y=0: parpadea). Comprueba los modelos en el fotograma: si se ven de canto o raros, gíralos o no los uses.
