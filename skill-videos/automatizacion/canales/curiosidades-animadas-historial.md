@@ -19,3 +19,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-06 — Voyager 1 a un día luz de la Tierra: tu mensaje tardaría un día en llegar (espacio, hito del 18/11/2026) — Tu hola tardaría un día en llegar a la Voyager 1
 - 2026-12-07 — intoxicación por agua: los riñones sacan ~1 L/h y el exceso diluye la sal y hincha las células (peligro) — Beber agua puede matarte: tus riñones tienen un límite
 - 2026-12-08 — el dinero de piedra de la isla de Yap (rai de hasta 4 toneladas; cambian de dueño sin moverse; una se hundió y siguió valiendo; dinero) — Este dinero pesa 4 toneladas y no se mueve de su sitio
+- 2026-12-09 — basura espacial: una mota de pintura agrietó una ventana de la ISS en 2016 (28.000 km/h, 1,2 millones de trozos >1 cm; espacio) — Una mota de pintura agrietó una ventana de la Estación Espacial
