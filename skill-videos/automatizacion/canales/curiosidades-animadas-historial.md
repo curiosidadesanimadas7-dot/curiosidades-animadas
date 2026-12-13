@@ -23,3 +23,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-10 — beber agua del mar deshidrata: ~35 g de sal por litro y los riñones no hacen orina más salada que el mar (peligro) — El agua del mar te mata de sed: tus riñones no pueden con la sal
 - 2026-12-11 — la banana pegada con cinta (Comedian, Cattelan) vendida por 6,2 M$ en 2024: se compra el certificado y la idea (dinero) — Esta banana cuesta 6 millones: no compras la fruta
 - 2026-12-12 — Serguéi Krikalev: cosmonauta en la Mir cuando desapareció la URSS, 311 días en el espacio en vez de 5 meses (espacio) — Despegó soviético y aterrizó ruso: 311 días en el espacio
+- 2026-12-13 — desvestimiento paradójico: en hipotermia grave la gente se quita la ropa (vasos de la piel se relajan, sensación de calor; serie sueca de 1979; peligro) — Mueren de frío y aparecen desnudos: el truco de tu cerebro
