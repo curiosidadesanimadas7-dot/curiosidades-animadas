@@ -1,0 +1,50 @@
+{
+  "_comentario": [
+    "A qué hora sale el vídeo cada día. Horas de Madrid; el desfase (+01:00 en invierno,",
+    "+02:00 en verano) lo calcula cuando.mjs, no lo escribas aquí.",
+    "",
+    "'mejor' es la hora buena del día. 'segunda' solo se usa si la mejor ya ha pasado",
+    "cuando se sube el vídeo, cosa que con el reloj de las 4:30 no llega a ocurrir:",
+    "es la red de seguridad para cuando lo lances a mano por la tarde.",
+    "",
+    "Ojo: el sábado y el domingo la segunda es por la MAÑANA, antes que la mejor.",
+    "El cálculo no asume que la segunda sea más tarde; mira cuál sigue en el futuro.",
+    "",
+    "Si cambias una hora, escríbela como 'HH:MM' en 24 h. Para quitar un hueco, pon null.",
+    "",
+    "16/12/2026: con DOS vídeos al día, el 1.º coge 'mejor' y el 2.º 'segunda'. Las horas se reparten a propósito (comida y noche) para",
+    "poder comparar. Con los datos de ahora NO se puede saber cuál es mejor (todos salieron entre las 16:00 y las 18:30 y todos rondan",
+    "las 1.100 visitas): es una hipótesis para España. Cuando haya 2-3 semanas, mirar las visitas a las 48 h por franja y ajustar."
+  ],
+  "zona": "Europe/Madrid",
+  "dias": {
+    "lunes": {
+      "mejor": "20:00",
+      "segunda": "13:30"
+    },
+    "martes": {
+      "mejor": "20:00",
+      "segunda": "13:30"
+    },
+    "miercoles": {
+      "mejor": "20:00",
+      "segunda": "13:30"
+    },
+    "jueves": {
+      "mejor": "20:00",
+      "segunda": "13:30"
+    },
+    "viernes": {
+      "mejor": "18:30",
+      "segunda": "14:00"
+    },
+    "sabado": {
+      "mejor": "18:30",
+      "segunda": "11:30"
+    },
+    "domingo": {
+      "mejor": "19:30",
+      "segunda": "12:00"
+    }
+  }
+}
