@@ -24,3 +24,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-11 — la banana pegada con cinta (Comedian, Cattelan) vendida por 6,2 M$ en 2024: se compra el certificado y la idea (dinero) — Esta banana cuesta 6 millones: no compras la fruta
 - 2026-12-12 — Serguéi Krikalev: cosmonauta en la Mir cuando desapareció la URSS, 311 días en el espacio en vez de 5 meses (espacio) — Despegó soviético y aterrizó ruso: 311 días en el espacio
 - 2026-12-13 — desvestimiento paradójico: en hipotermia grave la gente se quita la ropa (vasos de la piel se relajan, sensación de calor; serie sueca de 1979; peligro) — Mueren de frío y aparecen desnudos: el truco de tu cerebro
+- 2026-12-14 — Kyle MacDonald: de un clip rojo a una casa en 14 trueques y un año, 2005-2006 (dinero) — Cambió un clip rojo por una casa: 14 trueques en un año
