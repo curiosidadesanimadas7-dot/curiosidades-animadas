@@ -25,6 +25,8 @@ Canal de YouTube **Curiosidades Animadas**, todo automático en GitHub Actions (
 
 - **Vídeo de reserva (3/12): quitado el mismo día.** Rubén prefirió dejar ese hueco de cupo (14:40) para el canal nuevo. Si hace falta una reserva puntual, se genera a mano cuando sobre cupo (`PILAR_DESPLAZA` en `generar.sh` permite otro pilar).
 
+- **Dos vídeos al día (16/12):** workflow a las 00:00 (vídeo 1) y 05:15 (vídeo 2) hora de Madrid; el 2.º lleva el pilar siguiente y el estilo contrario al 1.º. Vigilar el consumo del plan Pro (ventana de 5 h y semanal). Los vídeos duran 30-35 s (85-100 palabras).
+
 ## Pendiente (en este orden)
 1. **Revisar el vídeo 2D de mañana** cuando Rubén diga «revisa el vídeo de hoy» (artefacto de la ejecución en Actions; sacar fotogramas con ffmpeg; mirar cupo en claude.ai → Ajustes → Uso).
 2. **Modo explicativo** en `plantilla2d` (estilo `videoplayback (4).mp4`): fondos con degradado y brillo, objetos héroe (móviles, antena, grifo, coche), ondas de neón animadas, contadores, subtítulos arriba con palabra clave en recuadro; decidir 2D con degradados/glow (más barato en cupo) y reservar 3D para volumen real.

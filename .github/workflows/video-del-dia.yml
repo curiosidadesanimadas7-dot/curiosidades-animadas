@@ -13,16 +13,24 @@ name: Vídeo del día
 
 on:
   schedule:
-    # GitHub solo entiende la hora UTC. 4:30 en Madrid es 3:30 UTC en invierno y
-    # 2:30 UTC en verano: se ponen las dos y el primer paso deja pasar solo la buena.
-    - cron: "30 2 * * *"
-    - cron: "30 3 * * *"
+    # Dos vídeos al día desde el 16/12 (Rubén): cada uno en su ventana de 5 h del plan Pro.
+    #   Vídeo 1: 00:00 Madrid  = 23:00 UTC en invierno / 22:00 UTC en verano
+    #   Vídeo 2: 05:15 Madrid  = 04:15 UTC en invierno / 03:15 UTC en verano
+    # Se ponen las cuatro y el primer paso deja pasar solo la que coincide con la hora de Madrid.
+    - cron: "0 22 * * *"
+    - cron: "0 23 * * *"
+    - cron: "15 3 * * *"
+    - cron: "15 4 * * *"
   workflow_dispatch:
     inputs:
       idea:
         description: "Idea del vídeo (vacío = la elige Claude)"
         required: false
         default: ""
+      hueco:
+        description: "Qué vídeo del día es: 1 o 2"
+        required: false
+        default: "1"
 
 permissions:
   contents: write   # para guardar el historial del canal en el repo
@@ -36,19 +44,23 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       toca: ${{ steps.mira.outputs.toca }}
+      hueco: ${{ steps.mira.outputs.hueco }}
     steps:
       - id: mira
         run: |
           OFF=$(TZ=Europe/Madrid date +%z)
           EVENTO="${{ github.event_name }}"
           RELOJ="${{ github.event.schedule }}"
-          TOCA=no
-          if [ "$EVENTO" != "schedule" ]; then TOCA=si
-          elif [ "$OFF" = "+0100" ] && [ "$RELOJ" = "30 3 * * *" ]; then TOCA=si
-          elif [ "$OFF" = "+0200" ] && [ "$RELOJ" = "30 2 * * *" ]; then TOCA=si
+          TOCA=no; HUECO=1
+          if [ "$EVENTO" != "schedule" ]; then TOCA=si; HUECO="${{ github.event.inputs.hueco }}"; [ -n "$HUECO" ] || HUECO=1
+          elif [ "$OFF" = "+0100" ] && [ "$RELOJ" = "0 23 * * *" ]; then TOCA=si; HUECO=1
+          elif [ "$OFF" = "+0200" ] && [ "$RELOJ" = "0 22 * * *" ]; then TOCA=si; HUECO=1
+          elif [ "$OFF" = "+0100" ] && [ "$RELOJ" = "15 4 * * *" ]; then TOCA=si; HUECO=2
+          elif [ "$OFF" = "+0200" ] && [ "$RELOJ" = "15 3 * * *" ]; then TOCA=si; HUECO=2
           fi
-          echo "Madrid $OFF, reloj '$RELOJ', evento $EVENTO -> $TOCA"
+          echo "Madrid $OFF, reloj '$RELOJ', evento $EVENTO -> $TOCA (vídeo $HUECO)"
           echo "toca=$TOCA" >> "$GITHUB_OUTPUT"
+          echo "hueco=$HUECO" >> "$GITHUB_OUTPUT"
 
   video:
     needs: hora
@@ -59,6 +71,9 @@ jobs:
       TZ: Europe/Madrid
       CANAL: curiosidades-animadas
       HYPERFRAMES_SKIP_SKILLS: "1"
+      SLOT: ${{ needs.hora.outputs.hueco }}                                   # 1 o 2: el vídeo del día
+      HUECO_DIA: ${{ needs.hora.outputs.hueco }}-publicar
+      PILAR_DESPLAZA: ${{ needs.hora.outputs.hueco == '2' && '1' || '0' }}   # el 2.º va con el pilar siguiente
     steps:
       - uses: actions/checkout@v4
 
@@ -116,7 +131,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A skill-videos/automatizacion/canales/
           if git diff --cached --quiet; then echo "Sin cambios en el historial."; exit 0; fi
-          git commit -m "Historial: vídeo del $(date +%Y-%m-%d)"
+          git commit -m "Historial: vídeo $SLOT del $(date +%Y-%m-%d)"
           git pull --rebase -q && git push
 
       - name: Tachar cualquier clave de los registros antes de guardarlos

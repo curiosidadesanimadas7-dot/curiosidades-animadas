@@ -20,7 +20,7 @@ FECHA="$(TZ=Europe/Madrid date +%Y-%m-%d)"
 SALIDA="${SALIDA:-$PWD/salida}"
 
 # Los huecos del día. El orden manda: el primero es el que se publica.
-HUECOS=("1-publicar")
+HUECOS=("${HUECO_DIA:-1-publicar}")   # en GitHub: 1-publicar (00:00) y 2-publicar (05:15)
 
 titulo() { printf '\n\n########## %s ##########\n\n' "$1"; }
 
