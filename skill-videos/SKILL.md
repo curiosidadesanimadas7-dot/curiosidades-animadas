@@ -44,7 +44,7 @@ Ve en orden. Sobre todo, no empieces a montar sin tener la voz: todo se cuadra c
 
 ### 1. Guion
 
-- **Entre 140 y 165 palabras.** La voz `ef_dora` va a unas 3,4 palabras por segundo, así que salen de 41 a 49 segundos.
+- **Entre 85 y 100 palabras para este canal (la skill dice más, pero manda el brief).** La voz `ef_dora` va a unas 3,4 palabras por segundo, así que salen de 41 a 49 segundos.
 - **Frases cortas,** como si se lo contaras a un amigo, y de tú.
 - **La primera frase tiene que hacer que alguien se pare.** Un ejemplo: «Este panadero tiene una máquina que amasa sola, y trabaja más que antes».
 - **Uno o dos sitios y de uno a tres personajes** (una panadería, un taller, una oficina…). La voz cuenta y el dibujo lo enseña. No digas con la voz lo que ya se ve.
@@ -77,7 +77,7 @@ Guárdalo como `guion.md`, con el texto que va a decir la voz.
    ```sh
    ffprobe -v error -show_entries format=duration -of csv=p=0 assets/voz.wav
    ```
-   Tiene que durar entre 40 y 50 segundos. Si no, ajusta el guion y vuelve al punto 2. El vídeo dura lo que la voz y un segundo más.
+   Tiene que durar entre 29 y 36 segundos (desde el 15/12). Si no, ajusta el guion y vuelve al punto 2. El vídeo dura lo que la voz y un segundo más.
 
 ### 3. Plan
 
@@ -210,7 +210,7 @@ Te dice:
 - si mide 1080×1920;
 - si va a 60 imágenes por segundo;
 - si tiene sonido;
-- si dura entre 41 y 51 s.
+- si dura entre 30 y 37 s.
 
 Además, guarda la primera imagen y una tira con seis momentos del vídeo para que los mires. Después:
 
@@ -231,7 +231,7 @@ GitHub Actions, 4:30 Madrid → dia.sh → generar.sh → claude -p (los 6 pasos
 
 > **En el modo automático mandan `automatizacion/prompt.md` y el brief del canal**, no lo que dicen
 > los pasos de arriba para la voz y el largo: la voz es **Gemini (Charon) con `voz.sh`** y el guion
-> tiene **120-140 palabras** (~45 s), porque esa voz va a 2,75-3,1 palabras por segundo.
+> tiene **85-100 palabras** (~32 s), porque esa voz va a 2,75-3,1 palabras por segundo.
 
 | Archivo | Qué hace |
 |---|---|

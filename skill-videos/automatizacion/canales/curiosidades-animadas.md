@@ -3,7 +3,7 @@
 ## De qué va el canal
 
 - **Nombre del canal:** Curiosidades Animadas
-- **De una frase:** curiosidades de todo tipo, explicadas en ~45 segundos con personajes animados.
+- **De una frase:** curiosidades de todo tipo, explicadas en ~32 segundos con personajes animados.
 - **Para quién:** gente joven, de 14 a 25 años. Están en el móvil, pasando vídeos: o les enganchas
   en el primer segundo o se van.
 - **Qué se lleva el que lo ve:** algo que no sabía, que le pasa a él o que ve todos los días, y que
@@ -16,6 +16,17 @@
 > - «Por qué los doctores te golpean la rodilla con un martillito» (MundoDeMedicina)
 > - «Misma agua, misma llave. ¿Qué tanque se vacía primero?» (Scientia Explained)
 > - «Tu ampolla no es una quemadura: tu piel se rasgó por dentro» (1Cell1Life)
+
+
+## Duración y ritmo (desde el 15/12, con datos del canal)
+
+Datos de la semana 6-13/12 (Analytics): la gente ve de media **unos 21 s de 48**, el gancho funciona (más del 100 % a los 3 s) pero casi
+todos los vídeos pierden de 7 a 17 puntos **entre el segundo 4 y el 8**, justo cuando acaba el gancho y empieza el contexto. Por eso:
+
+- **El vídeo dura 30-35 s** (guion de **85 a 100 palabras**). Ni un segundo de relleno.
+- **Tras el gancho, el dato fuerte va YA** (segundos 2-8) y sube la tensión; **la fecha, el lugar y los nombres no entran hasta pasado el
+  segundo 8**, y solo los que hagan falta.
+- Una sola idea, un solo giro, y el final cierra el bucle con el principio (nada de resumen: la gente se va en cuanto lo huele).
 
 ## El tema de cada día: la semana temática… salvo que pase algo TOCHO
 
@@ -35,7 +46,7 @@ Una noticia es TOCHA si cumple **todo** esto:
   lanzamiento o la caída de algo que usan todos (WhatsApp, un juego enorme, una consola, la IA),
   un récord o un fenómeno que se ha hecho viral, una ley que les cambia la vida (como los vapers de
   sabores).
-- **Tiene un porqué que contar** en 45 segundos («¿por qué ha pasado esto?», «¿qué significa para
+- **Tiene un porqué que contar** en 32 segundos («¿por qué ha pasado esto?», «¿qué significa para
   ti?»), no solo el titular.
 - **Se puede comprobar:** cada dato en **dos fuentes serias** (WebSearch para encontrarla y WebFetch
   para leerla). Las fuentes, con su fecha, en `guion.md` y en la descripción.

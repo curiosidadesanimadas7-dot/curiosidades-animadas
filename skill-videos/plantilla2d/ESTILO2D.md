@@ -11,7 +11,7 @@ devuelve `mundo`; `index.html` llama a `mundo.render(t)` en cada fotograma. Todo
 ## Cómo se cuenta (lo que hace que se vea como la referencia)
 
 - **Un corte cada 1–2 segundos.** Cambia de plano con cada frase o cada idea: una cámara nueva con `corte: true`, otro
-  decorado, un atrezo (mapa, calendario, periódico) o un primer plano de una cara. Un vídeo de 45–70 s lleva de 30 a 55 planos.
+  decorado, un atrezo (mapa, calendario, periódico) o un primer plano de una cara. Un vídeo de ~32 s lleva de 16 a 28 planos.
 - **Alterna distancias:** plano general con 2–3 personajes de cuerpo entero (`zoom: 1`), plano medio (`zoom: 1.5`) y
   **primer plano de la cara** (`zoom: 2.4`, apuntando a la cabeza). Nunca dos planos seguidos iguales.
 - **Cambia de lugar con lo que se cuenta** (mínimo 3 lugares distintos por vídeo). Un decorado por lugar.
