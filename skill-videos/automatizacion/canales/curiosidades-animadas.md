@@ -104,18 +104,18 @@ elige el que más flipe. Las tres son temas «de ese estilo» para los escenario
 escenario `espacio` y naves de la NASA; peligro → `cuerpo`, `mar`, `nieve`, `desierto` cuando
 encajen; dinero → monedas, billetes, cofres, tiendas.
 
-**Regla del protagonista (desde el 16/12, con datos del canal).** El único vídeo que rompió la barrera de las 1.000
-visitas (6.465, 76 % lo vio entero, 53 % llegó al final) fue una historia con una persona real; los vídeos de «dato curioso»
-se quedan en ~1.100. Por eso, **en los 3 pilares, 2 de cada 3 vídeos son la historia de UNA persona o UN caso concreto**
-(forma A o B de abajo), con:
-- **un protagonista con nombre** (o un caso con nombre: el accidente, la misión, la estafa) y algo que le pasa;
-- **algo en juego para él** (su vida, su dinero, su reputación, su misión);
-- **un giro que no se ve venir** hacia la mitad;
-- **datos reales comprobados** (fecha, cifra, lugar), siempre después del segundo 8.
-Pilar peligro → una persona que sobrevivió o no al límite (buceador, escalador, paciente, astronauta). Pilar dinero → quien
-ganó, perdió o se sacó de la manga una fortuna o un timo famoso. Pilar espacio → un astronauta, una misión o un error real.
-Solo 1 de cada 3 puede ser el «dato curioso» directo (forma C). Mira el historial: no repitas protagonista ni caso.
-Si no se encuentra una historia real comprobable, vale la forma C ese día; **nunca te inventes a la persona ni lo que le pasó.**
+**Regla «te toca a ti» (desde el 16/12, con datos del canal; sustituye a la del protagonista).** Mirando las visitas de los 24
+vídeos: los que pasaron de 2.000 (vaper de sandía, un chico de 17 años 11 días sin dormir, cosquillas, la moneda) **tocan al
+espectador o a su edad**; los de «yo ni lo sabía» (rayos, señal, Voyager, Estación Espacial) se quedan en ~1.000. Y las historias
+con protagonista por sí solas NO bastan (3 de 4 se quedaron en ~1.100). Por eso, **en los 3 pilares, 2 de cada 3 vídeos tratan de
+algo que toca a un chico o chica de 14 a 25 años**: su móvil, su sueño, su cuerpo, sus vapers y hábitos, su dinero, sus miedos
+cotidianos, lo que hacen cada día, o algo que les pasó a gente de su edad. El primer segundo y el título hablan de **ellos**
+(«tu…», «si tienes 16…»), no de un dato lejano.
+- Una persona real con nombre sigue valiendo y ayuda, pero no es obligatoria: manda que le toque.
+- Pilar peligro → hábitos y cosas cotidianas que le pueden pasar a él. Pilar dinero → lo que le cuesta o le quitan a él (apps,
+  suscripciones, trampas de compra, sueldos de su edad). Pilar espacio → lo que le pasaría a él allí, o un misterio que quiera contar.
+- Solo 1 de cada 3 puede ser un dato lejano de «mira qué bestia» (forma C pura). Mira el historial: no repitas tema.
+- **Nunca te inventes a la persona ni lo que le pasó.** Datos reales y comprobados.
 
 Reglas encima de los pilares:
 1. **Si ha pasado algo TOCHO** (ver arriba: últimas 48 h, en todas partes, comprobable), manda
