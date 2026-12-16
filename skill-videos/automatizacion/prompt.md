@@ -104,7 +104,8 @@ Lo detalla la skill en los pasos 3 y 4; lo importante, resumido:
 
 ## El principio y el final (lo que más cuenta en YouTube)
 
-- **Fotograma 0:** ya se mueve y ya engancha. La primera frase, 5 palabras como mucho. Antes de
+- **Fotograma 0:** ya se mueve y ya engancha. **La primera frase es una acción o situación rara que no se entiende (NO un dato, ni un saludo, ni la conclusión)** y deja una pregunta
+  abierta. **La respuesta va en el último 10 %** del vídeo y hay **un giro cada 10-15 s** (mira «Duración y ritmo» del brief). Escribe primero la última frase y luego la primera. Antes de
   renderizar, mira el snapshot de los segundos 0 y 0,5: si no te pararías a mirarlo, cámbialo.
 - **El final está en bucle:** la última frase enlaza con la primera, el último plano se parece al
   primero, y el vídeo acaba como mucho 0,3 s después de la voz. Sin fundido a negro. Mira el

@@ -24,8 +24,12 @@ Datos de la semana 6-13/12 (Analytics): la gente ve de media **unos 21 s de 48**
 todos los vídeos pierden de 7 a 17 puntos **entre el segundo 4 y el 8**, justo cuando acaba el gancho y empieza el contexto. Por eso:
 
 - **El vídeo dura 30-35 s** (guion de **85 a 100 palabras**). Ni un segundo de relleno.
-- **Tras el gancho, el dato fuerte va YA** (segundos 2-8) y sube la tensión; **la fecha, el lugar y los nombres no entran hasta pasado el
-  segundo 8**, y solo los que hagan falta.
+- **La respuesta va al FINAL** (último 10 % del vídeo, ~segundos 29-33 en uno de 32 s). Antes se mantiene abierta la pregunta; si hay
+  que responder algo por el camino, ya tiene que haber otra pregunta más gorda abierta. (Cambio del 16/12: el 15/12 pusimos «el dato
+  fuerte ya», y un estudio de 750 Shorts dice lo contrario: dar la respuesta pronto es lo que mata la retención.)
+- **Un giro o novedad cada 10-15 s** (en un vídeo de 32 s: uno hacia el segundo 10-12 y otro hacia el 20-24). Nunca más de 20 s sin novedad.
+- **Escribe el guion al revés:** 1.º la última frase (la revelación), 2.º la primera (el gancho), 3.º el medio sin destripar el final.
+- **El contexto (fecha, lugar, nombres) no entra hasta pasado el gancho** y solo el imprescindible.
 - Una sola idea, un solo giro, y el final cierra el bucle con el principio (nada de resumen: la gente se va en cuanto lo huele).
 - **Comprobación del bucle (obligatoria):** antes de dar el guion por bueno, escribe en `guion.md` la primera y la última frase
   juntas y léelas seguidas. Si no suenan como una sola frase continua, reescribe la última. La última no resume ni da la
@@ -78,7 +82,7 @@ ninguna, se descarta**, aunque sea verdad y curioso:
 - **Misterio sin resolver:** «la ciencia aún no lo explica», «60 años sin respuesta».
 - **Te pasa a TI (segunda persona):** «tu voz suena distinta en un audio», «ese salto que das al
   dormirte», «¿podrías salir de…?».
-- **Una cifra o un hecho brutal** que no se cree nadie: «99,9 %», «más pequeño que un pelo».
+- **Una cifra o un hecho brutal** que no se cree nadie: «99,9 %», «más pequeño que un pelo» (va en el DESARROLLO o en el remate, no en el gancho).
 
 Y además: **se entiende en 1 segundo sin saber nada antes.** Si hay que explicar qué es algo para
 que el gancho tenga gracia, el gancho no sirve.
@@ -140,11 +144,16 @@ Reglas encima de los pilares:
   - **El fotograma 0 es el objeto o la cara EN GRANDE** (la moneda gigante, el reloj, la cara de susto),
     **nunca un plano general con el personaje pequeño** (desde el 1/12: el vídeo del 1/12 empezó con un
     dormitorio general y se vio flojo; el de la moneda gigante, bien).
-  - **La cifra o el hecho brutal llega antes del segundo 3.** El contexto (fecha, lugar, nombres) va
-    DESPUÉS, no antes: nada de empezar como una crónica («Es diciembre de 1963 en California…»).
-  - **Si la primera frase es una pregunta,** la siguiente suelta ya el dato que asusta o sorprende.
+  - **La primera frase NO es un dato ni una presentación: es una ACCIÓN o SITUACIÓN RARA que no se entiende** (desde el 16/12). Alguien
+    haciendo algo que no cuadra, y la pregunta («¿quién es?, ¿para qué hace eso?») queda abierta. Si suena a Wikipedia («El soldado más joven
+    tenía 6 años», «¿Sabías que el microondas se inventó por accidente?»), se reescribe: «Un niño de 12 años se pone un uniforme enorme… y nadie
+    le pregunta la edad.»
+  - **Prueba de la primera frase:** léela sola. ¿Te deja con una pregunta? Si es un dato o una presentación, reescríbela.
+  - **La cifra brutal o la respuesta NO van en el gancho**: se guardan para el final. El contexto va DESPUÉS del gancho, nada de empezar
+    como una crónica («Es diciembre de 1963 en California…»).
+  - **Si la primera frase es una pregunta,** la siguiente NO la responde: añade otra pieza rara que la hace más grande.
 
-  Funciona:
+  Ejemplos de gancho (adáptalos; ya NO valen los que sueltan la conclusión):
   - **Una pregunta que le reta:** «¿No te sale ni una flexión? No es que seas débil.»
   - **Corregir lo que cree:** «Tu ampolla no es una quemadura. Tu piel se ha roto por dentro.»
   - **Algo que pasa y no se explica:** «Tu pierna da una patada sola. Y tu cerebro ni se entera.»
@@ -216,7 +225,7 @@ reales ya van así. Nunca te inventes una burla, una prueba ni un error que no p
 
 ### C. La explicación directa que te toca a ti → para **noticias tochas, tecnología, cuerpo, dinero**
 Ejemplo: «¿Tu contraseña es de 8 letras? Un hacker la rompe en segundos» (rjavie, 2 M).
-- **Pregunta que le afecta + respuesta que asusta en la misma frase:** «¿Cuánto tarda un hacker en
+- **(Desde el 16/12, la respuesta NO va en el gancho: el ejemplo es de cómo suena, pero guarda la respuesta para el final.)** Pregunta que le afecta + respuesta que asusta en la misma frase: «¿Cuánto tarda un hacker en
   adivinar tu contraseña? Si tiene ocho letras, menos de lo que tardas en leer esta frase.»
 - **Lo contrario de lo que cree:** «Una frase larga y tonta le aguanta siglos.»
 - **El mecanismo, en cristiano:** «No adivina: prueba. Con la tarjeta gráfica de los videojuegos.»

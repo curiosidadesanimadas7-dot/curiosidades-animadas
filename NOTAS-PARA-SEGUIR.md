@@ -47,3 +47,9 @@ Canal de YouTube **Curiosidades Animadas**, todo automático en GitHub Actions (
 - Referencia: `videoplayback (12).mp4` («Hizo su puente 15 CM más corto… a propósito», 9,8 M, 73 s, ~35 planos).
 - Primera vez: **sábado 20/12**. Revisar a las 48 h (visitas y retención) contra los cortos de esa semana. Si gana claro, subir a más.
 - Cambios del mismo día: más luz/color en 3D, subtítulos 70 px, regla «te toca a ti», títulos con contradicción.
+
+## 16/12 — Gancho y respuesta (brief v3)
+- Fuente: vídeo `TPDYXvPwMk8` (estudio de 750 Shorts de 22 canales; cifras resumidas por Gemini, sin verificar).
+- Nuevo: primera frase = acción/situación rara (no un dato); respuesta en el último 10 %; giro cada 10-15 s; guion escrito al revés (última frase primero).
+- Se ANULAN: «el dato fuerte ya (s 2-8)» (15/12) y «cifra brutal antes del segundo 3». Primeros vídeos con la regla nueva: los del 17/12 en adelante.
+- Comparar a los 3-4 días: visitas y «se quedaron viendo» frente a los del 15-16/12. Si empeora, volver atrás (commit anterior a este).
