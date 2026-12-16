@@ -26,3 +26,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-13 — desvestimiento paradójico: en hipotermia grave la gente se quita la ropa (vasos de la piel se relajan, sensación de calor; serie sueca de 1979; peligro) — Mueren de frío y aparecen desnudos: el truco de tu cerebro
 - 2026-12-14 — Kyle MacDonald: de un clip rojo a una casa en 14 trueques y un año, 2005-2006 (dinero) — Cambió un clip rojo por una casa: 14 trueques en un año
 - 2026-12-15 — el mosquito es el animal más mortal: >700.000 muertes al año por enfermedades de vectores frente a 4 de tiburón en 2024; el parásito del paludismo viaja en su saliva (peligro) — El animal más mortal pesa miligramos: no es el tiburón
+- 2026-12-16 — monóxido de carbono: gas sin color ni olor de braseros/estufas/calderas; la hemoglobina lo agarra >200 veces mejor que el oxígeno; detector (peligro) — Este gas mata sin que lo huelas: tu sangre lo prefiere al aire
