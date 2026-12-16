@@ -127,6 +127,7 @@ fi
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 assets/voz.wav)
 printf '\n==> Voz lista: assets/voz.wav — %.1f s\n' "$D"
 awk -v d="$D" 'BEGIN{
-  if (d >= 29 && d <= 36) printf "    Entra en los 29-36 s que pide el canal.\n";
+  if (d >= 55 && d <= 65) printf "    Entra en los 55-65 s del vídeo largo (si hoy es el largo).\n";
+  else if (d >= 29 && d <= 36) printf "    Entra en los 29-36 s que pide el canal.\n";
   else printf "    AVISO: dura %.1f s y tiene que durar entre 29 y 36. Ajusta el guion y vuelve a lanzar esto.\n", d;
 }'

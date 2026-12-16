@@ -87,6 +87,11 @@ mkdir -p "$PADRE"
 cp -r "$SKILL/plantilla/." "$PROYECTO/"
 # Estilo del vídeo: "2d" (dibujo plano) o "3d" (el motor antiguo). Desde el 10/12 se ALTERNAN (un día cada uno; con dos vídeos al día, el 1.º y el 2.º llevan estilos distintos), para
 # comparar con datos (los 2D se estancaban en ~1.000 visitas). 10/12 = 3d, 11/12 = 2d… Para forzar: ESTILO_VIDEO=2d|3d.
+# Vídeo LARGO de prueba (desde el 16/12): los sábados, el 2.º vídeo del día dura 55-65 s, en 3D, con historia y giro (forma B).
+# Sirve para comparar con los cortos. Para forzarlo o quitarlo: LARGO=1|0.
+LARGO="${LARGO:-$([ "${SLOT:-0}" = 2 ] && [ "$(TZ=Europe/Madrid date +%u)" = 6 ] && echo 1 || echo 0)}"
+[ "$LARGO" = 1 ] && ESTILO_VIDEO=3d
+echo "$LARGO" > "$PROYECTO/largo.txt"
 ESTILO_VIDEO="${ESTILO_VIDEO:-$([ $(( ( $(date -u -d "$FECHA" +%s) / 86400 + ${SLOT:-0} ) % 2 )) -eq 1 ] && echo 3d || echo 2d)}"
 echo "$ESTILO_VIDEO" > "$PROYECTO/estilo.txt"   # lo recoge subir.mjs para la reseña
 if [ "$ESTILO_VIDEO" = "2d" ]; then
@@ -122,6 +127,23 @@ palabras clave, `sfx.json`, `resumen.json`, la portada, el historial, el pilar d
 ---
 
 ADENDA2D
+  fi
+  if [ "$LARGO" = 1 ]; then
+    cat <<'ADENDALARGO'
+# ⚠️ ESTE VÍDEO ES LARGO (manda sobre las duraciones de más abajo)
+
+Es la prueba semanal de vídeo largo. **Ignora lo de «30-35 s», «85-100 palabras», «voz 29-36 s», «10-14 planos» y «video 30-37 s»** y usa:
+- **Guion de 150 a 175 palabras**, **voz de 55 a 65 s** (voz.sh avisará de «entre 29 y 36»: ignóralo, vale entre 55 y 65) y **vídeo de 56 a 68 s**.
+- **Forma B de 5 actos** del brief, con un **protagonista con nombre, algo en juego, un rival o una burla y un giro** que lo resuelve la ciencia
+  o un dato real. Los datos, reales y comprobados; los personajes y la apuesta pueden ser inventados y se dice en la descripción.
+- **De 28 a 36 planos** (un corte cada ~2 s), en **3D con tinta y personajes de monigote**, con objetos propios en cada plano
+  (cartel, termómetro, periódico, calendario, bocadillos de texto, flechas con la cifra, un número grande en pantalla).
+- **El primer plano ya engancha** con la contradicción (como «Hizo su puente 15 CM más corto… a propósito») y el final cierra el bucle.
+- Cuida el tiempo: **no te compliques con deformaciones físicas** (puentes que se arquean, etc.); cuéntalo con planos y cortes.
+
+---
+
+ADENDALARGO
   fi
   sed -e "s|{{CANAL}}|$CANAL|g" \
       -e "s|{{FECHA}}|$FECHA|g" \
@@ -194,6 +216,10 @@ W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 
 H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$PROYECTO/video.mp4")
 aviso "Vídeo listo: $PROYECTO/video.mp4 — ${W}×${H}, $(printf '%.1f' "$D") s"
 [ "$W" = 1080 ] && [ "$H" = 1920 ] || morir "No mide 1080×1920 (mide ${W}×${H})."
-awk -v d="$D" 'BEGIN{ exit !(d >= 27 && d <= 46) }' || morir "Dura $(printf '%.1f' "$D") s y tiene que durar entre 28 y 45."
+if [ "$LARGO" = 1 ]; then
+  awk -v d="$D" 'BEGIN{ exit !(d >= 52 && d <= 72) }' || morir "Dura $(printf '%.1f' "$D") s y el vídeo largo tiene que durar entre 53 y 71."
+else
+  awk -v d="$D" 'BEGIN{ exit !(d >= 27 && d <= 46) }' || morir "Dura $(printf '%.1f' "$D") s y tiene que durar entre 28 y 45."
+fi
 
 aviso "Hecho. El vídeo está en $PROYECTO/video.mp4"

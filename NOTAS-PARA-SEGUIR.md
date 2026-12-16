@@ -40,3 +40,10 @@ Canal de YouTube **Curiosidades Animadas**, todo automático en GitHub Actions (
 - Cada vídeo se genera con Sonnet; un 2D denso gasta más cupo del Pro (medirlo antes/después).
 - Los vídeos diarios se publican solos a las 18:30; un fallo del motor nuevo se vería en público.
 - Rubén me pidió que le avisara cerca del 85 % de contexto y que, antes de acabarse, le diera todo para pegarlo en otra conversación (este archivo cumple esa función).
+
+## 16/12 — Vídeo LARGO de prueba (sábados)
+- El **2.º vídeo del sábado** (run 05:15 Madrid) sale LARGO: 55-65 s de voz, 53-71 s de vídeo, 3D, forma B (protagonista, giro). Lo decide `LARGO` en `generar.sh`
+  (`SLOT=2` y sábado en Madrid; forzar con `LARGO=1|0`). Se apunta `largo.txt` y el registro lleva `largo: true`.
+- Referencia: `videoplayback (12).mp4` («Hizo su puente 15 CM más corto… a propósito», 9,8 M, 73 s, ~35 planos).
+- Primera vez: **sábado 20/12**. Revisar a las 48 h (visitas y retención) contra los cortos de esa semana. Si gana claro, subir a más.
+- Cambios del mismo día: más luz/color en 3D, subtítulos 70 px, regla «te toca a ti», títulos con contradicción.
