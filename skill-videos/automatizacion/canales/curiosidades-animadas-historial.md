@@ -27,3 +27,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-14 — Kyle MacDonald: de un clip rojo a una casa en 14 trueques y un año, 2005-2006 (dinero) — Cambió un clip rojo por una casa: 14 trueques en un año
 - 2026-12-15 — el mosquito es el animal más mortal: >700.000 muertes al año por enfermedades de vectores frente a 4 de tiburón en 2024; el parásito del paludismo viaja en su saliva (peligro) — El animal más mortal pesa miligramos: no es el tiburón
 - 2026-12-16 — monóxido de carbono: gas sin color ni olor de braseros/estufas/calderas; la hemoglobina lo agarra >200 veces mejor que el oxígeno; detector (peligro) — Este gas mata sin que lo huelas: tu sangre lo prefiere al aire
+- 2026-12-16 — un millón de dólares pesa 10 kg en billetes de 100 pero 1 t en billetes de 1 $ y 250 t en centavos (dinero) — Un millón de dólares pesa 10 kilos o 250 toneladas
