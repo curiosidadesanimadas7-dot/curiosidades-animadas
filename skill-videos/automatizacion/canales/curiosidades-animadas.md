@@ -242,6 +242,19 @@ el título**. Ese remate es también lo que cierra el bucle con la primera frase
 **En `guion.md`, apunta qué forma (A, B o C) has usado** y por qué, para poder ver después en
 YouTube Studio cuál funciona mejor.
 
+## Sonido, ritmo visual y zonas seguras (desde el 16/12, ideas de la skill «editar-reels-claude» de Viegas Estudio)
+
+- **Golpe en el primer fotograma** (`impact-bass-1` en `sfx.json`, t = 0) y **un whoosh en cada cambio de escena grande**; clic o pop cuando
+  aparece un rótulo con una cifra. Cada efecto entra **20-40 ms ANTES** de lo que se ve. Los efectos acompañan, no tapan: **volumen 0,2-0,3**.
+- **Una idea cada vez en pantalla:** un rótulo grande a la vez; si ya sale una cifra, se oculta el subtítulo que dice lo mismo.
+- **Cada elemento sale en SU palabra** (la de `transcript.json`), no en un segundo inventado.
+- **Zona segura (vídeo de 1080×1920):** nada importante en los **220 px de arriba, los 380 de abajo ni los 140 de la derecha**; los subtítulos van
+  en 1318-1394 px (ya cumplen) y los rótulos y cifras grandes, entre 330 y 1250 px.
+- **Subtítulos: mínimo 0,4 s en pantalla.** Si una frase es muy corta, únela con la siguiente.
+- **Entradas con rebote suave** (llegan con velocidad y se asientan en ~1 s) para objetos, tarjetas y cifras; **los textos, SIN rebote**
+  (0,3-0,45 s, `power3.out`). **Zooms de cámara con curva, de 5-10 % como mucho**, nunca cortes bruscos en un mismo plano.
+- Al acabar, el sistema **masteriza el audio a -14 LUFS** (`masterizar.sh`) y escribe `revision.txt` con ✓/✗ (`revision.sh`). No hace falta que tú lo hagas.
+
 ## El tono
 
 - **Narrador de documental, pero para el móvil:** cercano, con un poco de sorna cuando toca, como

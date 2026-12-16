@@ -222,4 +222,8 @@ else
   awk -v d="$D" 'BEGIN{ exit !(d >= 27 && d <= 46) }' || morir "Dura $(printf '%.1f' "$D") s y tiene que durar entre 28 y 45."
 fi
 
+# Audio a -14 LUFS (desde el 16/12). Si falla, se queda el vídeo tal cual. Y una revisión final que solo informa (revision.txt).
+bash "$AQUI/masterizar.sh" "$PROYECTO" || true
+bash "$AQUI/revision.sh" "$PROYECTO" || true
+
 aviso "Hecho. El vídeo está en $PROYECTO/video.mp4"

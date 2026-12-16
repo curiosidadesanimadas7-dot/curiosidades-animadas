@@ -53,3 +53,10 @@ Canal de YouTube **Curiosidades Animadas**, todo automático en GitHub Actions (
 - Nuevo: primera frase = acción/situación rara (no un dato); respuesta en el último 10 %; giro cada 10-15 s; guion escrito al revés (última frase primero).
 - Se ANULAN: «el dato fuerte ya (s 2-8)» (15/12) y «cifra brutal antes del segundo 3». Primeros vídeos con la regla nueva: los del 17/12 en adelante.
 - Comparar a los 3-4 días: visitas y «se quedaron viendo» frente a los del 15-16/12. Si empeora, volver atrás (commit anterior a este).
+
+## 16/12 — Ideas de la skill «editar-reels-claude» (Viegas Estudio), solo como inspiración
+- Nuevo `automatizacion/masterizar.sh`: audio a -14 LUFS, pico <= -1,5 dB, sin recodificar el vídeo. Guarda `video-sin-masterizar.mp4`. Probado: -16,25 → -14,4 LUFS.
+- Nuevo `automatizacion/revision.sh`: `revision.txt` con ✓/✗ (duración, volumen, pico, subtítulos >= 0,4 s, portada, resumen). Solo informa; no bloquea.
+- Los dos se llaman desde `generar.sh` antes del «Hecho». **Sin probar aún en una ejecución real de GitHub** (comprobar el 17/12 que `video.mp4` sigue pasando a YouTube).
+- Brief: sección «Sonido, ritmo visual y zonas seguras» (golpe en el fotograma 0, una idea a la vez, zonas 220/380/140 px, rebote suave, zooms <= 10 %).
+- Descartado: entrevistas de la skill, recorte del sujeto, cortes de silencios. Música de fondo: pendiente (SynthFlow necesita Chrome; probar en local antes).
