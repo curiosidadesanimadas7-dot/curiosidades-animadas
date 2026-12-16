@@ -27,6 +27,9 @@ todos los vídeos pierden de 7 a 17 puntos **entre el segundo 4 y el 8**, justo 
 - **Tras el gancho, el dato fuerte va YA** (segundos 2-8) y sube la tensión; **la fecha, el lugar y los nombres no entran hasta pasado el
   segundo 8**, y solo los que hagan falta.
 - Una sola idea, un solo giro, y el final cierra el bucle con el principio (nada de resumen: la gente se va en cuanto lo huele).
+- **Comprobación del bucle (obligatoria):** antes de dar el guion por bueno, escribe en `guion.md` la primera y la última frase
+  juntas y léelas seguidas. Si no suenan como una sola frase continua, reescribe la última. La última no resume ni da la
+  moraleja: termina a medias, de modo que la primera frase la completa.
 
 ## El tema de cada día: la semana temática… salvo que pase algo TOCHO
 
@@ -100,6 +103,19 @@ Dentro del pilar, el tema sigue teniendo que pasar el filtro de «qué hay en ju
 elige el que más flipe. Las tres son temas «de ese estilo» para los escenarios y modelos: espacio →
 escenario `espacio` y naves de la NASA; peligro → `cuerpo`, `mar`, `nieve`, `desierto` cuando
 encajen; dinero → monedas, billetes, cofres, tiendas.
+
+**Regla del protagonista (desde el 16/12, con datos del canal).** El único vídeo que rompió la barrera de las 1.000
+visitas (6.465, 76 % lo vio entero, 53 % llegó al final) fue una historia con una persona real; los vídeos de «dato curioso»
+se quedan en ~1.100. Por eso, **en los 3 pilares, 2 de cada 3 vídeos son la historia de UNA persona o UN caso concreto**
+(forma A o B de abajo), con:
+- **un protagonista con nombre** (o un caso con nombre: el accidente, la misión, la estafa) y algo que le pasa;
+- **algo en juego para él** (su vida, su dinero, su reputación, su misión);
+- **un giro que no se ve venir** hacia la mitad;
+- **datos reales comprobados** (fecha, cifra, lugar), siempre después del segundo 8.
+Pilar peligro → una persona que sobrevivió o no al límite (buceador, escalador, paciente, astronauta). Pilar dinero → quien
+ganó, perdió o se sacó de la manga una fortuna o un timo famoso. Pilar espacio → un astronauta, una misión o un error real.
+Solo 1 de cada 3 puede ser el «dato curioso» directo (forma C). Mira el historial: no repitas protagonista ni caso.
+Si no se encuentra una historia real comprobable, vale la forma C ese día; **nunca te inventes a la persona ni lo que le pasó.**
 
 Reglas encima de los pilares:
 1. **Si ha pasado algo TOCHO** (ver arriba: últimas 48 h, en todas partes, comprobable), manda
