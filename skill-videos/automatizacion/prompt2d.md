@@ -187,6 +187,7 @@ búsqueda, así que es lo que hace que alguien pulse.
   varios con `npx hyperframes snapshot` y elige el que más tire.
 - **`GANCHO`**: 2-4 palabras en blanco que dan curiosidad («¿Móvil en arroz?», «Tus dedos»).
 - **`CLAVE`**: 1-2 palabras en amarillo, en mayúsculas, que son el remate («NO FUNCIONA»).
+- **Mira que el objeto o la cara salgan GRANDES** (que ocupen más de la mitad del ancho) y que el texto sea lo primero que se lea; si el plano es muy general, busca otro `SEGUNDO`.
 
 **Mira la portada cuando esté** (es un `.jpg`, ábrelo): que el texto se lea en pequeño, que no tape
 la cara y que haya una cara. Si algo falla, cambia `SEGUNDO` o el texto y repítela: cuesta un
@@ -199,7 +200,7 @@ script, así que la forma es exacta:
 
 ```json
 {
-  "titulo": "Tu tripa ruge aunque no tengas hambre: está limpiando",
+  "titulo": "Tu tripa ruge porque NO tiene hambre: lo peor es comer",
   "descripcion": "Cada hora y media, con el estómago vacío, una ola de músculo barre lo que queda.\n¿A ti te suena en clase o en el cine?",
   "etiquetas": ["curiosidades", "cuerpo humano", "estómago"],
   "hashtags": ["#shorts", "#curiosidades", "#cuerpohumano", "#digestion"],
@@ -209,7 +210,9 @@ script, así que la forma es exacta:
 }
 ```
 
-- **`titulo`**: menos de 100 caracteres, y mejor menos de 70 para que no se corte en el móvil.
+- **`titulo`** (desde el 16/12, mira el apartado «Títulos y portadas» del brief): **una contradicción o un «lo peor que puedes hacer es…»,
+  con un número concreto y UNA palabra en MAYÚSCULAS, y sin resolver la duda** (el título no cuenta la respuesta). Menos de 70
+  caracteres si puede ser, nunca más de 100. Nada de «afirmación: explicación».
 - **`descripcion`**: dos o tres líneas, **sin los hashtags** (los pega el script al final solita).
   Acaba con la pregunta que pide el brief, la que da ganas de comentar (la voz ya no la dice: el
   vídeo acaba en bucle).

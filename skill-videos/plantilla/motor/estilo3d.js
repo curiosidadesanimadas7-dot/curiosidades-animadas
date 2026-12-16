@@ -41,7 +41,7 @@ export const ESTILO = {
   anchoTinta: 3.8,          // px a 1080×1920 en siluetas y saltos de profundidad (sale una línea de ~3,5 px)
   anchoPliegue: 1.6,        // px de radio en las aristas (salen ~3 px)
   saturacion: 1.08,
-  vineta: 0.14,             // esquinas ~0,86 del centro
+  vineta: 0.08,             // esquinas ~0,86 del centro
   fps: 60,
 };
 
@@ -1720,7 +1720,7 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
       let flash = 0;
       for (const td of mundo.destellos) { const u = (t - td) / 0.135; if (u >= 0 && u < 1) flash = Math.max(flash, 1 - u * u); }
       const lz = LUCES[c.A.luz];
-      matFinal.uniforms.uSat.value = c.B ? lerp(lz.saturacion, LUCES[c.B.luz].saturacion, c.mezcla) : lz.saturacion;
+      matFinal.uniforms.uSat.value = c.B ? lerp(lz.saturacion, LUCES[c.B.luz].saturacion, c.mezcla) + 0.14 : lz.saturacion + 0.14; // 16/12: +0,14 de color
       matFinal.uniforms.uMezcla.value = c.B ? c.mezcla : 0;
       matFinal.uniforms.uMov.value.copy(mov);
       matFinal.uniforms.uDestello.value = flash;
@@ -1769,7 +1769,7 @@ export function crearMundo(canvas, { ancho = 1080, alto = 1920, fps = ESTILO.fps
     const rx = -fz, rz = fx;                              // derecha de la cámara
     const dir = new THREE.Vector3((fx * Math.cos(az) + rx * Math.sin(az)) * Math.cos(el), Math.sin(el), (fz * Math.cos(az) + rz * Math.sin(az)) * Math.cos(el));
     U.uSol.value.copy(dir.normalize()); // apunta HACIA el sol
-    U.uLit.value.set(...L.lit); U.uShade.value.set(...L.shade);
+    U.uLit.value.set(L.lit[0] * 1.14, L.lit[1] * 1.14, L.lit[2] * 1.14); U.uShade.value.set(...L.shade); // 16/12: luz principal +14 % (vídeos apagados)
     U.uNiebla.value.copy(lin(L.cieloHorizonte));
     U.uNieblaCerca.value = L.nieblaCerca; U.uNieblaLejos.value = L.nieblaLejos;
     U.uNoche.value = L.ventanas; U.uFarolas.value = L.farolas;

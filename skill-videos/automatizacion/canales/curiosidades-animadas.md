@@ -273,6 +273,19 @@ día roza cualquiera de estos puntos, **cámbialo por otro** en vez de intentar 
   personajes y la apuesta pueden ser inventados, y se dice en la descripción; los datos, nunca.) Un vídeo de curiosidades que
   miente se queda sin canal.
 
+## Títulos y portadas (desde el 16/12, Rubén)
+
+Referencias que le gustan: «Hizo su puente 15 CM más CORTO… a propósito» (9,8 M) y «Si quieres darle mantenimiento a tu PC, lo peor que
+puedes hacer es pasarle la aspiradora» (347 K). Lo que tienen en común, y lo que se hace desde ahora:
+- **Título = una contradicción que choca** («más CORTO… a propósito», «lo peor que puedes hacer es…», «No le pases la aspiradora»).
+  Lo normal sería lo contrario, y la duda queda abierta: **el título NO cuenta la respuesta.**
+- **Un número o dato concreto** dentro del título (15 CM, 3 segundos, 6 millones) y **UNA palabra en MAYÚSCULAS** que marque el choque.
+- **De algo que el espectador conoce** (su PC, su móvil, un puente, su cuerpo) diciéndole que lo hace mal o que es al revés.
+- Puede ser largo si es bueno (hasta ~90 caracteres); lo que no vale es «afirmación: explicación», que cuenta el final.
+  Mal: «Este gas mata sin que lo huelas: tu sangre lo prefiere al aire». Bien: «Tu casa tiene un gas que te mata SIN olor: 200 veces».
+- **Portada:** el objeto o la cara en GRANDE y 2-4 palabras enormes encima (gancho blanco + clave amarilla con borde oscuro). Si el
+  tema tiene un número, la clave lleva el número («15 CM», «3 SEGUNDOS»).
+
 ## Para subirlo
 
 En `resumen.json`, además del título y la descripción:
