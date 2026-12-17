@@ -74,3 +74,4 @@ Canal de YouTube **Curiosidades Animadas**, todo automático en GitHub Actions (
 - Motor 2D ampliado: trajes `piloto, comandante, cubierta, mecanico, cientifico`; sombreros `casco-piloto, orejeras`; bigote `manillar/cepillo`, `patillas`, `pecas`; caras `pillo, orgulloso`; decorados `portaaviones, laboratorio`. Documentado en `plantilla2d/ESTILO2D.md`.
 - Regla nueva de **planos más abiertos** (mitad generales, zoom ≤ 1,7 en 2D) en el brief. Con zoom 1 el centro es y=960 (si no, banda negra).
 - Probado solo con `snapshot` en local (`prueba-personajes-2d-v2.jpg` en la carpeta de Rubén). Pendiente: más personajes y decorados, caras más expresivas, y el 3D (que sigue con muñecos lisos).
+- 17/12 (tarde): cabezas 2D rehechas a petición de Rubén: forma de huevo con mandíbula y barbilla, orejas, un 16 % más pequeñas (`scale(0.84)`) y `cabello: "#color"` (mechones laterales). Comprobado con `snapshot` (`prueba-personajes-2d-v3-cabezas.jpg`).
