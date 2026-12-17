@@ -834,8 +834,10 @@ function aplicarBrazo(b, [adelante, afuera, codo, dentro], extra, t, pose) {
   let fuera = afuera, d = dentro;
   if (pose.ola === (b.lado === 1 ? "de" : "iz")) d += 22 * Math.sin(t * Math.PI * 2 * 2.2);
   if (pose.bote) fuera += 8 * Math.sin(t * Math.PI * 2 * 2.5);
-  b.hombro.rotation.set(rad(adelante) + extra, 0, b.lado * rad(fuera));
-  b.codo.rotation.set(-rad(codo), 0, -b.lado * rad(d));
+  // 17/12: movimiento constante: los brazos gesticulan siempre un poco (nada de muñecos quietos)
+  const g1 = Math.sin(t * 2.9 + b.lado * 1.9), g2 = Math.sin(t * 3.7 + b.lado * 0.8);
+  b.hombro.rotation.set(rad(adelante + 7 * g1) + extra, 0, b.lado * rad(fuera + 3 * g2));
+  b.codo.rotation.set(-rad(codo + 9 * g2), 0, -b.lado * rad(d));
 }
 
 /** Posición en un camino [[t,x,z],...]: anda a velocidad constante entre puntos distintos (arranca y frena suave). */

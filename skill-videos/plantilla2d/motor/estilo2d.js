@@ -257,14 +257,17 @@ export function personaje2d(mundo, op = {}) {
       const respira = Math.sin(t * 2.4 + pj.pos[0]) * 2.5;
       raiz.setAttribute("transform", `translate(${x} ${y - salto - bote}) scale(${sx} ${pj.escala})`);
       const hab = pj.habla.some(([a, b]) => t >= a && t < b);
-      const incl = hab ? Math.sin(t * 4.3 + pj.pos[0]) * 2.2 : 0, bot = hab ? Math.abs(Math.sin(t * 8.5)) * 3 : 0;
+      const fz = pj.pos[0] * 0.013;   // 17/12: movimiento constante (nada de imágenes quietas)
+      const incl = (hab ? Math.sin(t * 4.3 + pj.pos[0]) * 2.2 : 0) + Math.sin(t * 1.15 + fz) * 1.6, bot = hab ? Math.abs(Math.sin(t * 8.5)) * 3 : 0;
       cabeza.setAttribute("transform", `translate(0 ${-352 + respira - bot}) rotate(${incl}) scale(0.84)`);
-      tronco.setAttribute("transform", `translate(0 ${respira * 0.4})`);
+      tronco.setAttribute("transform", `translate(0 ${respira * 0.4}) rotate(${Math.sin(t * 1.4 + fz) * 1.1})`);
+      // gesticulación: los brazos se mueven siempre un poco y más cuando habla
+      const gh = hab ? 1.6 : 0.7, gi = Math.sin(t * 3.1 + fz) * 7 * gh, gd = Math.sin(t * 2.6 + fz + 1.7) * 7 * gh;
       const ola = (b, base) => (pose.ola && ((pose.ola === "de" && b.lado === 1) || (pose.ola === "iz" && b.lado === -1)) ? Math.sin(t * 11) * 14 : 0) + base;
-      bi.hombro.setAttribute("transform", `translate(${-90} ${-232 + respira * 0.4}) rotate(${ola(bi, pose.iz[0])})`);
-      bd.hombro.setAttribute("transform", `translate(${90} ${-232 + respira * 0.4}) rotate(${ola(bd, pose.de[0])})`);
-      bi.codo.setAttribute("transform", `translate(0 62) rotate(${pose.iz[1]})`);
-      bd.codo.setAttribute("transform", `translate(0 62) rotate(${pose.de[1]})`);
+      bi.hombro.setAttribute("transform", `translate(${-90} ${-232 + respira * 0.4}) rotate(${ola(bi, pose.iz[0]) + gi})`);
+      bd.hombro.setAttribute("transform", `translate(${90} ${-232 + respira * 0.4}) rotate(${ola(bd, pose.de[0]) + gd})`);
+      bi.codo.setAttribute("transform", `translate(0 62) rotate(${pose.iz[1] + gi * 1.3})`);
+      bd.codo.setAttribute("transform", `translate(0 62) rotate(${pose.de[1] + gd * 1.3})`);
       // cara y parpadeo
       const nombre = valorEn(pj.caras, t) ?? "normal";
       let p = false;

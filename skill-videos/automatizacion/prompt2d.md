@@ -169,6 +169,12 @@ para que el vídeo de mañana no repita el tema:
 - {{FECHA}} — <el tema en pocas palabras> — <el título de resumen.json>
 ```
 
+## Movimiento constante: que no parezcan imágenes (pedido de Rubén, 17/12)
+Los vídeos parecían fotos con subtítulos. Desde ahora **siempre se mueve algo en pantalla**:
+- Los personajes **gesticulan**: cambia `poses` (brazos) **en cada plano**, usa `habla` en quien habla y haz que **hagan algo** (señalar, coger un objeto, saltar, andar, sorprenderse), no que posen. El motor ya añade un balanceo suave de brazos y cabeza, pero no sustituye a esto.
+- **El decorado también se mueve:** objetos que entran, caen o giran, atrezo que aparece con un bote, personajes que cruzan el plano, números que suben. **Ningún plano con todo quieto más de 1,5 s.**
+- La cámara se acerca despacio dentro de cada plano (ya lo hace sola) y entre planos cambia el encuadre.
+
 ## Contador de cifras (pieza del catálogo de HyperFrames, desde el 17/12)
 
 Cuando la voz diga una **cifra grande** (peso, dinero, años, porcentaje, distancia), puedes enseñarla como un **contador que sube** en vez de un rótulo
