@@ -69,3 +69,8 @@ Canal de YouTube **Curiosidades Animadas**, todo automático en GitHub Actions (
 - `count-up` (contador que sube) instalado y restilizado (letra gorda amarilla con borde ciruela) en `plantilla/` y `plantilla2d/compositions/components/`. Probado con `snapshot` en la escena 3D de ejemplo: sube de 0 a 250 t bien. Explicado en `prompt.md`/`prompt2d.md` («Contador de cifras»).
 - `camera-shake` y `headline-slam` instalados solo en la copia de prueba, SIN probar ni integrar. Pendiente.
 - Aún no ha corrido en una ejecución real de GitHub (el 18/12 a las 05:15, vídeo largo, será el primero con la plantilla nueva).
+
+## 17/12 — Estilo Ricks Clips (primera prueba, solo plantilla2d)
+- Motor 2D ampliado: trajes `piloto, comandante, cubierta, mecanico, cientifico`; sombreros `casco-piloto, orejeras`; bigote `manillar/cepillo`, `patillas`, `pecas`; caras `pillo, orgulloso`; decorados `portaaviones, laboratorio`. Documentado en `plantilla2d/ESTILO2D.md`.
+- Regla nueva de **planos más abiertos** (mitad generales, zoom ≤ 1,7 en 2D) en el brief. Con zoom 1 el centro es y=960 (si no, banda negra).
+- Probado solo con `snapshot` en local (`prueba-personajes-2d-v2.jpg` en la carpeta de Rubén). Pendiente: más personajes y decorados, caras más expresivas, y el 3D (que sigue con muñecos lisos).

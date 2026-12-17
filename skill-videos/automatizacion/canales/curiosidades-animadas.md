@@ -253,6 +253,9 @@ YouTube Studio cuál funciona mejor.
 - **Subtítulos: mínimo 0,4 s en pantalla.** Si una frase es muy corta, únela con la siguiente.
 - **Entradas con rebote suave** (llegan con velocidad y se asientan en ~1 s) para objetos, tarjetas y cifras; **los textos, SIN rebote**
   (0,3-0,45 s, `power3.out`). **Zooms de cámara con curva, de 5-10 % como mucho**, nunca cortes bruscos en un mismo plano.
+- **Planos más abiertos (pedido de Rubén, 17/12): la cámara estaba demasiado cerca y se veía poco.** Al menos **la mitad de los planos son generales**
+  (el personaje de cuerpo entero y el decorado visible); los primeros planos de cara, como mucho 1 de cada 3 o 4. En 2D: zoom entre 1 y 1,3 y nunca más de 1,7;
+  en 3D: la cámara lo bastante lejos para que se vean el personaje entero y lo que hace. Nunca un personaje cortado por el borde sin que sea a propósito.
 - Al acabar, el sistema **masteriza el audio a -14 LUFS** (`masterizar.sh`) y escribe `revision.txt` con ✓/✗ (`revision.sh`). No hace falta que tú lo hagas.
 
 ## El tono

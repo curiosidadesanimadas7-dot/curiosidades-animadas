@@ -44,6 +44,12 @@ export const TRAJES = {
   medico:     { ropa: "#f4f6f8", pantalon: "#dfe6ee", zapato: "#e8ecf0", camisa: "#f4f6f8" },
   obrero:     { ropa: "#3d6fb3", pantalon: "#2f5688", zapato: "#2a1d18", cinturon: "#6b4a2a" },
   vestido:    { ropa: "#d9534f", pantalon: "#7a3d60", zapato: "#2a1d18" },
+  // desde el 17/12: oficios con detalle (para parecerse a Ricks Clips)
+  piloto:     { ropa: "#8a5a2c", pantalon: "#55646f", zapato: "#2a1d18", camisa: "#e8d9b0", pañuelo: "#c9302c", cuello: "#efe3c8", parches: true, medallas: true, cinturon: "#3a2a1a", botones: true },
+  comandante: { ropa: "#1f3566", pantalon: "#1b2c52", zapato: "#101018", camisa: "#f6f1e6", corbata: "#1a1a2a", charreteras: "#d9b73a", medallas: true, dobleBoton: true, banda: "#d9b73a" },
+  cubierta:   { ropa: "#f2c81c", pantalon: "#2f3a52", zapato: "#2a1d18", chaleco: "#f2c81c", reflectante: true, cinturon: "#3a2a1a" },
+  mecanico:   { ropa: "#c9302c", pantalon: "#2a2f3c", zapato: "#1c1a22", chaleco: "#c9302c", reflectante: true, bolsas: true, cinturon: "#3a2a1a" },
+  cientifico: { ropa: "#f4f6f8", pantalon: "#3a4660", zapato: "#1c1a22", camisa: "#8fc1e8", corbata: "#2f55b3", bolsas: true, parches: false },
 };
 
 // ───────────────────────────── caras ─────────────────────────────
@@ -63,6 +69,8 @@ const CARAS = {
   serio:    { ojos: "parpado", cejas: [4, 4], boca: "recta" },
   furioso:  { ojos: "puntos", cejas: [22, 22], boca: "dientes" },
   carcajada:{ ojos: "arco", cejas: [-10, -10], boca: "grande" },
+  pillo:    { ojos: "parpado", cejas: [-12, 8], boca: "dientesrisa" },   // la sonrisa con dientes y el párpado caído (Ricks Clips)
+  orgulloso:{ ojos: "arco", cejas: [-6, -6], boca: "dientesrisa" },
 };
 export const NOMBRES_CARAS = Object.keys(CARAS);
 
@@ -92,6 +100,7 @@ function dibujarCara(nombre, parpadeo, hablar = -1, piel = "#fdf8f3") {
     triste: `<path d="M-22 ${my + 10} Q0 ${my - 10} 22 ${my + 10}" fill="none" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/>`,
     sonrisa: `<path d="M-26 ${my - 4} Q0 ${my + 22} 26 ${my - 4}" fill="none" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/>`,
     dientes: `<path d="M-34 ${my - 6} Q0 ${my - 18} 34 ${my - 6} L30 ${my + 22} Q0 ${my + 30} -30 ${my + 22}Z" fill="#fdf8f3" stroke="${TINTA}" stroke-width="5" stroke-linejoin="round"/><path d="M-32 ${my + 8} L32 ${my + 8} M-14 ${my - 12} L-14 ${my + 26} M0 ${my - 14} L0 ${my + 28} M14 ${my - 12} L14 ${my + 26}" stroke="${TINTA}" stroke-width="3"/>`,
+    dientesrisa: `<path d="M-46 ${my - 10} Q0 ${my + 42} 46 ${my - 10} Q0 ${my + 4} -46 ${my - 10}Z" fill="#fdf8f3" stroke="${TINTA}" stroke-width="5" stroke-linejoin="round"/><path d="M-30 ${my - 2} L-28 ${my + 12} M-15 ${my + 3} L-14 ${my + 18} M0 ${my + 4} L0 ${my + 20} M15 ${my + 3} L14 ${my + 18} M30 ${my - 2} L28 ${my + 12}" stroke="${TINTA}" stroke-width="3" stroke-linecap="round"/>`,
     media: `<ellipse cx="0" cy="${my + 4}" rx="20" ry="11" fill="#7a1f2b" stroke="${TINTA}" stroke-width="5"/>`,
     abierta: `<path d="M-30 ${my - 6} Q0 ${my - 14} 30 ${my - 6} Q34 ${my + 40} 0 ${my + 44} Q-34 ${my + 40} -30 ${my - 6}Z" fill="#7a1f2b" stroke="${TINTA}" stroke-width="5" stroke-linejoin="round"/><path d="M-18 ${my + 28} Q0 ${my + 14} 18 ${my + 28} Q0 ${my + 42} -18 ${my + 28}" fill="#e0647a"/>`,
   }[hablar >= 0 && !["risa", "grande", "dientes", "o"].includes(c.boca) ? ["recta", "media", "abierta", "media"][hablar] : hablar >= 0 && c.boca !== "dientes" ? ["grande", "media", "grande", "risa"][hablar] : c.boca];
@@ -131,6 +140,19 @@ function sombreroSvg(tipo, color) {
     case "boina": return `<ellipse cx="14" cy="-112" rx="118" ry="46" fill="${c}" ${sw}/><rect x="6" y="-170" width="12" height="18" rx="4" fill="${o}" ${sw}/>`;
     case "copa": return `<ellipse cx="0" cy="-92" rx="150" ry="22" fill="${c}" ${sw}/><rect x="-82" y="-250" width="164" height="160" rx="10" fill="${c}" ${sw}/><rect x="-82" y="-132" width="164" height="24" fill="#b33a3a" ${sw}/>`;
     case "cocinero": return `<rect x="-96" y="-130" width="192" height="56" fill="${c}" ${sw}/><path d="M-100 -128 Q-130 -200 -50 -190 Q0 -230 50 -190 Q130 -200 100 -128Z" fill="${c}" ${sw}/>`;
+    case "casco-piloto": {
+      const az = color ?? "#2f4f8f";
+      return `<path d="M-134 -26 Q-146 -182 0 -190 Q146 -182 134 -26 Q0 -70 -134 -26Z" fill="${az}" ${sw}/>` +
+        `<path d="M-134 -26 Q-160 40 -126 78 L-98 30Z" fill="${oscuro(az, 0.12)}" ${sw}/><path d="M134 -26 Q160 40 126 78 L98 30Z" fill="${oscuro(az, 0.12)}" ${sw}/>` +
+        `<path d="M-130 -52 Q0 -92 130 -52 L128 -76 Q0 -116 -128 -76Z" fill="#d9b73a" ${sw}/>` +
+        `<path d="M0 -168 L10 -142 L38 -142 L16 -126 L24 -100 L0 -116 L-24 -100 L-16 -126 L-38 -142 L-10 -142Z" fill="#f6d34a" ${sw}/>` +
+        `<path d="M-60 -150 Q0 -176 60 -150" fill="none" stroke="${claro(az, 0.25)}" stroke-width="8" stroke-linecap="round" opacity=".7"/>`;
+    }
+    case "orejeras": {
+      const c2 = color ?? "#e8a720";
+      return `<path d="M-128 -30 Q-130 -160 0 -162 Q130 -160 128 -30" fill="none" stroke="${TINTA}" stroke-width="22" stroke-linecap="round"/><path d="M-128 -30 Q-130 -160 0 -162 Q130 -160 128 -30" fill="none" stroke="#3a3a46" stroke-width="12" stroke-linecap="round"/>` +
+        `<rect x="-158" y="-64" width="46" height="92" rx="22" fill="${c2}" ${sw}/><rect x="112" y="-64" width="46" height="92" rx="22" fill="${c2}" ${sw}/>`;
+    }
     case "pelo": return `<path d="M-118 -10 Q-130 -126 0 -124 Q130 -126 118 -10 Q80 -70 0 -76 Q-80 -70 -118 -10Z" fill="${c}" ${sw}/>`;
   }
   return "";
@@ -163,6 +185,13 @@ export function personaje2d(mundo, op = {}) {
   if (T.bolsas) tr += `<rect x="-62" y="-180" width="40" height="34" rx="4" fill="${oscuro(T.ropa, 0.18)}" ${sw}/><rect x="22" y="-180" width="40" height="34" rx="4" fill="${oscuro(T.ropa, 0.18)}" ${sw}/>`;
   if (T.banda) tr += `<path d="M-70 -246 L-52 -246 L76 -120 L58 -110Z" fill="${T.banda}" ${sw}/>`;
   if (T.medallas) tr += `<circle cx="-46" cy="-170" r="9" fill="#d9b73a" ${sw}/><circle cx="-24" cy="-166" r="9" fill="#c14a3a" ${sw}/><circle cx="-2" cy="-170" r="9" fill="#d9b73a" ${sw}/>`;
+  if (T.chaleco) tr += `<path d="M-84 -248 Q-92 -190 -78 -90 L-30 -96 L-30 -250Z M84 -248 Q92 -190 78 -90 L30 -96 L30 -250Z" fill="${T.chaleco}" ${sw}/>`;
+  if (T.reflectante) tr += `<path d="M-80 -150 Q0 -128 80 -150 L80 -128 Q0 -106 -80 -128Z" fill="#f4f1e6" ${sw}/><path d="M-78 -196 Q0 -174 78 -196 L78 -178 Q0 -156 -78 -178Z" fill="#c8c8d0" opacity=".9"/>`;
+  if (T.dobleBoton) for (let k = 0; k < 3; k++) tr += `<circle cx="-18" cy="${-200 + k * 34}" r="6" fill="#d9b73a" stroke="${TINTA}" stroke-width="2"/><circle cx="18" cy="${-200 + k * 34}" r="6" fill="#d9b73a" stroke="${TINTA}" stroke-width="2"/>`;
+  if (T.cuello) tr += `<path d="M-60 -262 Q-84 -246 -76 -222 L-30 -232 Z M60 -262 Q84 -246 76 -222 L30 -232 Z" fill="${T.cuello}" ${sw}/><path d="M-66 -250 L-60 -226 M-52 -256 L-44 -232 M66 -250 L60 -226 M52 -256 L44 -232" stroke="${TINTA}" stroke-width="2.5" opacity=".6"/>`;
+  if (T.pañuelo) tr += `<path d="M-34 -262 Q0 -236 34 -262 L24 -218 L0 -196 L-24 -218Z" fill="${T.pañuelo}" ${sw}/>`;
+  if (T.charreteras) tr += `<path d="M-104 -250 L-64 -258 L-60 -236 L-100 -230Z M104 -250 L64 -258 L60 -236 L100 -230Z" fill="${T.charreteras}" ${sw}/><path d="M-96 -246 L-66 -252 M96 -246 L66 -252" stroke="${TINTA}" stroke-width="2.5"/>`;
+  if (T.parches) tr += `<circle cx="52" cy="-170" r="17" fill="#c9302c" ${sw}/><path d="M52 -182 L56 -172 L66 -172 L58 -166 L61 -156 L52 -162 L43 -156 L46 -166 L38 -172 L48 -172Z" fill="#f6d34a" stroke="${TINTA}" stroke-width="1.5"/><rect x="-66" y="-196" width="36" height="22" rx="3" fill="#f4f1e6" ${sw}/><path d="M-60 -188 L-36 -188 M-60 -181 L-42 -181" stroke="${TINTA}" stroke-width="2"/>`;
   tronco.innerHTML = tr; cuerpo.appendChild(tronco);
 
   // brazos (dos tramos) con manga y mano blanca
@@ -181,7 +210,12 @@ export function personaje2d(mundo, op = {}) {
   const cabeza = el("g", { transform: "translate(0 -376)" });
   cabeza.innerHTML = `<circle cx="0" cy="0" r="124" fill="${piel}" ${sw}/>`;
   const gCara = el("g"); cabeza.appendChild(gCara);
-  if (op.bigote) cabeza.appendChild(el("path", { d: "M-38 32 Q-20 18 0 30 Q20 18 38 32 Q20 44 0 38 Q-20 44 -38 32Z", fill: TINTA }));
+  if (op.bigote) {
+    const est = op.bigote === "manillar" ? "M-12 30 Q-40 14 -70 24 Q-96 32 -86 6 Q-72 40 -26 42 Q-6 42 0 36 Q6 42 26 42 Q72 40 86 6 Q96 32 70 24 Q40 14 12 30 Q0 24 -12 30Z" : op.bigote === "cepillo" ? "M-30 26 Q0 16 30 26 L26 44 Q0 38 -26 44Z" : "M-38 32 Q-20 18 0 30 Q20 18 38 32 Q20 44 0 38 Q-20 44 -38 32Z";
+    cabeza.appendChild(el("path", { d: est, fill: op.colorBigote ?? TINTA, stroke: TINTA, "stroke-width": 2.5, "stroke-linejoin": "round" }));
+  }
+  if (op.patillas) cabeza.appendChild(svgDe(`<path d="M-122 -30 Q-146 -8 -132 30 Q-120 8 -108 -4Z M122 -30 Q146 -8 132 30 Q120 8 108 -4Z" fill="${op.patillas}" stroke="${TINTA}" stroke-width="4" stroke-linejoin="round"/>`));
+  if (op.pecas) cabeza.appendChild(svgDe(`<g fill="#c98a6a" opacity=".7"><circle cx="-60" cy="22" r="3.5"/><circle cx="-46" cy="30" r="3.5"/><circle cx="-72" cy="34" r="3.5"/><circle cx="60" cy="22" r="3.5"/><circle cx="46" cy="30" r="3.5"/><circle cx="72" cy="34" r="3.5"/></g>`));
   if (op.gafas) cabeza.appendChild(svgDe(`<circle cx="-42" cy="-8" r="26" fill="none" stroke="${TINTA}" stroke-width="5"/><circle cx="42" cy="-8" r="26" fill="none" stroke="${TINTA}" stroke-width="5"/><path d="M-16 -8 L16 -8" stroke="${TINTA}" stroke-width="5"/>`));
   const gSomb = el("g"); gSomb.innerHTML = sombreroSvg(op.sombrero, op.colorSombrero);
   cabeza.appendChild(gSomb);
@@ -554,4 +588,96 @@ async function mapa(mundo, { region = "europa", pos = [540, 900], ancho = 1000, 
   });
   return g;
 }
+
+// ───────────────────── decorados con mucho detalle (17/12, para parecerse a Ricks Clips) ─────────────────────
+const PUNTOS = (x0, y0, w, h, paso, col, r = 2.2) => { let s = ""; for (let y = y0; y < y0 + h; y += paso) for (let x = x0 + ((y / paso) % 2 ? paso / 2 : 0); x < x0 + w; x += paso) s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`; return s; };
+const NUBE = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-110 30 Q-130 -10 -80 -14 Q-70 -60 -20 -50 Q20 -86 60 -46 Q116 -50 118 4 Q146 34 100 40Z" fill="#fff" ${S}/></g>`;
+
+/** Cubierta de un portaaviones: mar, cielo, torre de mando, avión con morro rojo, cubierta con líneas, barandilla y cajas. */
+DECORADOS.portaaviones = ({ matricula = "01", nombre = "USS LIBERTY", cielo1 = "#4f9ee0", cielo2 = "#cfe8f6" } = {}) => {
+  const g = el("g"); let h = ""; const X0 = -210, W = 1500;
+  h += cielo("cielo-pa", cielo1, cielo2, 900);
+  h += `<circle cx="180" cy="190" r="70" fill="#fff6c2" ${S}/>`;
+  h += NUBE(560, 160, 1.3) + NUBE(980, 300, 1) + NUBE(60, 410, 0.9);
+  // gaviotas
+  h += `<path d="M380 300 Q394 284 408 300 Q422 284 436 300" fill="none" stroke="${TINTA}" stroke-width="4" stroke-linecap="round"/><path d="M470 360 Q480 348 490 360 Q500 348 510 360" fill="none" stroke="${TINTA}" stroke-width="4" stroke-linecap="round"/>`;
+  // mar
+  h += `<rect x="${X0}" y="700" width="${W}" height="260" fill="#1d6fb8" ${S}/>`;
+  for (let k = 0; k < 9; k++) { const y = 730 + k * 26; h += `<path d="M${X0 + (k % 2) * 60} ${y} q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="${k % 2 ? "#5aa9e0" : "#124d85"}" stroke-width="5" stroke-linecap="round"/>`; }
+  // barcos lejanos
+  h += `<g transform="translate(700 668)"><path d="M0 40 L160 40 L140 0 L20 0Z" fill="#8a94a3" ${S}/><rect x="52" y="-30" width="50" height="30" fill="#aab3c0" ${S}/><rect x="70" y="-60" width="8" height="30" fill="#5a6372" ${S}/></g>`;
+  // cubierta (suelo)
+  h += `<rect x="${X0}" y="930" width="${W}" height="1600" fill="#6d7788" ${S}/>`;
+  h += PUNTOS(X0, 950, W, 1000, 46, "#59627a");
+  for (let k = 0; k < 6; k++) h += `<path d="M${X0} ${1080 + k * k * 26} L${X0 + W} ${1080 + k * k * 26}" stroke="#4e566a" stroke-width="${3 + k}" opacity=".8"/>`;
+  // líneas amarillas y flechas
+  h += `<path d="M-210 1440 L1290 1440" stroke="#f2c81c" stroke-width="22"/><path d="M-210 1440 L1290 1440" stroke="${TINTA}" stroke-width="2" stroke-dasharray="26 18"/>`;
+  h += `<path d="M-210 1260 L1290 1330" stroke="#f4f1e6" stroke-width="10" stroke-dasharray="70 40"/>`;
+  h += `<path d="M300 1700 L420 1560 L540 1700 L470 1700 L470 1900 L370 1900 L370 1700Z" fill="#f2c81c" ${S}/>`;
+  h += `<text x="780" y="1760" font-family="Archivo Black, Montserrat, sans-serif" font-weight="900" font-size="190" fill="#f4f1e6" stroke="${TINTA}" stroke-width="8" paint-order="stroke" text-anchor="middle">${matricula}</text>`;
+  // borde de la cubierta, red de seguridad y barandilla
+  h += `<rect x="${X0}" y="910" width="${W}" height="36" fill="#444d5f" ${S}/><rect x="${X0}" y="946" width="${W}" height="14" fill="#2c3342"/>`;
+  for (let x = X0 + 20; x < X0 + W; x += 120) h += `<rect x="${x}" y="830" width="12" height="82" fill="#f2c81c" ${S}/>`;
+  h += `<path d="M${X0} 850 L${X0 + W} 850 M${X0} 880 L${X0 + W} 880" stroke="#f2c81c" stroke-width="8"/>`;
+  // torre de mando (isla) a la derecha
+  h += `<g transform="translate(700 0)">` +
+    `<rect x="30" y="470" width="320" height="470" fill="#9aa4b4" ${S}/><rect x="10" y="440" width="360" height="40" fill="#7e8898" ${S}/>` +
+    `<rect x="60" y="260" width="250" height="190" fill="#a9b3c2" ${S}/><rect x="40" y="240" width="290" height="30" fill="#7e8898" ${S}/>` +
+    [0, 1, 2, 3].map((k) => `<rect x="${78 + k * 58}" y="300" width="42" height="64" rx="5" fill="#8fc7f0" ${S}/>`).join("") +
+    [0, 1, 2].map((k) => [0, 1, 2].map((j) => `<rect x="${70 + k * 96}" y="${520 + j * 120}" width="62" height="72" rx="8" fill="#bde3ff" ${S}/><path d="M${70 + k * 96} ${556 + j * 120} L${132 + k * 96} ${556 + j * 120}" stroke="${TINTA}" stroke-width="3"/>`).join("")).join("") +
+    `<rect x="150" y="150" width="14" height="100" fill="#59627a" ${S}/><path d="M80 150 Q157 90 234 150Z" fill="#d8dde6" ${S}/><path d="M157 90 L157 40" stroke="${TINTA}" stroke-width="6"/><path d="M157 40 L230 56 L157 72Z" fill="#c9302c" ${S}/>` +
+    `<text x="190" y="905" font-family="Archivo Black, Montserrat, sans-serif" font-weight="900" font-size="60" fill="#f4f1e6" stroke="${TINTA}" stroke-width="4" paint-order="stroke" text-anchor="middle">${matricula}</text></g>`;
+  // el avión (morro rojo con dientes de tiburón)
+  h += `<g transform="translate(-150 640)">` +
+    `<path d="M120 250 Q40 210 40 150 Q40 80 150 70 L560 62 Q700 60 760 140 Q720 230 560 250Z" fill="#c9d6e6" ${S}/>` +
+    `<path d="M40 150 Q40 80 150 70 L190 70 L190 250 L120 250 Q40 210 40 150Z" fill="#d9362c" ${S}/>` +
+    `<path d="M48 168 L88 176 L100 156 L124 180 L148 158 L168 184 L186 160" fill="#fdf8f3" ${S}/>` +
+    `<ellipse cx="320" cy="82" rx="90" ry="44" fill="#8fc7f0" ${S}/><path d="M260 80 Q320 30 380 80" fill="#bde3ff" ${S}/>` +
+    `<path d="M560 70 L690 -110 L740 -110 L700 70Z" fill="#2f55b3" ${S}/><text x="660" y="-30" font-family="Archivo Black, sans-serif" font-size="46" fill="#fff" stroke="${TINTA}" stroke-width="3" paint-order="stroke" text-anchor="middle">${matricula}</text>` +
+    `<path d="M300 170 L420 330 L500 330 L440 170Z" fill="#a9b6c8" ${S}/>` +
+    `<circle cx="230" cy="270" r="40" fill="${TINTA}"/><circle cx="230" cy="270" r="22" fill="#9aa4b4"/><circle cx="570" cy="270" r="40" fill="${TINTA}"/><circle cx="570" cy="270" r="22" fill="#9aa4b4"/>` +
+    `<path d="M230 232 L230 190 M570 232 L570 190" stroke="${TINTA}" stroke-width="10"/></g>`;
+  // cajas, barriles, conos y cuerda en primer plano
+  h += `<g transform="translate(-60 1520)"><rect x="0" y="0" width="190" height="150" fill="#b8844a" ${S}/><path d="M0 50 L190 50 M95 0 L95 150" stroke="${TINTA}" stroke-width="4"/><text x="95" y="112" font-family="Montserrat, sans-serif" font-weight="800" font-size="30" fill="${TINTA}" text-anchor="middle">NAVY</text></g>`;
+  h += `<g transform="translate(940 1560)"><rect x="0" y="0" width="120" height="170" rx="16" fill="#c9302c" ${S}/><rect x="0" y="40" width="120" height="18" fill="#e8d8a0" ${S}/><rect x="0" y="112" width="120" height="18" fill="#e8d8a0" ${S}/></g>`;
+  for (const [x, y] of [[860, 1730], [300, 1830], [1000, 1850]]) h += `<g transform="translate(${x} ${y})"><path d="M-30 0 L30 0 L12 -80 L-12 -80Z" fill="#f08a1c" ${S}/><path d="M-22 -26 L22 -26 M-17 -52 L17 -52" stroke="#fff" stroke-width="8"/><rect x="-40" y="0" width="80" height="14" rx="4" fill="#2a2f3c" ${S}/></g>`;
+  h += `<text x="540" y="1892" font-family="Archivo Black, Montserrat, sans-serif" font-size="46" fill="#f4f1e6" opacity=".55" text-anchor="middle">${nombre}</text>`;
+  g.innerHTML = h; return g;
+};
+
+/** Laboratorio: azulejos, ventana de noche, pizarra con fórmulas, mesas con matraces que burbujean, microscopio y estantes. */
+DECORADOS.laboratorio = ({ pared = "#5fb8a8", suelo = "#d8d2c2" } = {}) => {
+  const g = el("g"); let h = ""; const X0 = -210, W = 1500;
+  h += `<rect x="${X0}" y="0" width="${W}" height="1360" fill="${pared}"/>`;
+  for (let y = 560; y < 1300; y += 70) h += `<path d="M${X0} ${y} L${X0 + W} ${y}" stroke="${oscuro(pared, 0.16)}" stroke-width="3"/>`;
+  for (let x = X0; x < X0 + W; x += 70) h += `<path d="M${x} 560 L${x} 1300" stroke="${oscuro(pared, 0.16)}" stroke-width="3"/>`;
+  h += `<rect x="${X0}" y="540" width="${W}" height="26" fill="${claro(pared, 0.35)}" ${S}/>`;
+  // ventana con ciudad de noche
+  h += `<rect x="760" y="130" width="320" height="380" fill="#16284f" ${S}/>` + [0, 1, 2, 3, 4].map((k) => `<rect x="${780 + k * 58}" y="${340 - (k % 3) * 40}" width="46" height="${170 + (k % 3) * 40}" fill="#25396b" ${S}/><rect x="${790 + k * 58}" y="${360 - (k % 3) * 40}" width="10" height="10" fill="#f6d34a"/><rect x="${810 + k * 58}" y="${390 - (k % 3) * 40}" width="10" height="10" fill="#f6d34a"/>`).join("") + `<circle cx="1010" cy="200" r="26" fill="#fff3b0" ${S}/><path d="M920 130 L920 510 M760 320 L1080 320" stroke="${TINTA}" stroke-width="8"/><rect x="744" y="116" width="352" height="22" fill="#e8e2d0" ${S}/>`;
+  // pizarra con fórmulas
+  h += `<rect x="-20" y="150" width="660" height="360" rx="10" fill="#2c3b36" ${S}/><rect x="-34" y="134" width="688" height="22" fill="#b8844a" ${S}/><rect x="-34" y="504" width="688" height="22" fill="#b8844a" ${S}/>`;
+  h += `<text x="40" y="240" font-family="Caveat, Montserrat, sans-serif" font-weight="700" font-size="64" fill="#f4f1e6">E = m · c²</text><text x="40" y="330" font-family="Montserrat, sans-serif" font-weight="700" font-size="48" fill="#f6d34a">H₂O → H₂ + O₂</text><path d="M60 400 Q200 340 330 410 T600 380" fill="none" stroke="#8fd0f0" stroke-width="6" stroke-linecap="round"/><path d="M60 440 L600 440" stroke="#f4f1e6" stroke-width="4" stroke-dasharray="14 12"/>`;
+  // estante con frascos
+  h += `<rect x="40" y="620" width="560" height="22" fill="#8a5a33" ${S}/><rect x="640" y="620" width="440" height="22" fill="#8a5a33" ${S}/>`;
+  const frascos = ["#e8506a", "#f6d34a", "#6ad08c", "#8fc7f0", "#c58be8"];
+  for (let k = 0; k < 8; k++) { const c = frascos[k % 5], x = 70 + k * 68; h += `<rect x="${x}" y="${566 + (k % 2) * 12}" width="46" height="${54 - (k % 2) * 12}" rx="8" fill="${c}" ${S}/><rect x="${x + 8}" y="${556 + (k % 2) * 12}" width="30" height="14" fill="#e8e2d0" ${S}/>`; }
+  for (let k = 0; k < 5; k++) h += `<path d="M${690 + k * 80} 560 L${690 + k * 80} 600 L${660 + k * 80} 618 L${740 + k * 80} 618 L${710 + k * 80} 600 L${710 + k * 80} 560Z" fill="${frascos[(k + 2) % 5]}" ${S}/>`;
+  // cartel (tabla periódica) y botiquín
+  h += `<rect x="640" y="150" width="90" height="120" fill="#f4f1e6" ${S}/>` + [0, 1, 2, 3, 4].map((r) => [0, 1, 2, 3].map((c) => `<rect x="${648 + c * 20}" y="${160 + r * 21}" width="16" height="16" fill="${frascos[(r + c) % 5]}"/>`).join("")).join("");
+  // suelo ajedrezado
+  h += `<rect x="${X0}" y="1300" width="${W}" height="900" fill="${suelo}" ${S}/>`;
+  for (let f = 0; f < 6; f++) for (let c = -1; c < 12; c++) if ((f + c) % 2) h += `<rect x="${X0 + c * 140 + f * 6}" y="${1310 + f * f * 14 + f * 34}" width="140" height="${60 + f * 14}" fill="#aaa393"/>`;
+  // mesas de laboratorio a los lados
+  h += `<g transform="translate(-130 1000)"><rect x="0" y="0" width="520" height="40" fill="#e8e2d0" ${S}/><rect x="14" y="40" width="492" height="300" fill="#9aa4b4" ${S}/><rect x="40" y="70" width="200" height="250" fill="#7e8898" ${S}/><circle cx="360" cy="190" r="14" fill="#e8e2d0" ${S}/>` +
+    `<path d="M80 -2 L80 -90 L40 -170 L40 -190 L120 -190 L120 -170 L80 -90" fill="#b8e8f6" ${S}/><path d="M50 -150 L110 -150" stroke="${TINTA}" stroke-width="3"/><rect x="48" y="-132" width="64" height="48" fill="#6ad08c" opacity=".9"/>` +
+    `<circle cx="70" cy="-110" r="9" fill="#d5ffe0" ${S}/><circle cx="96" cy="-128" r="6" fill="#d5ffe0" ${S}/><circle cx="84" cy="-150" r="5" fill="#d5ffe0" ${S}/>` +
+    `<path d="M230 -2 L230 -60 L200 -66 L262 -66 L232 -60" fill="#f6d34a" ${S}/><rect x="320" y="-120" width="150" height="120" rx="10" fill="#2c3342" ${S}/><path d="M334 -34 L366 -64 L396 -48 L430 -96 L458 -78" fill="none" stroke="#6ad08c" stroke-width="6" stroke-linecap="round"/></g>`;
+  h += `<g transform="translate(790 1000)"><rect x="0" y="0" width="520" height="40" fill="#e8e2d0" ${S}/><rect x="14" y="40" width="492" height="300" fill="#9aa4b4" ${S}/>` +
+    `<path d="M70 -2 L70 -30 Q40 -40 56 -66 L56 -150 L120 -150 L120 -66 Q136 -40 104 -30 L104 -2" fill="#d8c1f6" ${S}/><rect x="64" y="-64" width="46" height="36" fill="#c58be8" opacity=".95"/>` +
+    `<g transform="translate(230 -8)"><rect x="0" y="-12" width="120" height="14" rx="5" fill="#2c3342" ${S}/><path d="M30 -12 L30 -120 Q80 -140 100 -80 L84 -80" fill="none" stroke="#59627a" stroke-width="22" stroke-linecap="round"/><rect x="42" y="-150" width="22" height="64" fill="#e8e2d0" ${S}/></g></g>`;
+  // lámpara colgante
+  h += `<path d="M380 0 L380 90" stroke="${TINTA}" stroke-width="5"/><path d="M300 150 Q380 60 460 150Z" fill="#e8e2d0" ${S}/><path d="M330 160 Q380 220 430 160" fill="#fff3b0" opacity=".5"/>`;
+  g.innerHTML = h; return g;
+};
+
 export { mapa };

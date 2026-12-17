@@ -89,3 +89,13 @@ salta. `empuje` (0,03 por defecto) es el acercamiento lento dentro del plano.
 - Nada de azar sin semilla (`azar(semilla)` del motor) ni de la hora del reloj.
 - Todos los `await mundo.mapa(...)` van antes de `await mundo.listo()`.
 - Mira siempre los fotogramas antes de dar un plano por bueno: ¿se lee el texto? ¿se ve a quién habla? ¿el decorado está lleno?
+
+
+## Novedades del 17/12 (para parecerse a Ricks Clips)
+- **Trajes con oficio:** `piloto` (chaqueta de cuero, cuello de borrego, pañuelo, parches), `comandante` (azul marino, charreteras, doble botonadura, banda dorada),
+  `cubierta` (chaleco amarillo reflectante), `mecanico` (chaleco rojo reflectante), `cientifico` (bata con bolsillos, camisa y corbata).
+- **Sombreros nuevos:** `casco-piloto` (azul con estrella y orejeras; `colorSombrero` cambia el color), `orejeras` (cascos de protección).
+- **Rasgos de la cara:** `bigote: "manillar" | "cepillo" | true`, `colorBigote`, `patillas: "#color"`, `pecas: true`, y las caras nuevas `pillo` (párpado caído + sonrisa con dientes) y `orgulloso`.
+- **Decorados nuevos:** `portaaviones` ({ matricula, nombre }: cubierta, torre, avión con morro de tiburón, cajas, conos) y `laboratorio` (pizarra, estantes, mesas con matraces, ventana de noche).
+- **Cámara más abierta (pedido de Rubén, 17/12):** en cada vídeo, **al menos la mitad de los planos son generales** (`zoom` entre 1 y 1.3, personajes de cuerpo entero con `escala` ~1) y **ningún zoom pasa de 1.7**.
+  Con zoom 1 el centro es `y: 960`: otro valor deja una banda negra abajo. Un plano de cara (zoom 1.5-1.7) como mucho cada 3-4 planos.
