@@ -30,3 +30,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-16 — un millón de dólares pesa 10 kg en billetes de 100 pero 1 t en billetes de 1 $ y 250 t en centavos (dinero) — Un millón de dólares pesa 10 kilos o 250 toneladas
 - 2026-12-17 — precios acabados en 9: el nueve final sube la demanda (Anderson y Simester 2003; sesgo del primer dígito; dinero) — Te quitan 1 céntimo y gastas MÁS: lo peor es que funciona
 - 2026-12-17 — los astronautas crecen ~3 % en la ISS: la columna se estira, los músculos de la espalda se apagan (−19 %) y el riesgo de hernia se multiplica por 4 (espacio) — Duermes y creces 5 cm: lo peor es que tu espalda lo PAGA
+- 2026-12-18 — John Young coló un bocadillo de carne en conserva en la Gemini 3 (23/03/1965); migas, bronca del Congreso y la NASA prohíbe bocadillos (espacio, forma B) — 3 órbitas con un bocadillo de contrabando y el Congreso se ENFADÓ
