@@ -172,6 +172,23 @@ para que el vídeo de mañana no repita el tema:
 - {{FECHA}} — <el tema en pocas palabras> — <el título de resumen.json>
 ```
 
+## Contador de cifras (pieza del catálogo de HyperFrames, desde el 17/12)
+
+Cuando la voz diga una **cifra grande** (peso, dinero, años, porcentaje, distancia), puedes enseñarla como un **contador que sube** en vez de un rótulo
+quieto. Está en `compositions/components/count-up.html`, ya con el estilo del canal (letra gorda amarilla con borde ciruela). Se monta dentro del
+`#root` de `index.html`, justo debajo del `<canvas>`, así:
+
+```html
+<div id="cu1" class="clip" data-composition-id="count-up" data-composition-src="compositions/components/count-up.html"
+     data-start="1.0" data-duration="3.5" data-track-index="6"
+     data-variable-values='{"start":0,"end":250,"prefix":"","suffix":" t","exit":"fade"}'
+     style="position:absolute;left:0;top:760px;width:1080px;height:420px;z-index:25"></div>
+```
+
+- `data-start`: el segundo en que la voz dice la cifra (0,05 s antes). `data-duration`: 2,5-4 s. `end`: la cifra final; `suffix`/`prefix`: la unidad (` t`, ` kg`, ` €`, `%`).
+- **Un contador por idea y como mucho 2 por vídeo**; ponlo entre y = 330 y 1150 px, nunca sobre una cara, y no pongas a la vez una palabra clave con la misma cifra.
+- Comprueba con `npx hyperframes check` y mira el `snapshot` en el segundo en que acaba de contar.
+
 ## La portada (la miniatura de YouTube, en vertical)
 
 Después del render, saca la portada del propio vídeo:

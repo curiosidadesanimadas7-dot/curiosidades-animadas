@@ -64,3 +64,8 @@ Canal de YouTube **Curiosidades Animadas**, todo automático en GitHub Actions (
 ## 17/12 — Vídeo largo adelantado a la noche 17→18
 - A petición de Rubén, el **2.º vídeo del 18/12** (run de las 05:15) sale LARGO. Se activa con `automatizacion/largo-fechas.txt` (fechas AAAA-MM-DD en hora de Madrid; el 1.º hueco no se ve afectado). Los sábados siguen saliendo largos.
 - Revisar a las ~06:30 del 18/12: duración 53-71 s, `revision.txt`, 3D, que se haya programado. Si falla, no hay vídeo 2 ese día.
+
+## 17/12 — Piezas del catálogo de HyperFrames
+- `count-up` (contador que sube) instalado y restilizado (letra gorda amarilla con borde ciruela) en `plantilla/` y `plantilla2d/compositions/components/`. Probado con `snapshot` en la escena 3D de ejemplo: sube de 0 a 250 t bien. Explicado en `prompt.md`/`prompt2d.md` («Contador de cifras»).
+- `camera-shake` y `headline-slam` instalados solo en la copia de prueba, SIN probar ni integrar. Pendiente.
+- Aún no ha corrido en una ejecución real de GitHub (el 18/12 a las 05:15, vídeo largo, será el primero con la plantilla nueva).
