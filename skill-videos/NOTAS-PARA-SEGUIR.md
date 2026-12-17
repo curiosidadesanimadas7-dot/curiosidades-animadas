@@ -1,1 +1,2 @@
 - 17/12 (tarde): +decorados `banco`, `nave`, `consulta`; +trajes `astronauta`, `banquero`; +`casco-astronauta`; ojos y cejas más grandes. Probado solo con `snapshot` (`prueba-decorados-2d-v4.jpg`). Falta: más detalle en el suelo/primer plano y probar un vídeo real completo en 2D.
+- 17/12 (tarde): Rubén descartó la cabeza ovalada: **cabeza redonda** con orejas, 16 % más pequeña, `cabello: "#color"` (peinado con flequillo si no hay sombrero), bigotes (`manillar`/`cepillo`) y cejas gruesas. Probado con `snapshot` (`prueba-cabezas-redondas-v5.jpg`).

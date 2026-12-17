@@ -211,16 +211,16 @@ export function personaje2d(mundo, op = {}) {
 
   // cabeza
   const cabeza = el("g", { transform: "translate(0 -352) scale(0.84)" });   // 17/12: cabeza un 16 % más pequeña
-  // 17/12: cabeza de huevo con mandíbula (no un círculo), orejas y barbilla
+  // 17/12: cabeza redonda con orejas (Rubén no quiere óvalos)
   cabeza.innerHTML = `<g><ellipse cx="-122" cy="14" rx="19" ry="28" fill="${piel}" ${sw}/><path d="M-124 6 Q-116 14 -124 28" fill="none" stroke="${TINTA}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="122" cy="14" rx="19" ry="28" fill="${piel}" ${sw}/><path d="M124 6 Q116 14 124 28" fill="none" stroke="${TINTA}" stroke-width="3.5" stroke-linecap="round"/></g>` +
-    `<path d="M-120 -38 Q-128 -122 0 -126 Q128 -122 120 -38 Q122 30 82 92 Q50 134 0 134 Q-50 134 -82 92 Q-122 30 -120 -38Z" fill="${piel}" ${sw}/>` +
-    `<path d="M-30 124 Q0 138 30 124" fill="none" stroke="${TINTA}" stroke-width="3" opacity=".25" stroke-linecap="round"/>`;
+    `<circle cx="0" cy="0" r="124" fill="${piel}" ${sw}/>`;
   const gCara = el("g"); cabeza.appendChild(gCara);
   if (op.bigote) {
     const est = op.bigote === "manillar" ? "M-12 30 Q-40 14 -70 24 Q-96 32 -86 6 Q-72 40 -26 42 Q-6 42 0 36 Q6 42 26 42 Q72 40 86 6 Q96 32 70 24 Q40 14 12 30 Q0 24 -12 30Z" : op.bigote === "cepillo" ? "M-30 26 Q0 16 30 26 L26 44 Q0 38 -26 44Z" : "M-38 32 Q-20 18 0 30 Q20 18 38 32 Q20 44 0 38 Q-20 44 -38 32Z";
     cabeza.appendChild(el("path", { d: est, fill: op.colorBigote ?? TINTA, stroke: TINTA, "stroke-width": 2.5, "stroke-linejoin": "round" }));
   }
   if (op.patillas) cabeza.appendChild(svgDe(`<path d="M-122 -30 Q-146 -8 -132 30 Q-120 8 -108 -4Z M122 -30 Q146 -8 132 30 Q120 8 108 -4Z" fill="${op.patillas}" stroke="${TINTA}" stroke-width="4" stroke-linejoin="round"/>`));
+  if (op.cabello && !op.sombrero) cabeza.appendChild(svgDe(`<path d="M-122 -20 Q-140 -132 -40 -150 Q-30 -178 10 -160 Q40 -182 70 -150 Q144 -130 122 -20 Q112 -76 60 -92 Q0 -66 -60 -92 Q-112 -76 -122 -20Z" fill="${op.cabello}" stroke="${TINTA}" stroke-width="5" stroke-linejoin="round"/>`));
   if (op.cabello) cabeza.appendChild(svgDe(`<path d="M-124 -52 L-146 -78 L-122 -84 L-136 -112 L-106 -104 L-96 -128Z M124 -52 L146 -78 L122 -84 L136 -112 L106 -104 L96 -128Z" fill="${op.cabello}" stroke="${TINTA}" stroke-width="4" stroke-linejoin="round"/>`));
   if (op.pecas) cabeza.appendChild(svgDe(`<g fill="#c98a6a" opacity=".7"><circle cx="-60" cy="22" r="3.5"/><circle cx="-46" cy="30" r="3.5"/><circle cx="-72" cy="34" r="3.5"/><circle cx="60" cy="22" r="3.5"/><circle cx="46" cy="30" r="3.5"/><circle cx="72" cy="34" r="3.5"/></g>`));
   if (op.gafas) cabeza.appendChild(svgDe(`<circle cx="-42" cy="-8" r="26" fill="none" stroke="${TINTA}" stroke-width="5"/><circle cx="42" cy="-8" r="26" fill="none" stroke="${TINTA}" stroke-width="5"/><path d="M-16 -8 L16 -8" stroke="${TINTA}" stroke-width="5"/>`));

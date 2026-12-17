@@ -101,4 +101,4 @@ salta. `empuje` (0,03 por defecto) es el acercamiento lento dentro del plano.
   Con zoom 1 el centro es `y: 960`: otro valor deja una banda negra abajo. Un plano de cara (zoom 1.5-1.7) como mucho cada 3-4 planos.
 - **Más (17/12 tarde):** decorados `banco` (cámara acorazada, lingotes, billetes), `nave` (cabina con la Tierra y paneles) y `consulta` (hospital: camilla, monitor, cartel de la vista);
   trajes `astronauta` y `banquero`; sombrero `casco-astronauta` (visor transparente). Un decorado por pilar: peligro → `consulta`, dinero → `banco`, espacio → `nave`/`portaaviones`.
-  Las caras tienen ojos más grandes y cejas más gruesas. Cabeza en forma de huevo con orejas; `cabello: "#color"` pone mechones a los lados.
+  Las caras tienen ojos más grandes y cejas más gruesas. Cabeza redonda (círculo) con orejas, un 16 % más pequeña; `cabello: "#color"` pone un peinado con flequillo si no hay sombrero.
