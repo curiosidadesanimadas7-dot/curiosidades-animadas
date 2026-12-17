@@ -60,3 +60,7 @@ Canal de YouTube **Curiosidades Animadas**, todo automático en GitHub Actions (
 - Los dos se llaman desde `generar.sh` antes del «Hecho». **Sin probar aún en una ejecución real de GitHub** (comprobar el 17/12 que `video.mp4` sigue pasando a YouTube).
 - Brief: sección «Sonido, ritmo visual y zonas seguras» (golpe en el fotograma 0, una idea a la vez, zonas 220/380/140 px, rebote suave, zooms <= 10 %).
 - Descartado: entrevistas de la skill, recorte del sujeto, cortes de silencios. Música de fondo: pendiente (SynthFlow necesita Chrome; probar en local antes).
+
+## 17/12 — Vídeo largo adelantado a la noche 17→18
+- A petición de Rubén, el **2.º vídeo del 18/12** (run de las 05:15) sale LARGO. Se activa con `automatizacion/largo-fechas.txt` (fechas AAAA-MM-DD en hora de Madrid; el 1.º hueco no se ve afectado). Los sábados siguen saliendo largos.
+- Revisar a las ~06:30 del 18/12: duración 53-71 s, `revision.txt`, 3D, que se haya programado. Si falla, no hay vídeo 2 ese día.

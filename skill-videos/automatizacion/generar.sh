@@ -89,7 +89,8 @@ cp -r "$SKILL/plantilla/." "$PROYECTO/"
 # comparar con datos (los 2D se estancaban en ~1.000 visitas). 10/12 = 3d, 11/12 = 2d… Para forzar: ESTILO_VIDEO=2d|3d.
 # Vídeo LARGO de prueba (desde el 16/12): los sábados, el 2.º vídeo del día dura 55-65 s, en 3D, con historia y giro (forma B).
 # Sirve para comparar con los cortos. Para forzarlo o quitarlo: LARGO=1|0.
-LARGO="${LARGO:-$([ "${SLOT:-0}" = 2 ] && [ "$(TZ=Europe/Madrid date +%u)" = 6 ] && echo 1 || echo 0)}"
+# Además de los sábados, las fechas escritas en largo-fechas.txt (una por línea, AAAA-MM-DD, hora de Madrid) también llevan vídeo largo en el 2.º hueco.
+LARGO="${LARGO:-$( { [ "${SLOT:-0}" = 2 ] && { [ "$(TZ=Europe/Madrid date +%u)" = 6 ] || grep -qx "$FECHA" "$AQUI/largo-fechas.txt" 2>/dev/null; }; } && echo 1 || echo 0)}"
 [ "$LARGO" = 1 ] && ESTILO_VIDEO=3d
 echo "$LARGO" > "$PROYECTO/largo.txt"
 ESTILO_VIDEO="${ESTILO_VIDEO:-$([ $(( ( $(date -u -d "$FECHA" +%s) / 86400 + ${SLOT:-0} ) % 2 )) -eq 1 ] && echo 3d || echo 2d)}"
