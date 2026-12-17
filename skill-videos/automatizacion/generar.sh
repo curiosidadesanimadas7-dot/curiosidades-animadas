@@ -224,6 +224,7 @@ else
 fi
 
 # Audio a -14 LUFS (desde el 16/12). Si falla, se queda el vídeo tal cual. Y una revisión final que solo informa (revision.txt).
+bash "$AQUI/musica.sh" "$PROYECTO" || true
 bash "$AQUI/masterizar.sh" "$PROYECTO" || true
 bash "$AQUI/revision.sh" "$PROYECTO" || true
 

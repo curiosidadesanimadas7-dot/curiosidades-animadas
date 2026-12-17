@@ -291,7 +291,7 @@ function estadoCamara(keys, t) {
   }
   // deriva lenta dentro de cada plano (empuje suave), para que nunca esté quieto
   let ult = keys[0]; for (const k of keys) { if (t >= k.t) ult = k; }
-  const emp = ult.empuje ?? 0.03;
+  const emp = ult.empuje ?? 0.10;   // 17/12: acercamiento lento y visible (10 % en 6 s)
   cur.zoom *= 1 + emp * Math.min(t - ult.t, 6) / 6;
   return cur;
 }

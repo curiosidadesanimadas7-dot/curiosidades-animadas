@@ -256,6 +256,7 @@ YouTube Studio cuál funciona mejor.
 - **Planos más abiertos (pedido de Rubén, 17/12): la cámara estaba demasiado cerca y se veía poco.** Al menos **la mitad de los planos son generales**
   (el personaje de cuerpo entero y el decorado visible); los primeros planos de cara, como mucho 1 de cada 3 o 4. En 2D: zoom entre 1 y 1,3 y nunca más de 1,7;
   en 3D: la cámara lo bastante lejos para que se vean el personaje entero y lo que hace. Nunca un personaje cortado por el borde sin que sea a propósito.
+  **Segunda aclaración (17/12): la cámara no se acerca de golpe; empieza abierta y se acerca poco a poco dentro del plano, dejando ver el entorno y los personajes enteros. En 2D, zoom máximo 1,6.**
 - Al acabar, el sistema **masteriza el audio a -14 LUFS** (`masterizar.sh`) y escribe `revision.txt` con ✓/✗ (`revision.sh`). No hace falta que tú lo hagas.
 
 ## El tono

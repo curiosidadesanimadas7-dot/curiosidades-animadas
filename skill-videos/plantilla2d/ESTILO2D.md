@@ -11,23 +11,24 @@ devuelve `mundo`; `index.html` llama a `mundo.render(t)` en cada fotograma. Todo
 ## Cómo se cuenta (lo que hace que se vea como la referencia)
 
 - **Un corte cada 1–2 segundos.** Cambia de plano con cada frase o cada idea: una cámara nueva con `corte: true`, otro
-  decorado, un atrezo (mapa, calendario, periódico) o un primer plano de una cara. Un vídeo de ~32 s lleva de 16 a 28 planos.
-- **Alterna distancias:** plano general con 2–3 personajes de cuerpo entero (`zoom: 1`), plano medio (`zoom: 1.5`) y
-  **primer plano de la cara** (`zoom: 2.4`, apuntando a la cabeza). Nunca dos planos seguidos iguales.
+  decorado, un atrezo (mapa, calendario, periódico) o un plano medio. Un vídeo de ~32 s lleva de 16 a 28 planos.
+- **Cámara abierta y que se acerca poco a poco (pedido de Rubén, 17/12):** casi todos los planos son **generales o medios** (`zoom` 1 a 1.3) con los personajes **de cuerpo entero** y el decorado a la vista.
+  Cada plano se acerca despacio solo (`empuje` por defecto 0.10 = un 10 % en 6 s; sube a 0.15 para dramatizar). **Prohibido el zoom por encima de 1.6**, salvo la «zambullida» dentro de un objeto.
+  Un plano un poco más cerrado (zoom ≤ 1.5, que aún se vea el torso) como mucho 1 de cada 4. Nunca dos planos seguidos iguales: cambia el encuadre o los personajes.
 - **Cambia de lugar con lo que se cuenta** (mínimo 3 lugares distintos por vídeo). Un decorado por lugar.
 - **Un protagonista con aspecto propio y fijo** (mismo traje, sombrero y bigote en todo el vídeo) y secundarios con uniforme
   o traje según la época y el oficio.
 - **Atrezo con texto** para lo importante: fechas con `calendario`, noticias con `periodico`, informes con `documento`,
   rótulos con `cartel`, lugares y movimientos con `await mundo.mapa(...)`, redes de personas con `corcho`.
 - **Las caras cuentan la emoción:** cambia `caras` en cada plano (mira la lista de caras más abajo) y `poses` de brazos; el que
-  habla lleva `habla`. Los primeros planos de caras son lo que más engancha: úsalos a menudo.
+  habla lleva `habla`. Que se vea la cara entera y el cuerpo: nada de caras que llenan la pantalla.
 
 ## Los 1080×1920 de pantalla
 
 El decorado mide **1500 px de ancho** (de x = −210 a 1290) por 1920 de alto. Con la cámara en `x: 540, y: 960, zoom: 1` se ve
 la pantalla entera. Los pies de un personaje van a **y ≈ 1450–1650** (donde empieza el suelo: despacho 1330, calle 1270,
 playa 1250, palacio 1250, embajada 1210, campo desde 720). Un personaje de `escala: 0.9` mide ≈ 450 px; su cabeza queda
-en y ≈ pies − 340·escala. **Para un primer plano**: `x` = su x, `y` = y de la cabeza, `zoom: 2.4`.
+en y ≈ pies − 340·escala. **Para un plano más cercano**: `x` = su x, `y` = y del pecho (pies − 250·escala), `zoom` 1.4 como máximo.
 
 ## Decorados (`mundo.decorado(nombre, { desde, hasta, ...opciones })`)
 
@@ -102,3 +103,4 @@ salta. `empuje` (0,03 por defecto) es el acercamiento lento dentro del plano.
 - **Más (17/12 tarde):** decorados `banco` (cámara acorazada, lingotes, billetes), `nave` (cabina con la Tierra y paneles) y `consulta` (hospital: camilla, monitor, cartel de la vista);
   trajes `astronauta` y `banquero`; sombrero `casco-astronauta` (visor transparente). Un decorado por pilar: peligro → `consulta`, dinero → `banco`, espacio → `nave`/`portaaviones`.
   Las caras tienen ojos más grandes y cejas más gruesas. Cabeza redonda (círculo) con orejas, un 16 % más pequeña; `cabello: "#color"` pone un peinado con flequillo si no hay sombrero.
+- **Subtítulos:** la franja de subtítulos está en y ≈ 1318–1394. En planos generales pon los pies a **y ≈ 1780** (escala 1) para que las cabezas queden **debajo** de los subtítulos y no los tapen.
