@@ -1,0 +1,1 @@
+- 17/12 (tarde): +decorados `banco`, `nave`, `consulta`; +trajes `astronauta`, `banquero`; +`casco-astronauta`; ojos y cejas más grandes. Probado solo con `snapshot` (`prueba-decorados-2d-v4.jpg`). Falta: más detalle en el suelo/primer plano y probar un vídeo real completo en 2D.
