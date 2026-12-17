@@ -299,6 +299,15 @@ día roza cualquiera de estos puntos, **cámbialo por otro** en vez de intentar 
   personajes y la apuesta pueden ser inventados, y se dice en la descripción; los datos, nunca.) Un vídeo de curiosidades que
   miente se queda sin canal.
 
+## Historias reales que enganchan (pedido de Rubén, 17/12)
+
+Los últimos 8 vídeos fueron casi todos explicaciones (forma C) y rinden ~1.100. Rubén quiere **historias reales y entretenidas**, con todos los trucos del estudio de 750 Shorts:
+- **Una historia real con nombre propio** (persona, lugar, fecha, cifra exacta) cada 2 de 3 vídeos. Pero con «te toca a ti»: la historia acaba tocando algo que el espectador de 14-25 años hace o le puede pasar.
+- **Gancho = acción o situación rara**, en la primera frase, sin saludo ni contexto: «Un hombre cambió un clip rojo por una casa.» Nunca «Hoy te cuento…» ni empezar por una definición.
+- **Un giro cada 10-15 s** y cada giro más gordo que el anterior; humor seco, rival o obstáculo, algo que se pierde si sale mal.
+- **La respuesta o el remate, en el último 10 %**; la última frase conecta con la primera (bucle).
+- Si no hay historia real a mano, busca el caso detrás del dato (quién lo descubrió, qué salió mal, a quién le pasó) en vez de explicarlo en abstracto.
+
 ## Títulos y portadas (desde el 16/12, Rubén)
 
 Referencias que le gustan: «Hizo su puente 15 CM más CORTO… a propósito» (9,8 M) y «Si quieres darle mantenimiento a tu PC, lo peor que
@@ -309,6 +318,7 @@ puedes hacer es pasarle la aspiradora» (347 K). Lo que tienen en común, y lo q
 - **De algo que el espectador conoce** (su PC, su móvil, un puente, su cuerpo) diciéndole que lo hace mal o que es al revés.
 - Puede ser largo si es bueno (hasta ~90 caracteres); lo que no vale es «afirmación: explicación», que cuenta el final.
   Mal: «Este gas mata sin que lo huelas: tu sangre lo prefiere al aire». Bien: «Tu casa tiene un gas que te mata SIN olor: 200 veces».
+- **Variedad (17/12): los títulos se repetían** («…: lo peor es que funciona», «lo peor es que tu espalda lo PAGA»). **Prohibido acabar con «lo peor es que…»** y prohibido el formato «afirmación: explicación». Una sola idea, sin dos puntos. Plantillas para alternar: «[Persona] hizo [cosa absurda]… y salió BIEN», «No hagas [acción cotidiana]: [número] [consecuencia]», «Le pagaron [cifra] por [cosa rara]», «[Cosa normal] dura [número] veces MÁS de lo que crees», «Por qué [algo que haces] te cuesta [cifra]», «Lo que le pasó a [persona] con [objeto] a las [hora]». Mira los últimos 8 títulos del historial y NO uses la misma estructura que ninguno.
 - **Portada:** el objeto o la cara en GRANDE y 2-4 palabras enormes encima (gancho blanco + clave amarilla con borde oscuro). Si el
   tema tiene un número, la clave lleva el número («15 CM», «3 SEGUNDOS»).
 

@@ -164,6 +164,15 @@ ADENDALARGO
   echo "## Lo que ya has contado en este canal (no lo repitas)"
   echo
   if [ -s "$HISTORIAL" ]; then cat "$HISTORIAL"; else echo "Todavía nada: este es el primero."; fi
+  # Forma de hoy (17/12): al menos 2 de cada 3 vídeos son una HISTORIA REAL (forma A o B); la C (explicación) como mucho 1 de cada 3.
+  ULTC=$(node -e 'try{const d=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const l=(Array.isArray(d)?d:d.videos||[]).slice(-2).map(x=>x.forma);console.log(l.join(","))}catch(e){console.log("")}' "$AQUI/canales/$CANAL-programados.json" 2>/dev/null)
+  echo
+  echo "## Forma obligatoria de hoy"
+  echo
+  case "$ULTC" in
+    *C*) echo "Entre los 2 últimos vídeos hubo una explicación (forma C). **Hoy toca forma A o B: una HISTORIA REAL** (persona con nombre, lugar y fecha, o un caso concreto) con giro. La C no vale hoy." ;;
+    *)   echo "Elige A o B (historia real con persona, lugar y fecha) salvo que el tema sea una noticia tocha que solo se cuente bien como C." ;;
+  esac
   if [ -n "$IDEA" ]; then
     echo
     echo "---"
