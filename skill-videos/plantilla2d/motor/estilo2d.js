@@ -231,7 +231,8 @@ export function personaje2d(mundo, op = {}) {
   const r = azar(op.semilla ?? 7 + mundo.personajes.length * 11);
   const parpadeos = []; { let t = r() * 1.2; while (t < 600) { parpadeos.push(t); t += 0.7 + r() * 2.2; } }
   const pj = {
-    raiz, pos: op.pos ?? [540, 1500], escala: op.escala ?? 1, flip: !!op.flip,
+    // 18/12: tamaño y posición FIJADOS por código (las cabezas no tapan los subtítulos, que van en y≈1170-1246): escala ≤ 0.85 y pies en y ≥ 1740
+    raiz, pos: (() => { const p = op.pos ?? [540, 1740]; return [p[0], Math.max(p[1], 1740)]; })(), escala: Math.min(op.escala ?? 0.85, 0.85), flip: !!op.flip,
     camino: null,                 // [[t, x, y], ...] (si no, se queda en pos)
     caras: [[0, "normal"]], poses: [[0, "abajo"]], saltos: [], visible: null,
     habla: [],                    // [[desde, hasta], ...] cuando habla: abre y cierra la boca y mueve la cabeza   // visible: [[desde, hasta], ...]

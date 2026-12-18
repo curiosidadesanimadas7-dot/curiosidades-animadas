@@ -91,9 +91,11 @@ cp -r "$SKILL/plantilla/." "$PROYECTO/"
 # Sirve para comparar con los cortos. Para forzarlo o quitarlo: LARGO=1|0.
 # Además de los sábados, las fechas escritas en largo-fechas.txt (una por línea, AAAA-MM-DD, hora de Madrid) también llevan vídeo largo en el 2.º hueco.
 LARGO="${LARGO:-$( { [ "${SLOT:-0}" = 2 ] && { [ "$(TZ=Europe/Madrid date +%u)" = 6 ] || grep -qx "$FECHA" "$AQUI/largo-fechas.txt" 2>/dev/null; }; } && echo 1 || echo 0)}"
-[ "$LARGO" = 1 ] && ESTILO_VIDEO=3d
+# 18/12: TODOS los vídeos en 2D (el 3D tiene los muñecos sin detalle) hasta que el 3D mejore. Para volver a alternar: ESTILO_VIDEO=alterna.
+[ "$LARGO" = 1 ] && [ "${ESTILO_VIDEO:-}" != alterna ] && ESTILO_VIDEO=2d
 echo "$LARGO" > "$PROYECTO/largo.txt"
-ESTILO_VIDEO="${ESTILO_VIDEO:-$([ $(( ( $(date -u -d "$FECHA" +%s) / 86400 + ${SLOT:-0} ) % 2 )) -eq 1 ] && echo 3d || echo 2d)}"
+if [ "${ESTILO_VIDEO:-2d}" = alterna ]; then ESTILO_VIDEO=$([ $(( ( $(date -u -d "$FECHA" +%s) / 86400 + ${SLOT:-0} ) % 2 )) -eq 1 ] && echo 3d || echo 2d); fi
+ESTILO_VIDEO="${ESTILO_VIDEO:-2d}"
 echo "$ESTILO_VIDEO" > "$PROYECTO/estilo.txt"   # lo recoge subir.mjs para la reseña
 if [ "$ESTILO_VIDEO" = "2d" ]; then
   cp -r "$SKILL/plantilla2d/." "$PROYECTO/"
@@ -137,7 +139,7 @@ Es la prueba semanal de vídeo largo. **Ignora lo de «30-35 s», «85-100 palab
 - **Guion de 150 a 175 palabras**, **voz de 55 a 65 s** (voz.sh avisará de «entre 29 y 36»: ignóralo, vale entre 55 y 65) y **vídeo de 56 a 68 s**.
 - **Forma B de 5 actos** del brief, con un **protagonista con nombre, algo en juego, un rival o una burla y un giro** que lo resuelve la ciencia
   o un dato real. Los datos, reales y comprobados; los personajes y la apuesta pueden ser inventados y se dice en la descripción.
-- **De 28 a 36 planos** (un corte cada ~2 s), en **3D con tinta y personajes de monigote**, con objetos propios en cada plano
+- **De 28 a 36 planos** (un corte cada ~2 s), en **el estilo de hoy (el del otro documento: 2D plano o 3D)**, con objetos propios en cada plano
   (cartel, termómetro, periódico, calendario, bocadillos de texto, flechas con la cifra, un número grande en pantalla).
 - **El primer plano ya engancha** con la contradicción (como «Hizo su puente 15 CM más corto… a propósito») y el final cierra el bucle.
 - Cuida el tiempo: **no te compliques con deformaciones físicas** (puentes que se arquean, etc.); cuéntalo con planos y cortes.
