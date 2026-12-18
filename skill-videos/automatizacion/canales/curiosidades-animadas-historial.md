@@ -31,3 +31,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-17 — precios acabados en 9: el nueve final sube la demanda (Anderson y Simester 2003; sesgo del primer dígito; dinero) — Te quitan 1 céntimo y gastas MÁS: lo peor es que funciona
 - 2026-12-17 — los astronautas crecen ~3 % en la ISS: la columna se estira, los músculos de la espalda se apagan (−19 %) y el riesgo de hernia se multiplica por 4 (espacio) — Duermes y creces 5 cm: lo peor es que tu espalda lo PAGA
 - 2026-12-18 — John Young coló un bocadillo de carne en conserva en la Gemini 3 (23/03/1965); migas, bronca del Congreso y la NASA prohíbe bocadillos (espacio, forma B) — 3 órbitas con un bocadillo de contrabando y el Congreso se ENFADÓ
+- 2026-12-18 — Barry Marshall se bebe un cultivo de Helicobacter pylori en 1984 (Perth) para probar que las úlceras no son por estrés; Nobel 2005; casi la mitad del mundo la tiene (peligro, forma B, vídeo largo) — Un médico se bebió 1 vaso de BACTERIAS sin avisar a su mujer
