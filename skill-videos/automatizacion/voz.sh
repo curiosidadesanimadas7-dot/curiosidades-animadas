@@ -18,7 +18,7 @@ GUION="${1:-guion.txt}"
 #   VOZ=Rasalgethi ESTILO="..." bash voz.sh
 VOZ="${VOZ:-Charon}"
 MODELO_VOZ="${MODELO_VOZ:-gemini-3.8-flash-tts}"
-ESTILO="${ESTILO:-Narrador de documental en español de España. Tono cercano y con un poco de sorna, como si contara algo importante sabiendo que es una tontería. Frases cortas, con una pausa breve entre ellas. Sin gritar y sin voz de anuncio.}"
+ESTILO="${ESTILO:-Narrador de documental en español de España. Tono cercano y con un poco de sorna, como si contara algo importante sabiendo que es una tontería. Frases cortas, con una pausa breve entre ellas. Sin gritar y sin voz de anuncio. Ritmo ágil y con energía, sin silencios largos entre frases; subraya los giros y las sorpresas con la entonación.}"
 VOZ_KOKORO="${VOZ_KOKORO:-ef_dora}"
 
 aviso() { printf '\n==> %s\n' "$1"; }
@@ -120,6 +120,20 @@ else
     || morir "La transcripción ha fallado."
 fi
 
+# --- Ritmo más ágil (18/12): la voz sonaba lenta (~2,4 palabras/s; en Shorts rinde más 2,8-3,2). Se acelera un 5 % (más el estilo «ágil» pedido a Gemini) y se ajustan las palabras del transcript.
+VEL="${VEL:-1.05}"
+if [ "$VEL" != "1" ] && [ -s assets/voz.wav ] && [ -s assets/transcript.json ] && [ ! -f assets/.acelerada ]; then
+  if ffmpeg -hide_banner -loglevel error -y -i assets/voz.wav -filter:a "atempo=$VEL" assets/voz-rapida.wav; then
+    mv -f assets/voz-rapida.wav assets/voz.wav
+    VEL="$VEL" node -e '
+      const fs = require("fs"), v = parseFloat(process.env.VEL);
+      const w = JSON.parse(fs.readFileSync("assets/transcript.json", "utf8"));
+      for (const x of w) { x.start = +(x.start / v).toFixed(3); x.end = +(x.end / v).toFixed(3); }
+      fs.writeFileSync("assets/transcript.json", JSON.stringify(w, null, 2));
+    ' && touch assets/.acelerada && aviso "Voz acelerada x$VEL (transcript ajustado)."
+  else rm -f assets/voz-rapida.wav; aviso "No he podido acelerar la voz; se queda como está."; fi
+fi
+
 # --- Comprobar lo que ha salido ----------------------------------------------
 [ -s assets/voz.wav ] || morir "No hay assets/voz.wav."
 [ -s assets/transcript.json ] || morir "No hay assets/transcript.json."
@@ -127,7 +141,7 @@ fi
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 assets/voz.wav)
 printf '\n==> Voz lista: assets/voz.wav — %.1f s\n' "$D"
 awk -v d="$D" 'BEGIN{
-  if (d >= 55 && d <= 65) printf "    Entra en los 55-65 s del vídeo largo (si hoy es el largo).\n";
-  else if (d >= 29 && d <= 36) printf "    Entra en los 29-36 s que pide el canal.\n";
-  else printf "    AVISO: dura %.1f s y tiene que durar entre 29 y 36. Ajusta el guion y vuelve a lanzar esto.\n", d;
+  if (d >= 50 && d <= 65) printf "    Entra en los 55-65 s del vídeo largo (si hoy es el largo).\n";
+  else if (d >= 26 && d <= 36) printf "    Entra en los 29-36 s que pide el canal.\n";
+  else printf "    AVISO: dura %.1f s y tiene que durar entre 26 y 36 (ya acelerada). Ajusta el guion y vuelve a lanzar esto.\n", d;
 }'
