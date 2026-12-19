@@ -90,7 +90,8 @@ cp -r "$SKILL/plantilla/." "$PROYECTO/"
 # Vídeo LARGO de prueba (desde el 16/12): los sábados, el 2.º vídeo del día dura 55-65 s, en 3D, con historia y giro (forma B).
 # Sirve para comparar con los cortos. Para forzarlo o quitarlo: LARGO=1|0.
 # Además de los sábados, las fechas escritas en largo-fechas.txt (una por línea, AAAA-MM-DD, hora de Madrid) también llevan vídeo largo en el 2.º hueco.
-LARGO="${LARGO:-$( { [ "${SLOT:-0}" = 2 ] && { [ "$(TZ=Europe/Madrid date +%u)" = 6 ] || grep -qx "$FECHA" "$AQUI/largo-fechas.txt" 2>/dev/null; }; } && echo 1 || echo 0)}"
+# 19/12: el vídeo largo queda DESACTIVADO (Rubén; perjudicaba la retención). Para uno suelto: LARGO=1.
+LARGO="${LARGO:-0}"
 # 18/12: TODOS los vídeos en 2D (el 3D tiene los muñecos sin detalle) hasta que el 3D mejore. Para volver a alternar: ESTILO_VIDEO=alterna.
 [ "$LARGO" = 1 ] && [ "${ESTILO_VIDEO:-}" != alterna ] && ESTILO_VIDEO=2d
 echo "$LARGO" > "$PROYECTO/largo.txt"
