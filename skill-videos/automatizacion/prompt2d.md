@@ -40,7 +40,7 @@ hacen que suene a documental y no a robot, se comen segundos.
 Así que para este canal el guion es de **85 a 100 palabras** (vídeos de ~32 s desde el 15/12: la gente se quedaba unos 21 s de 48). Con 110 se queda corto y con 155
 pasa de 50; las dos cosas obligan a rehacer la voz, que a las 4:30 de la mañana es tiempo tirado.
 
-Si aun así el script avisa de que la voz no dura entre 29 y 36 segundos, ajusta el guion y vuelve a
+Si aun así el script avisa de que la voz no dura entre 24 y 30 segundos, ajusta el guion y vuelve a
 lanzarlo, igual que dice el paso 2 de la skill.
 
 Dos cosas del guion, por cómo funciona esta voz:
@@ -65,7 +65,7 @@ sigue roto, para y di claramente en el último mensaje qué ha fallado.
 - **El estilo no se toca.** `motor/estilo2d.js` se queda como está. Solo cambias `escena.js` y las
   zonas marcadas de `index.html`.
 - **Nada de `Math.random()` ni de la hora del reloj** en el código del vídeo.
-- **1080×1920 a 60 fps**, y la voz entre 29 y 36 segundos (~32 s).
+- **1080×1920 a 60 fps**, y la voz entre 24 y 30 segundos (~27 s; manda el apartado RETENCIÓN).
 - **Ninguna coma en pantalla.** Los subtítulos se escriben SIEMPRE con `node subtitulos.mjs`, nunca
   a mano: ya quita las comas solo. Y las palabras clave (`.clave`) tampoco llevan comas.
 - Los avisos de `npx hyperframes check` que la skill llama normales (`outside_safe_zone` y
@@ -98,6 +98,16 @@ Lo detalla la skill en los pasos 3 y 4; lo importante, resumido:
   en todo lo microscópico o abstracto. Las etiquetas, enteras dentro de la pantalla.
 - **Revisa dos snapshots por plano (al empezar y justo antes del corte)** buscando cosas cortadas,
   tapadas, que se atraviesan o que flotan. Arréglalo antes del render.
+
+## ⚠️ RETENCIÓN: LOS PRIMEROS 3 SEGUNDOS (19/12; MANDA sobre cualquier otra regla que diga lo contrario)
+La gente desliza al principio. Los vídeos del 19/12 fallaban así: una chica SONRIENDO en una silla entre nubes mientras se contaba un accidente de avión; un hombre pequeño mirando basura, sin texto, 3 s el mismo plano; la primera frase sin nada en juego.
+- **Fotograma 0 = el peor momento de la historia, ya pasando** (cayendo, el dinero a la basura, el vaso en la boca), ENORME y centrado, con **la cara acorde** (miedo, asco, horror; NUNCA sonriente en una tragedia) y movimiento desde el primer fotograma (la cosa cae, tiembla, explota).
+- **Texto gigante en el segundo 0,00** (`.clave` con `data-start="0"`): 2-5 palabras con lo que está en juego y la cifra («TIRÓ 600 MILLONES», «CAE 3.000 METROS»).
+- **La primera frase dice lo que está en juego, con la cifra, en 8 palabras o menos** («Este hombre tiró 600 millones a la basura.»). No empieces por «Un hombre mira…», «Una chica de…» ni por nombres, fechas o lugares. El final (cómo acaba) sigue guardado.
+- **Del 0 al 5 s, un plano nuevo cada 1-1,5 s** (otro encuadre, golpe de zoom, objeto que entra).
+- **Sin biografía ni trámites:** prohibido dedicar frases a presentar a la persona («se llama…, es informático en…»), permisos, ayuntamientos, sentencias o listas de fechas. Como mucho UNA fecha y un nombre, pasado el segundo 8. Cada frase es un peligro, una pérdida o una sorpresa.
+- **Sin planos de relleno:** nada de calendarios, mapas, pizarras o laboratorios quietos como plano propio; si hace falta el dato, ponlo encima de la acción.
+- **Corto: 25-30 s** (guion de unas 70-80 palabras). Mejor corto e intenso que completo.
 
 ## El principio y el final (lo que más cuenta en YouTube)
 

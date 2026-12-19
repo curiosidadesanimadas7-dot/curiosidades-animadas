@@ -299,6 +299,16 @@ día roza cualquiera de estos puntos, **cámbialo por otro** en vez de intentar 
   personajes y la apuesta pueden ser inventados, y se dice en la descripción; los datos, nunca.) Un vídeo de curiosidades que
   miente se queda sin canal.
 
+## ⚠️ RETENCIÓN: LOS PRIMEROS 3 SEGUNDOS (19/12; MANDA sobre cualquier otra regla que diga lo contrario)
+La gente desliza al principio. Los vídeos del 19/12 fallaban así: una chica SONRIENDO en una silla entre nubes mientras se contaba un accidente de avión; un hombre pequeño mirando basura, sin texto, 3 s el mismo plano; la primera frase sin nada en juego.
+- **Fotograma 0 = el peor momento de la historia, ya pasando** (cayendo, el dinero a la basura, el vaso en la boca), ENORME y centrado, con **la cara acorde** (miedo, asco, horror; NUNCA sonriente en una tragedia) y movimiento desde el primer fotograma (la cosa cae, tiembla, explota).
+- **Texto gigante en el segundo 0,00** (`.clave` con `data-start="0"`): 2-5 palabras con lo que está en juego y la cifra («TIRÓ 600 MILLONES», «CAE 3.000 METROS»).
+- **La primera frase dice lo que está en juego, con la cifra, en 8 palabras o menos** («Este hombre tiró 600 millones a la basura.»). No empieces por «Un hombre mira…», «Una chica de…» ni por nombres, fechas o lugares. El final (cómo acaba) sigue guardado.
+- **Del 0 al 5 s, un plano nuevo cada 1-1,5 s** (otro encuadre, golpe de zoom, objeto que entra).
+- **Sin biografía ni trámites:** prohibido dedicar frases a presentar a la persona («se llama…, es informático en…»), permisos, ayuntamientos, sentencias o listas de fechas. Como mucho UNA fecha y un nombre, pasado el segundo 8. Cada frase es un peligro, una pérdida o una sorpresa.
+- **Sin planos de relleno:** nada de calendarios, mapas, pizarras o laboratorios quietos como plano propio; si hace falta el dato, ponlo encima de la acción.
+- **Corto: 25-30 s** (guion de unas 70-80 palabras). Mejor corto e intenso que completo.
+
 ## Historias reales que enganchan (pedido de Rubén, 17/12)
 
 Los últimos 8 vídeos fueron casi todos explicaciones (forma C) y rinden ~1.100. Rubén quiere **historias reales y entretenidas**, con todos los trucos del estudio de 750 Shorts:

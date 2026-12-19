@@ -18,7 +18,7 @@ GUION="${1:-guion.txt}"
 #   VOZ=Rasalgethi ESTILO="..." bash voz.sh
 VOZ="${VOZ:-Charon}"
 MODELO_VOZ="${MODELO_VOZ:-gemini-3.8-flash-tts}"
-ESTILO="${ESTILO:-Narrador de documental en español de España. Tono cercano y con un poco de sorna, como si contara algo importante sabiendo que es una tontería. Frases cortas, con una pausa breve entre ellas. Sin gritar y sin voz de anuncio. Ritmo ágil y con energía, sin silencios largos entre frases; subraya los giros y las sorpresas con la entonación.}"
+ESTILO="${ESTILO:-Cuenta en español de España un cotilleo increíble a un amigo: urgente, con mucha energía y asombro, rápido, sin pausas entre frases. Baja la voz y alarga un instante solo antes de la sorpresa. Nada de tono de documental ni de cuentacuentos.}"
 VOZ_KOKORO="${VOZ_KOKORO:-ef_dora}"
 
 aviso() { printf '\n==> %s\n' "$1"; }
@@ -120,8 +120,8 @@ else
     || morir "La transcripción ha fallado."
 fi
 
-# --- Ritmo más ágil (18/12): la voz sonaba lenta (~2,4 palabras/s; en Shorts rinde más 2,8-3,2). Se acelera un 5 % (más el estilo «ágil» pedido a Gemini) y se ajustan las palabras del transcript.
-VEL="${VEL:-1.05}"
+# --- Ritmo más ágil (18/12): la voz sonaba lenta (~2,4 palabras/s; en Shorts rinde más 2,8-3,2). Se acelera un 10 % (más el estilo «ágil» pedido a Gemini) y se ajustan las palabras del transcript.
+VEL="${VEL:-1.10}"
 if [ "$VEL" != "1" ] && [ -s assets/voz.wav ] && [ -s assets/transcript.json ] && [ ! -f assets/.acelerada ]; then
   if ffmpeg -hide_banner -loglevel error -y -i assets/voz.wav -filter:a "atempo=$VEL" assets/voz-rapida.wav; then
     mv -f assets/voz-rapida.wav assets/voz.wav
@@ -142,6 +142,6 @@ D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 assets/voz.wav)
 printf '\n==> Voz lista: assets/voz.wav — %.1f s\n' "$D"
 awk -v d="$D" 'BEGIN{
   if (d >= 50 && d <= 65) printf "    Entra en los 55-65 s del vídeo largo (si hoy es el largo).\n";
-  else if (d >= 26 && d <= 36) printf "    Entra en los 29-36 s que pide el canal.\n";
-  else printf "    AVISO: dura %.1f s y tiene que durar entre 26 y 36 (ya acelerada). Ajusta el guion y vuelve a lanzar esto.\n", d;
+  else if (d >= 22 && d <= 33) printf "    Entra en los 24-30 s que pide el canal.\n";
+  else printf "    AVISO: dura %.1f s y tiene que durar entre 24 y 30 (ya acelerada). Ajusta el guion y vuelve a lanzar esto.\n", d;
 }'
