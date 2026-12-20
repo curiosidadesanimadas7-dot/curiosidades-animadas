@@ -222,6 +222,29 @@ SALIO=${PIPESTATUS[0]}
 set -e
 [ "$SALIO" -eq 0 ] || morir "Claude ha terminado mal (código $SALIO). Mira $PROYECTO/claude.log."
 
+# --- 3b. Segunda pasada (20/12): Gemini mira el vídeo y, si ve fallos graves, Claude los arregla y vuelve a renderizar.
+# Gasta algo más de la cuota de Claude. Para apagarlo: ARREGLO=0. Si algo falla, se queda el primer vídeo.
+if [ "${ARREGLO:-1}" = 1 ] && [ -f video.mp4 ]; then
+  set +e; python3 "$AQUI/revisor.py" . ; REV=$?; set -e
+  if [ "$REV" = 10 ]; then
+    aviso "Segunda pasada: arreglando lo que ha visto el revisor."
+    cp -f video.mp4 video-primera.mp4; cp -f index.html index-primera.html; cp -f escena.js escena-primera.js 2>/dev/null || true
+    set +e
+    "$CLAUDE" -p "En esta carpeta hay un vídeo ya montado (escena.js, index.html, video.mp4). Un revisor ha visto estos fallos:
+$(cat critica.md)
+Comprueba cada uno con fotogramas (ffmpeg o hyperframes snapshot); arregla SOLO los que sean ciertos, tocando escena.js o index.html, y vuelve a renderizar video.mp4 igual que la primera vez. NO cambies el guion, la voz, el transcript, los subtítulos ni resumen.json. Si ninguno es cierto, no toques nada." \
+      --model "$MODELO" --max-turns 40 --permission-mode "$MODO_PERMISOS" \
+      --add-dir "$SKILL_INSTALADA" "$AQUI" --allowedTools "${PERMISOS[@]}" --verbose 2>&1 | tee claude-arreglo.log
+    OK=${PIPESTATUS[0]}; set -e
+    D1=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video-primera.mp4)
+    D2=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4 2>/dev/null || echo 0)
+    if [ "$OK" -ne 0 ] || ! awk -v a="$D1" -v b="${D2:-0}" 'BEGIN{ exit !(b > a-1 && b < a+1) }'; then
+      cp -f video-primera.mp4 video.mp4; cp -f index-primera.html index.html; cp -f escena-primera.js escena.js 2>/dev/null || true
+      aviso "El arreglo no ha salido bien; se queda el primer vídeo."
+    fi
+  fi
+fi
+
 # Créditos de las fotos reales en la descripción (obligatorio con CC BY).
 node "$AQUI/fotos.mjs" --creditos || true
 
