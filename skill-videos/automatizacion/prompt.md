@@ -108,7 +108,7 @@ La gente desliza al principio. Los vídeos del 19/12 fallaban así: una chica SO
 - **Texto gigante en el segundo 0,00** (`.clave` con `data-start="0"`): 2-5 palabras con lo que está en juego y la cifra («TIRÓ 600 MILLONES», «CAE 3.000 METROS»).
 - **La primera frase dice lo que está en juego, con la cifra, en 8 palabras o menos** («Este hombre tiró 600 millones a la basura.»). No empieces por «Un hombre mira…», «Una chica de…» ni por nombres, fechas o lugares. El final (cómo acaba) sigue guardado.
 - **Del 0 al 5 s, un plano nuevo cada 1-1,5 s** (otro encuadre, golpe de zoom, objeto que entra).
-- **Sin biografía ni trámites:** prohibido dedicar frases a presentar a la persona («se llama…, es informático en…»), permisos, ayuntamientos, sentencias o listas de fechas. Como mucho UNA fecha y un nombre, pasado el segundo 8. Cada frase es un peligro, una pérdida o una sorpresa.
+- **Sin biografía ni trámites:** prohibido dedicar frases a presentar a la persona («se llama…, es informático en…»), permisos, ayuntamientos, sentencias o listas de fechas. Como mucho UNA fecha; el nombre del protagonista se dice una vez, pasado el gancho. Cada frase es un peligro, una pérdida o una sorpresa.
 - **Sin planos de relleno:** nada de calendarios, mapas, pizarras o laboratorios quietos como plano propio; si hace falta el dato, ponlo encima de la acción.
 - **Corto: 25-30 s** (guion de unas 70-80 palabras). Mejor corto e intenso que completo.
 
@@ -119,12 +119,16 @@ Escribe y dibuja para alguien de 12 años que no sabe nada del tema. **Manda sob
 - **Nombra las piezas igual siempre** y que se vean: rótulo corto sobre cada pieza la primera vez, y una flecha que enseñe hacia dónde va el agua, el dinero o lo que sea. Lo que dice la voz es lo que se ve en ese momento, ni antes ni después.
 - **Prueba antes de renderizar:** lee el guion como si no supieras nada del tema. Si en alguna frase puedes preguntar «¿y eso por qué?» o «¿el qué?», falta un paso o sobra una palabra. Escribe en `plan.md` esa comprobación frase por frase.
 
+## El final se ENTIENDE y el protagonista tiene nombre (20/12, Rubén; MANDA sobre cualquier regla de bucle)
+- **La última frase es completa y responde lo que prometió el principio.** PROHIBIDO dejarla a medias para enlazar con la primera («Yahoo no quería su app, quería…»): el que mira no se entera y siente que le han cortado. Si el final puede enlazar con el principio siendo una frase entera y clara, bien; si no, no hay bucle.
+- **Di el nombre de la persona protagonista** una vez, con naturalidad, después del gancho («Se llama Nick y tiene 17 años»). Es parte de que la historia sea real; lo que sobra es la biografía, no el nombre.
+
 ## El principio y el final (lo que más cuenta en YouTube)
 
 - **Fotograma 0:** ya se mueve y ya engancha. **La primera frase es una acción o situación rara que no se entiende (NO un dato, ni un saludo, ni la conclusión)** y deja una pregunta
   abierta. **La respuesta va en el último 10 %** del vídeo y hay **un giro cada 10-15 s** (mira «Duración y ritmo» del brief). Escribe primero la última frase y luego la primera. Antes de
   renderizar, mira el snapshot de los segundos 0 y 0,5: si no te pararías a mirarlo, cámbialo.
-- **El final está en bucle:** la última frase enlaza con la primera, el último plano se parece al
+- **El final:** una frase completa que se entiende sola; el último plano se parece al
   primero, y el vídeo acaba como mucho 0,3 s después de la voz. Sin fundido a negro. Mira el
   snapshot del último segundo junto al del segundo 0: tienen que parecerse.
 - La pregunta para comentar **no la dice la voz**: va en la descripción de `resumen.json`.

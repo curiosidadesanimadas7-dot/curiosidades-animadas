@@ -30,10 +30,8 @@ todos los vídeos pierden de 7 a 17 puntos **entre el segundo 4 y el 8**, justo 
 - **Un giro o novedad cada 10-15 s** (en un vídeo de 32 s: uno hacia el segundo 10-12 y otro hacia el 20-24). Nunca más de 20 s sin novedad.
 - **Escribe el guion al revés:** 1.º la última frase (la revelación), 2.º la primera (el gancho), 3.º el medio sin destripar el final.
 - **El contexto (fecha, lugar, nombres) no entra hasta pasado el gancho** y solo el imprescindible.
-- Una sola idea, un solo giro, y el final cierra el bucle con el principio (nada de resumen: la gente se va en cuanto lo huele).
-- **Comprobación del bucle (obligatoria):** antes de dar el guion por bueno, escribe en `guion.md` la primera y la última frase
-  juntas y léelas seguidas. Si no suenan como una sola frase continua, reescribe la última. La última no resume ni da la
-  moraleja: termina a medias, de modo que la primera frase la completa.
+- Una sola idea, un solo giro, y el final da la respuesta, con una frase completa (nada de resumen: la gente se va en cuanto lo huele).
+- **Comprobación del final (obligatoria):** lee la última frase sola: tiene que decir qué pasó al final y entenderse sin la primera.
 
 ## El tema de cada día: la semana temática… salvo que pase algo TOCHO
 
@@ -305,7 +303,7 @@ La gente desliza al principio. Los vídeos del 19/12 fallaban así: una chica SO
 - **Texto gigante en el segundo 0,00** (`.clave` con `data-start="0"`): 2-5 palabras con lo que está en juego y la cifra («TIRÓ 600 MILLONES», «CAE 3.000 METROS»).
 - **La primera frase dice lo que está en juego, con la cifra, en 8 palabras o menos** («Este hombre tiró 600 millones a la basura.»). No empieces por «Un hombre mira…», «Una chica de…» ni por nombres, fechas o lugares. El final (cómo acaba) sigue guardado.
 - **Del 0 al 5 s, un plano nuevo cada 1-1,5 s** (otro encuadre, golpe de zoom, objeto que entra).
-- **Sin biografía ni trámites:** prohibido dedicar frases a presentar a la persona («se llama…, es informático en…»), permisos, ayuntamientos, sentencias o listas de fechas. Como mucho UNA fecha y un nombre, pasado el segundo 8. Cada frase es un peligro, una pérdida o una sorpresa.
+- **Sin biografía ni trámites:** prohibido dedicar frases a presentar a la persona («se llama…, es informático en…»), permisos, ayuntamientos, sentencias o listas de fechas. Como mucho UNA fecha; el nombre del protagonista se dice una vez, pasado el gancho. Cada frase es un peligro, una pérdida o una sorpresa.
 - **Sin planos de relleno:** nada de calendarios, mapas, pizarras o laboratorios quietos como plano propio; si hace falta el dato, ponlo encima de la acción.
 - **Corto: 25-30 s** (guion de unas 70-80 palabras). Mejor corto e intenso que completo.
 
@@ -320,13 +318,17 @@ Escribe y dibuja para alguien de 12 años que no sabe nada del tema. **Manda sob
 - **Nombra las piezas igual siempre** y que se vean: rótulo corto sobre cada pieza la primera vez, y una flecha que enseñe hacia dónde va el agua, el dinero o lo que sea. Lo que dice la voz es lo que se ve en ese momento, ni antes ni después.
 - **Prueba antes de renderizar:** lee el guion como si no supieras nada del tema. Si en alguna frase puedes preguntar «¿y eso por qué?» o «¿el qué?», falta un paso o sobra una palabra. Escribe en `plan.md` esa comprobación frase por frase.
 
+## El final se ENTIENDE y el protagonista tiene nombre (20/12, Rubén; MANDA sobre cualquier regla de bucle)
+- **La última frase es completa y responde lo que prometió el principio.** PROHIBIDO dejarla a medias para enlazar con la primera («Yahoo no quería su app, quería…»): el que mira no se entera y siente que le han cortado. Si el final puede enlazar con el principio siendo una frase entera y clara, bien; si no, no hay bucle.
+- **Di el nombre de la persona protagonista** una vez, con naturalidad, después del gancho («Se llama Nick y tiene 17 años»). Es parte de que la historia sea real; lo que sobra es la biografía, no el nombre.
+
 ## Historias reales que enganchan (pedido de Rubén, 17/12)
 
 Los últimos 8 vídeos fueron casi todos explicaciones (forma C) y rinden ~1.100. Rubén quiere **historias reales y entretenidas**, con todos los trucos del estudio de 750 Shorts:
 - **Una historia real con nombre propio** (persona, lugar, fecha, cifra exacta) cada 2 de 3 vídeos. Pero con «te toca a ti»: la historia acaba tocando algo que el espectador de 14-25 años hace o le puede pasar.
 - **Gancho = acción o situación rara**, en la primera frase, sin saludo ni contexto: «Un hombre cambió un clip rojo por una casa.» Nunca «Hoy te cuento…» ni empezar por una definición.
 - **Un giro cada 10-15 s** y cada giro más gordo que el anterior; humor seco, rival o obstáculo, algo que se pierde si sale mal.
-- **La respuesta o el remate, en el último 10 %**; la última frase conecta con la primera (bucle).
+- **La respuesta o el remate, en el último 10 %**; la última frase es completa y se entiende sola.
 - Si no hay historia real a mano, busca el caso detrás del dato (quién lo descubrió, qué salió mal, a quién le pasó) en vez de explicarlo en abstracto.
 
 ## Títulos y portadas (desde el 16/12, Rubén)
@@ -357,12 +359,9 @@ En `resumen.json`, además del título y la descripción:
 - **Dos o tres del tema exacto** del vídeo de hoy (`#cuerpohumano`, `#fisica`, `#espacio`, `#noticias`…).
 - **Ninguno de relleno:** nada de `#viral`, `#fyp` ni `#parati`.
 
-**Cómo acaba el vídeo: en bucle** (cambio del 26/11). Los shorts que se repiten solos sin que se
-note el salto se ven más veces:
+**Cómo acaba el vídeo** (20/12: ya no se cortan frases para hacer bucle):
 
-- **La última frase de la voz enlaza con la primera.** Si el vídeo empieza «Te van a quitar el vaper
-  de sandía», la última frase acaba llevando a eso: «…y por eso te van a quitar el vaper de
-  sandía». Al volver a empezar, suena a continuación.
+- **La última frase de la voz es completa** y cuenta el desenlace.
 - **El último plano se parece al primero:** el mismo sitio y un encuadre parecido, para que el corte
   al repetirse no se note. Sin fundido a negro ni pantalla final.
 - **Sin pausa al final:** la voz acaba y el vídeo termina como mucho 0,3 s después.
