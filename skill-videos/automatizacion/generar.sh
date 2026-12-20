@@ -92,10 +92,10 @@ cp -r "$SKILL/plantilla/." "$PROYECTO/"
 # Además de los sábados, las fechas escritas en largo-fechas.txt (una por línea, AAAA-MM-DD, hora de Madrid) también llevan vídeo largo en el 2.º hueco.
 # 19/12: el vídeo largo queda DESACTIVADO (Rubén; perjudicaba la retención). Para uno suelto: LARGO=1.
 LARGO="${LARGO:-0}"
-# 18/12: TODOS los vídeos en 2D (el 3D tiene los muñecos sin detalle) hasta que el 3D mejore. Para volver a alternar: ESTILO_VIDEO=alterna.
+# 20/12: vuelve la alternancia 3D/2D por defecto (Rubén) para comparar con datos. Para forzar: ESTILO_VIDEO=2d|3d.
 [ "$LARGO" = 1 ] && [ "${ESTILO_VIDEO:-}" != alterna ] && ESTILO_VIDEO=2d
 echo "$LARGO" > "$PROYECTO/largo.txt"
-if [ "${ESTILO_VIDEO:-2d}" = alterna ]; then ESTILO_VIDEO=$([ $(( ( $(date -u -d "$FECHA" +%s) / 86400 + ${SLOT:-0} ) % 2 )) -eq 1 ] && echo 3d || echo 2d); fi
+if [ "${ESTILO_VIDEO:-alterna}" = alterna ]; then ESTILO_VIDEO=$([ $(( ( $(date -u -d "$FECHA" +%s) / 86400 + ${SLOT:-0} ) % 2 )) -eq 1 ] && echo 3d || echo 2d); fi
 ESTILO_VIDEO="${ESTILO_VIDEO:-2d}"
 echo "$ESTILO_VIDEO" > "$PROYECTO/estilo.txt"   # lo recoge subir.mjs para la reseña
 if [ "$ESTILO_VIDEO" = "2d" ]; then
