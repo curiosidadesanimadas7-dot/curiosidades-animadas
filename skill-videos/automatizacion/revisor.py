@@ -27,7 +27,7 @@ def main():
         "el momento más fuerte, sin texto grande en el segundo 0 o con la cara que no corresponde (sonriendo en una tragedia); "
         "2) personajes u objetos cortados por el borde o tapados; 3) texto o subtítulos que tapan caras o se solapan; "
         "4) planos con todo quieto más de 2 segundos o planos de relleno; 5) dibujos que no representan lo que dice la voz o fotos "
-        "que no son de lo que se cuenta; 6) pantallas vacías, negras o a medio dibujar. No pidas cambiar el guion ni la voz. "
+        "que no son de lo que se cuenta; 6) pantallas vacías, negras o a medio dibujar. 7) partes de la explicación que un niño de 12 años no entendería porque lo dibujado no deja claro qué pieza es, qué pasa o por qué (arreglo: rótulos, flechas o enseñar el paso). No pidas cambiar el guion ni la voz. "
         'Responde SOLO con JSON: {"graves": [{"segundo": 0.0, "problema": "...", "arreglo": "..."}]} '
         "con como mucho 5 elementos; lista vacía si no hay nada grave.")
     body = {"contents": [{"parts": [{"file_data": {"mime_type": "video/mp4", "file_uri": f["uri"]}}, {"text": pregunta}]}],

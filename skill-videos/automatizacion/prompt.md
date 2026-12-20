@@ -112,6 +112,13 @@ La gente desliza al principio. Los vídeos del 19/12 fallaban así: una chica SO
 - **Sin planos de relleno:** nada de calendarios, mapas, pizarras o laboratorios quietos como plano propio; si hace falta el dato, ponlo encima de la acción.
 - **Corto: 25-30 s** (guion de unas 70-80 palabras). Mejor corto e intenso que completo.
 
+## Que lo entienda CUALQUIERA (20/12, Rubén: «hay cosas que ni yo entiendo, y sé cómo funciona una cafetera»)
+Escribe y dibuja para alguien de 12 años que no sabe nada del tema. **Manda sobre la brevedad:** explica UNA sola cosa y explícala entera; si no cabe, quita datos, no pasos.
+- **Cadena sin saltos:** pasa esto → por eso pasa esto → y por eso esto. Cada frase sale de la anterior; nunca des por sabido un paso.
+- **Cero palabras técnicas** (presión, extracción, condensación, algoritmo…). Si no hay más remedio, explícala en la misma frase con una comparación de casa («el vapor empuja, como cuando tapas una olla y la tapa salta»).
+- **Nombra las piezas igual siempre** y que se vean: rótulo corto sobre cada pieza la primera vez, y una flecha que enseñe hacia dónde va el agua, el dinero o lo que sea. Lo que dice la voz es lo que se ve en ese momento, ni antes ni después.
+- **Prueba antes de renderizar:** lee el guion como si no supieras nada del tema. Si en alguna frase puedes preguntar «¿y eso por qué?» o «¿el qué?», falta un paso o sobra una palabra. Escribe en `plan.md` esa comprobación frase por frase.
+
 ## El principio y el final (lo que más cuenta en YouTube)
 
 - **Fotograma 0:** ya se mueve y ya engancha. **La primera frase es una acción o situación rara que no se entiende (NO un dato, ni un saludo, ni la conclusión)** y deja una pregunta

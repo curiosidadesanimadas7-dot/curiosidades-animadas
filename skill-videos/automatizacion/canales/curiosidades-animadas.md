@@ -313,6 +313,13 @@ La gente desliza al principio. Los vídeos del 19/12 fallaban así: una chica SO
 - **Guion como lo contaría una persona a un amigo:** frases de largo distinto, alguna reacción u opinión propia («y aquí viene lo absurdo», «yo me habría ido a casa»), una broma. **Prohibidas las muletillas:** «Nadie sabe…», «Hasta que…», «Y entonces…», «Lo que pasó después…», «Esto cambió todo», y las tres frases seguidas con la misma forma.
 - **Fotos reales (obligatorio si la historia es real):** busca 2-3 con `node automatizacion/fotos.mjs "James Howells" 2` (desde la carpeta del vídeo; la persona, el lugar o el objeto, mejor en inglés). **Mira cada foto antes de usarla**: tiene que ser de verdad lo que dices; si no estás seguro, no la pongas. Ponlas con el bloque `.foto` de `index.html`, con un pie corto y cierto. Los créditos se añaden solos. Nunca pongas fotos de otra persona ni imágenes de internet que no salgan de este script. Nada de fotos en el fotograma 0 salvo que sea impactante y clara.
 
+## Que lo entienda CUALQUIERA (20/12, Rubén: «hay cosas que ni yo entiendo, y sé cómo funciona una cafetera»)
+Escribe y dibuja para alguien de 12 años que no sabe nada del tema. **Manda sobre la brevedad:** explica UNA sola cosa y explícala entera; si no cabe, quita datos, no pasos.
+- **Cadena sin saltos:** pasa esto → por eso pasa esto → y por eso esto. Cada frase sale de la anterior; nunca des por sabido un paso.
+- **Cero palabras técnicas** (presión, extracción, condensación, algoritmo…). Si no hay más remedio, explícala en la misma frase con una comparación de casa («el vapor empuja, como cuando tapas una olla y la tapa salta»).
+- **Nombra las piezas igual siempre** y que se vean: rótulo corto sobre cada pieza la primera vez, y una flecha que enseñe hacia dónde va el agua, el dinero o lo que sea. Lo que dice la voz es lo que se ve en ese momento, ni antes ni después.
+- **Prueba antes de renderizar:** lee el guion como si no supieras nada del tema. Si en alguna frase puedes preguntar «¿y eso por qué?» o «¿el qué?», falta un paso o sobra una palabra. Escribe en `plan.md` esa comprobación frase por frase.
+
 ## Historias reales que enganchan (pedido de Rubén, 17/12)
 
 Los últimos 8 vídeos fueron casi todos explicaciones (forma C) y rinden ~1.100. Rubén quiere **historias reales y entretenidas**, con todos los trucos del estudio de 750 Shorts:
