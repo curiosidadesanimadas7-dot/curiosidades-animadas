@@ -35,3 +35,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-19 — Juliane Koepcke: a los 17 años cae 3.000 m atada a su asiento del vuelo LANSA 508 (24/12/1971) y sobrevive 11 días en la selva peruana siguiendo un arroyo hasta un río (peligro, forma A) — Tenía 17 años y cayó 3000 metros atada a su asiento… y CAMINÓ 11 días
 - 2026-12-19 — James Howells: tira un disco duro con 8.000 bitcoins al vertedero de Newport en 2013; en 2025 la justicia le impide excavar (dinero, forma B, vídeo largo) — Tiró un disco duro a la BASURA: hoy valdría 600 millones de libras
 - 2026-12-20 — Nick D'Aloisio vende con 17 años su app de resúmenes a Yahoo por unos 30 M$ (2013) y Yahoo la retira de la tienda (dinero, forma A) — A los 17 vendió su app por 30 millones y Yahoo la BORRÓ de la tienda
+- 2026-12-20 — Mars Climate Orbiter: sonda de 125 M$ perdida en 1999 por mezclar libras y newtons (llegó a 57 km en vez de 226; espacio, forma A) — Esta sonda de 125 millones se perdió por una UNIDAD
