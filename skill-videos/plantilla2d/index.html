@@ -40,6 +40,11 @@
                                drop-shadow(0 5px 0 #241726) drop-shadow(0 -5px 0 #241726) drop-shadow(8px 12px 0 rgba(36,23,38,.35)); }
       .pegatina svg { width: 100%; height: auto; overflow: visible;
                       filter: drop-shadow(8px 12px 0 rgba(36,23,38,.35)); }
+      /* Fotos REALES (20/12): como una foto pegada en el dibujo. Van arriba (y≈300-1100), por encima de los subtítulos. */
+      .foto { position: absolute; left: 140px; width: 800px; z-index: 24; background: #fff; padding: 18px 18px 14px;
+              box-shadow: 0 0 0 5px #241726, 14px 22px 0 rgba(36,23,38,.35); transform: rotate(-3deg); }
+      .foto img { display: block; width: 100%; height: 560px; object-fit: cover; }
+      .foto span { display: block; font: 900 38px/1.2 "Montserrat", sans-serif; color: #241726; text-align: center; padding-top: 10px; }
       /* La señal de prohibido, lista para poner encima de cualquier cosa */
       .pegatina .prohibido { width: var(--tam, 300px); height: var(--tam, 300px); border-radius: 50%;
                              border: calc(var(--tam, 300px) * .09) solid #e53935; box-shadow: 0 0 0 6px #241726, inset 0 0 0 6px #241726;
@@ -60,6 +65,12 @@
       <!-- PEGATINAS 2D: data-start = cuando la voz lo nombra. Ejemplo (sandía prohibida):
       <div id="peg-1" class="clip pegatina" data-start="0.4" data-duration="2.2" data-track-index="2" style="left: 540px; top: 700px">
         <div class="peg-in"><span class="emo" style="--tam: 280px">🍉</span><div class="prohibido" style="--tam: 360px"></div></div>
+      </div>
+      -->
+
+      <!-- FOTOS REALES (de `node fotos.mjs`): 2 o 3, de 1,5 a 2,5 s, cuando la voz habla de esa persona, lugar u objeto. Ejemplo:
+      <div id="foto-1" class="clip foto" data-start="6.2" data-duration="2" data-track-index="2" style="top: 340px">
+        <img src="assets/fotos/foto-1.jpg"><span>Lima, 1971</span>
       </div>
       -->
 
@@ -105,6 +116,14 @@
           tl.fromTo(inner, { scale: 0.35, opacity: 0, rotation: giro * 2.5 }, { scale: 1, opacity: 1, rotation: giro, duration: 0.2, ease: "back.out(2.6)" }, s);
           tl.fromTo(inner, { scale: 1 }, { scale: 1.05, duration: Math.max(0.05, d - 0.34), ease: "none" }, s + 0.2);
           tl.to(inner, { scale: 0.86, opacity: 0, duration: 0.12, ease: "power2.in" }, s + d - 0.13);
+        });
+
+        // Fotos reales: caen como pegadas de golpe y se acercan despacio.
+        document.querySelectorAll(".foto").forEach((el, i) => {
+          const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration), giro = i % 2 ? 3 : -3;
+          tl.fromTo(el, { scale: 1.5, opacity: 0, rotation: giro * 3 }, { scale: 1, opacity: 1, rotation: giro, duration: 0.22, ease: "back.out(2)" }, s);
+          tl.fromTo(el.querySelector("img"), { scale: 1 }, { scale: 1.08, duration: Math.max(0.1, d - 0.22), ease: "none" }, s + 0.22);
+          el.querySelector("img").parentElement.style.overflow = "visible";
         });
 
         // Pegatinas: entran con un golpe elástico y giradas, se balancean un poco y salen encogiendo.

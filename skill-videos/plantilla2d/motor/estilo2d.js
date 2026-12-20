@@ -309,7 +309,11 @@ export function crearMundo2d(cont, { ancho = ANCHO, alto = ALTO } = {}) {
   const capaFondo = el("g"), capaPersonajes = el("g"), capaFrente = el("g");
   mundoG.append(capaFondo, capaPersonajes, capaFrente);
   const defs = el("defs", {}, `<clipPath id="pantalla"><rect width="${ancho}" height="${alto}"/></clipPath>`);
-  svg.append(defs, mundoG);
+  // líneas «dibujadas a mano» (20/12): un temblor muy suave que cambia 8 veces por segundo, para que no parezca hecho por ordenador
+  defs.appendChild(svgDe(`<filter id="temblor" filterUnits="userSpaceOnUse" x="-10" y="-10" width="${ancho + 20}" height="${alto + 20}"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="1" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>`));
+  const lapiz = el("g", { filter: "url(#temblor)" }); lapiz.appendChild(mundoG);
+  svg.append(defs, lapiz);
+  const ruido = defs.querySelector("feTurbulence");
   cont.appendChild(svg);
 
   const mundo = {
@@ -341,6 +345,7 @@ export function crearMundo2d(cont, { ancho = ANCHO, alto = ALTO } = {}) {
       for (const d of mundo.decorados) d.g.setAttribute("display", t >= d.desde && t < d.hasta ? "inline" : "none");
       for (const f of mundo.animaciones) f(t);
       for (const p of mundo.personajes) p.actualizar(t);
+      ruido?.setAttribute("seed", String(1 + (Math.floor(t * 8) % 4)));
     },
     async listo() { try { await document.fonts.ready; } catch (e) { /* sigue */ } },
   };

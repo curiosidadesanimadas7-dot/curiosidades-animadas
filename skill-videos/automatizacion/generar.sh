@@ -154,6 +154,7 @@ ADENDALARGO
       -e "s|{{DIA}}|$DIA|g" \
       -e "s|{{PILAR}}|$PILAR|g" \
       -e "s|{{HISTORIAL}}|$HISTORIAL|g" \
+      -e "s|{{AUTO}}|$AQUI|g" \
       "$([ "$ESTILO_VIDEO" = "2d" ] && echo "$AQUI/prompt2d.md" || echo "$AQUI/prompt.md")"
   echo
   echo "---"
@@ -214,12 +215,15 @@ set +e
   --model "$MODELO" \
   --max-turns "$VUELTAS" \
   --permission-mode "$MODO_PERMISOS" \
-  --add-dir "$SKILL_INSTALADA" "$AQUI/canales" "$CANALES_REAL" \
+  --add-dir "$SKILL_INSTALADA" "$AQUI" "$AQUI/canales" "$CANALES_REAL" \
   --allowedTools "${PERMISOS[@]}" \
   --verbose 2>&1 | tee claude.log
 SALIO=${PIPESTATUS[0]}
 set -e
 [ "$SALIO" -eq 0 ] || morir "Claude ha terminado mal (código $SALIO). Mira $PROYECTO/claude.log."
+
+# Créditos de las fotos reales en la descripción (obligatorio con CC BY).
+node "$AQUI/fotos.mjs" --creditos || true
 
 # --- 4. ¿Ha salido un vídeo que valga? ---------------------------------------
 [ -f "$PROYECTO/video.mp4" ] || morir "No hay video.mp4 en $PROYECTO. Mira claude.log."

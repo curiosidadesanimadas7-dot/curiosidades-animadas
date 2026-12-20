@@ -16,7 +16,9 @@ GUION="${1:-guion.txt}"
 
 # La voz y la interpretación. Se pueden cambiar sin tocar el script:
 #   VOZ=Rasalgethi ESTILO="..." bash voz.sh
-VOZ="${VOZ:-Charon}"
+# Voz distinta en cada vídeo (20/12: que no suenen todos igual). Rota por día y hueco. Para fijar una: VOZ=Charon.
+VOCES=(Charon Puck Fenrir Kore Orus Aoede)
+VOZ="${VOZ:-${VOCES[$(( (10#$(date +%j) * 2 + ${SLOT:-0}) % ${#VOCES[@]} ))]}}"
 MODELO_VOZ="${MODELO_VOZ:-gemini-3.8-flash-tts}"
 ESTILO="${ESTILO:-Cuenta en español de España un cotilleo increíble a un amigo: urgente, con mucha energía y asombro, rápido, sin pausas entre frases. Baja la voz y alarga un instante solo antes de la sorpresa. Nada de tono de documental ni de cuentacuentos.}"
 VOZ_KOKORO="${VOZ_KOKORO:-ef_dora}"
