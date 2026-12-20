@@ -20,7 +20,7 @@ GUION="${1:-guion.txt}"
 VOCES=(Charon Puck Fenrir Kore Orus Aoede)
 VOZ="${VOZ:-${VOCES[$(( (10#$(date +%j) * 2 + ${SLOT:-0}) % ${#VOCES[@]} ))]}}"
 MODELO_VOZ="${MODELO_VOZ:-gemini-3.8-flash-tts}"
-ESTILO="${ESTILO:-Cuenta en español de España algo increíble a un amigo: con ganas y asombro, pero despacio y claro, a ritmo de conversación tranquila, con una pausa corta entre frases para que se entienda todo. Nada de prisas ni de tono de documental.}"
+ESTILO="${ESTILO:-Cuenta en español de España algo increíble a un amigo: con ganas y asombro, claro y a ritmo de conversación normal, ni lento ni con prisas, con pausas cortas. Nada de tono de documental.}"
 VOZ_KOKORO="${VOZ_KOKORO:-ef_dora}"
 
 aviso() { printf '\n==> %s\n' "$1"; }
@@ -122,8 +122,8 @@ else
     || morir "La transcripción ha fallado."
 fi
 
-# --- Ritmo más ágil (18/12): la voz sonaba lenta (~2,4 palabras/s; en Shorts rinde más 2,8-3,2). 20/12: ya NO se acelera (Rubén: iba muy rápido); VEL=1.05 lo recupera. Antes se aceleraba un 10 % (más el estilo «ágil» pedido a Gemini) y se ajustan las palabras del transcript.
-VEL="${VEL:-1}"
+# --- Ritmo más ágil (18/12): la voz sonaba lenta (~2,4 palabras/s; en Shorts rinde más 2,8-3,2). 20/12: ritmo intermedio: ×1,03 (×1,10 iba muy rápido y sin acelerar muy lento) (más el estilo «ágil» pedido a Gemini) y se ajustan las palabras del transcript.
+VEL="${VEL:-1.03}"
 if [ "$VEL" != "1" ] && [ -s assets/voz.wav ] && [ -s assets/transcript.json ] && [ ! -f assets/.acelerada ]; then
   if ffmpeg -hide_banner -loglevel error -y -i assets/voz.wav -filter:a "atempo=$VEL" assets/voz-rapida.wav; then
     mv -f assets/voz-rapida.wav assets/voz.wav

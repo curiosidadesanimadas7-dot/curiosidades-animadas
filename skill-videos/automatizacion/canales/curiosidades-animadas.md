@@ -307,7 +307,7 @@ La gente desliza al principio. Los vídeos del 19/12 fallaban así: una chica SO
 - **Del 0 al 5 s, un plano nuevo cada 1-1,5 s** (otro encuadre, golpe de zoom, objeto que entra).
 - **Sin biografía ni trámites:** prohibido dedicar frases a presentar a la persona («se llama…, es informático en…»), permisos, ayuntamientos, sentencias o listas de fechas. Como mucho UNA fecha y un nombre, pasado el segundo 8. Cada frase es un peligro, una pérdida o una sorpresa.
 - **Sin planos de relleno:** nada de calendarios, mapas, pizarras o laboratorios quietos como plano propio; si hace falta el dato, ponlo encima de la acción.
-- **Corto: 25-30 s** (guion de unas 60-70 palabras; la voz va a ritmo tranquilo). Mejor corto e intenso que completo.
+- **Corto: 25-30 s** (guion de unas 70-80 palabras). Mejor corto e intenso que completo.
 
 ## Que no parezca hecho por una IA (20/12, Rubén)
 - **Guion como lo contaría una persona a un amigo:** frases de largo distinto, alguna reacción u opinión propia («y aquí viene lo absurdo», «yo me habría ido a casa»), una broma. **Prohibidas las muletillas:** «Nadie sabe…», «Hasta que…», «Y entonces…», «Lo que pasó después…», «Esto cambió todo», y las tres frases seguidas con la misma forma.
