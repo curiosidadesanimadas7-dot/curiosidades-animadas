@@ -31,6 +31,10 @@ on:
         description: "Qué vídeo del día es: 1 o 2"
         required: false
         default: "1"
+      sin_subir:
+        description: "Pon 1 para hacer una muestra sin subirla a YouTube (se descarga del apartado Artifacts)"
+        required: false
+        default: ""
 
 permissions:
   contents: write   # para guardar el historial del canal en el repo
@@ -117,6 +121,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IDEA: ${{ github.event.inputs.idea }}
+          SIN_SUBIR: ${{ github.event.inputs.sin_subir }}
           SALIDA: ${{ github.workspace }}/salida
         run: |
           mkdir -p logs

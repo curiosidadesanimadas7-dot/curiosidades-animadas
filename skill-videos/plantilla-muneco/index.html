@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #mundo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #222; }
+
+      /* Subtítulos de todo lo que dice la voz: pequeños, abajo en el centro, blanco con borde negro.
+         Van en la franja de 1170–1246 px (18/12: subidos para no tapar a los personajes), la misma altura que en los shorts de referencia
+         y por encima de los 420 px de abajo que tapan los botones. */
+      .sub { position: absolute; left: 0; width: 1080px; top: 1390px; height: 120px;
+             display: flex; align-items: center; justify-content: center; text-align: center; z-index: 20; }
+      .sub span { font: 900 104px/1.06 "Montserrat", sans-serif; color: #fff; max-width: 1040px;
+                  -webkit-text-stroke: 20px #000; paint-order: stroke fill; }
+
+      /* Palabras clave: grandes, de vez en cuando, por la pantalla. La clave en amarillo. */
+      .clave { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; z-index: 30; }
+      .clave .clave-in { display: inline-block; font: 900 112px/1.02 "Archivo Black", "Montserrat", sans-serif;
+                         color: #fff; text-transform: uppercase; text-align: center; max-width: 820px;
+                         -webkit-text-stroke: 18px #241726; paint-order: stroke fill; }
+      .clave em { font-style: normal; color: #ffd23f; }
+
+      /* Los emojis salen de la fuente del sistema (en GitHub: fonts-noto-color-emoji). El aviso
+         font_face_local_only de check sobre "Emoji" es normal. */
+      @font-face { font-family: "Emoji"; src: local("Noto Color Emoji"), local("NotoColorEmoji"), local("Segoe UI Emoji"), local("Apple Color Emoji"); }
+      /* Pegatinas 2D: iconos, señales, flechas, cifras o mini-gráficos ENCIMA del dibujo (desde el 28/11).
+         Señales, iconos, flechas y gráficos sueltos van aquí.
+         Dentro: un emoji (<span class="emo">🍉</span>) o un <svg> dibujado a mano, plano y con tinta.
+         Se colocan con style="left: …px; top: …px; width: …px" (centro en ese punto). */
+      .pegatina { position: absolute; z-index: 25; transform: translate(-50%, -50%); }
+      .pegatina .peg-in { display: grid; place-items: center; position: relative; }
+      .pegatina .peg-in > * { grid-area: 1 / 1; }
+      .pegatina .emo { font: 400 var(--tam, 260px)/1 "Emoji", sans-serif;
+                       filter: drop-shadow(0 0 0 #241726) drop-shadow(5px 0 0 #241726) drop-shadow(-5px 0 0 #241726)
+                               drop-shadow(0 5px 0 #241726) drop-shadow(0 -5px 0 #241726) drop-shadow(8px 12px 0 rgba(36,23,38,.35)); }
+      .pegatina svg { width: 100%; height: auto; overflow: visible;
+                      filter: drop-shadow(8px 12px 0 rgba(36,23,38,.35)); }
+      /* Fotos REALES (20/12): como una foto pegada en el dibujo. Van arriba (y≈300-1100), por encima de los subtítulos. */
+      .foto { position: absolute; left: 140px; width: 800px; z-index: 24; background: #fff; padding: 18px 18px 14px;
+              box-shadow: 0 0 0 5px #241726, 14px 22px 0 rgba(36,23,38,.35); transform: rotate(-3deg); }
+      .foto img { display: block; width: 100%; height: 560px; object-fit: cover; }
+      .foto span { display: block; font: 900 38px/1.2 "Montserrat", sans-serif; color: #241726; text-align: center; padding-top: 10px; }
+      /* La señal de prohibido, lista para poner encima de cualquier cosa */
+      .pegatina .prohibido { width: var(--tam, 300px); height: var(--tam, 300px); border-radius: 50%;
+                             border: calc(var(--tam, 300px) * .09) solid #e53935; box-shadow: 0 0 0 6px #241726, inset 0 0 0 6px #241726;
+                             background: linear-gradient(135deg, transparent 45.5%, #241726 45.5%, #241726 46.5%, #e53935 46.5%, #e53935 53.5%, #241726 53.5%, #241726 54.5%, transparent 54.5%); }
+      /* Pegatinas troqueladas (21/12): cuando no hay dibujo o modelo de algo, o para señalar y contar. */
+      .pegatina .tarjeta { display: flex; flex-direction: column; align-items: center; gap: 8px; background: #fff; border: 9px solid #241726; border-radius: 44px; padding: 26px 34px 18px; box-shadow: 10px 14px 0 rgba(36,23,38,.35); }
+      .pegatina .tarjeta .emo { filter: none; font-size: var(--tam, 190px); }
+      .pegatina .tarjeta b, .pegatina .globo, .pegatina .cifra { font-family: "Archivo Black", "Montserrat", sans-serif; font-weight: 900; color: #241726; white-space: nowrap; }
+      .pegatina .tarjeta b { font-size: 46px; }
+      .pegatina .globo { position: relative; background: #fff; border: 9px solid #241726; border-radius: 60px; padding: 28px 44px; font-size: var(--tam, 58px); }
+      .pegatina .globo::after { content: ""; position: absolute; left: 25%; bottom: -34px; width: 46px; height: 46px; background: #fff; border-right: 9px solid #241726; border-bottom: 9px solid #241726; transform: rotate(45deg) skew(12deg, 12deg); }
+      .pegatina .cifra { font-size: var(--tam, 130px); background: #f6d34a; border: 9px solid #241726; border-radius: 28px; padding: 12px 36px; box-shadow: 10px 14px 0 rgba(36,23,38,.35); }
+      .pegatina .flecha { font: 900 var(--tam, 230px)/1 "Archivo Black", sans-serif; color: #e53935; -webkit-text-stroke: 16px #241726; paint-order: stroke fill; transform: rotate(var(--giro, 0deg)); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+      <div id="mundo"></div>
+
+      <!-- VOZ: descomenta y pon su duración en segundos (la del root es esta + 1)
+      <audio id="voz" class="clip" src="assets/voz.wav" data-start="0" data-duration="7" data-track-index="3" data-volume="1"></audio>
+      -->
+
+      <!-- SFX:INICIO · efectos de sonido. NO se escriben a mano: los pone `node sfx.mjs` desde sfx.json -->
+      <!-- SFX:FIN -->
+
+      <!-- PEGATINAS 2D: data-start = cuando la voz lo nombra. Ejemplo (sandía prohibida):
+      <div id="peg-1" class="clip pegatina" data-start="0.4" data-duration="2.2" data-track-index="2" style="left: 540px; top: 700px">
+        <div class="peg-in"><span class="emo" style="--tam: 280px">🍉</span><div class="prohibido" style="--tam: 360px"></div></div>
+      </div>
+      -->
+
+      <!-- FOTOS REALES (de `node fotos.mjs`): 2 o 3, de 1,5 a 2,5 s, cuando la voz habla de esa persona, lugar u objeto. Ejemplo:
+      <div id="foto-1" class="clip foto" data-start="6.2" data-duration="2" data-track-index="2" style="top: 340px">
+        <img src="assets/fotos/foto-1.jpg"><span>Lima, 1971</span>
+      </div>
+      -->
+
+      <!-- PALABRAS CLAVE: 1–3 palabras, una cada 5–8 s, entre y = 300 y 1150 px, nunca encima de una cara.
+           data-start = cuando la voz dice la palabra (0,05 s antes). style="top: …px" para colocarla. -->
+      <div id="clave-1" class="clip clave" data-start="0.45" data-duration="1.3" data-track-index="2" style="top: 330px">
+        <span class="clave-in">Amasa <em>sola</em></span>
+      </div>
+      <div id="clave-2" class="clip clave" data-start="4.1" data-duration="1.1" data-track-index="2" style="top: 360px">
+        <span class="clave-in"><em>¡Pum!</em></span>
+      </div>
+
+      <!-- SUBTITULOS:INICIO (los escribe subtitulos.mjs a partir de assets/transcript.json) -->
+      <div id="sub-1" class="clip sub" data-start="0.10" data-duration="1.50" data-track-index="1"><span>Este panadero tiene</span></div>
+      <div id="sub-2" class="clip sub" data-start="1.60" data-duration="1.40" data-track-index="1"><span>una máquina que amasa sola,</span></div>
+      <div id="sub-3" class="clip sub" data-start="3.00" data-duration="1.15" data-track-index="1"><span>y la vecina no se lo cree.</span></div>
+      <div id="sub-4" class="clip sub" data-start="4.15" data-duration="0.85" data-track-index="1"><span>Hasta que…</span></div>
+      <div id="sub-5" class="clip sub" data-start="5.00" data-duration="2.80" data-track-index="1"><span>trabaja más que antes.</span></div>
+      <!-- SUBTITULOS:FIN -->
+    </div>
+
+    <script>
+      // Línea de tiempo principal: un reloj que dibuja el mundo 2D en cada fotograma + las palabras clave.
+      (function () {
+        const root = document.getElementById("root");
+        const duracion = parseFloat(root.dataset.duration);
+        const reloj = { t: 0 };
+        const host = { render: null, listo: null };
+        window.__escena = host;
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["mundo"] = new Promise((resolve) => { host.listo = resolve; });
+
+        const tl = gsap.timeline({ paused: true });
+        tl.to(reloj, { t: duracion, duration: duracion, ease: "none", onUpdate: () => { if (host.render) host.render(reloj.t); } }, 0);
+        host.reloj = reloj;
+
+        // Palabras clave: pop de entrada, crecen un pelín mientras están y salen rápido.
+        document.querySelectorAll(".clave").forEach((el, i) => {
+          const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+          const inner = el.querySelector(".clave-in");
+          const giro = i % 2 ? 3 : -3;
+          tl.fromTo(inner, { scale: 0.35, opacity: 0, rotation: giro * 2.5 }, { scale: 1, opacity: 1, rotation: giro, duration: 0.2, ease: "back.out(2.6)" }, s);
+          tl.fromTo(inner, { scale: 1 }, { scale: 1.05, duration: Math.max(0.05, d - 0.34), ease: "none" }, s + 0.2);
+          tl.to(inner, { scale: 0.86, opacity: 0, duration: 0.12, ease: "power2.in" }, s + d - 0.13);
+        });
+
+        // Fotos reales: caen como pegadas de golpe y se acercan despacio.
+        document.querySelectorAll(".foto").forEach((el, i) => {
+          const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration), giro = i % 2 ? 3 : -3;
+          tl.fromTo(el, { scale: 1.5, opacity: 0, rotation: giro * 3 }, { scale: 1, opacity: 1, rotation: giro, duration: 0.22, ease: "back.out(2)" }, s);
+          tl.fromTo(el.querySelector("img"), { scale: 1 }, { scale: 1.08, duration: Math.max(0.1, d - 0.22), ease: "none" }, s + 0.22);
+          el.querySelector("img").parentElement.style.overflow = "visible";
+        });
+
+        // Pegatinas: entran con un golpe elástico y giradas, se balancean un poco y salen encogiendo.
+        document.querySelectorAll(".pegatina").forEach((el, i) => {
+          const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+          const inner = el.querySelector(".peg-in");
+          const giro = i % 2 ? 6 : -6;
+          tl.fromTo(inner, { scale: 0, opacity: 0, rotation: giro * 3 }, { scale: 1, opacity: 1, rotation: giro, duration: 0.28, ease: "back.out(3)" }, s);
+          tl.fromTo(inner, { rotation: giro }, { rotation: -giro * 0.5, duration: Math.max(0.05, d - 0.45), ease: "sine.inOut" }, s + 0.28);
+          tl.to(inner, { scale: 0, opacity: 0, duration: 0.15, ease: "power2.in" }, s + d - 0.16);
+        });
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+    <script type="module">
+      import { crearEscena } from "./escena.js";
+      const host = window.__escena;
+      const mundo = await crearEscena(document.getElementById("mundo"));
+      host.render = (t) => mundo.render(t);
+      mundo.render(host.reloj.t);
+      host.listo();
+    </script>
+  </body>
+</html>

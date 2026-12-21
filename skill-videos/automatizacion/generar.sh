@@ -92,19 +92,27 @@ cp -r "$SKILL/plantilla/." "$PROYECTO/"
 # Además de los sábados, las fechas escritas en largo-fechas.txt (una por línea, AAAA-MM-DD, hora de Madrid) también llevan vídeo largo en el 2.º hueco.
 # 19/12: el vídeo largo queda DESACTIVADO (Rubén; perjudicaba la retención). Para uno suelto: LARGO=1.
 LARGO="${LARGO:-0}"
-# 20/12: vuelve la alternancia 3D/2D por defecto (Rubén) para comparar con datos. Para forzar: ESTILO_VIDEO=2d|3d.
-[ "$LARGO" = 1 ] && [ "${ESTILO_VIDEO:-}" != alterna ] && ESTILO_VIDEO=2d
+# 21/12: el estilo del canal es «muneco» (mundo 3D con muñecos de cabeza redonda y cámara que viaja; plantilla-muneco/).
+# Los de antes siguen ahí: ESTILO_VIDEO=2d | 3d | alterna (2d y 3d por turnos). El vídeo largo sale siempre en 2d.
+ESTILO_VIDEO="${ESTILO_VIDEO:-muneco}"
+[ "$LARGO" = 1 ] && [ "$ESTILO_VIDEO" != alterna ] && ESTILO_VIDEO=2d
 echo "$LARGO" > "$PROYECTO/largo.txt"
-if [ "${ESTILO_VIDEO:-alterna}" = alterna ]; then ESTILO_VIDEO=$([ $(( ( $(date -u -d "$FECHA" +%s) / 86400 + ${SLOT:-0} ) % 2 )) -eq 1 ] && echo 3d || echo 2d); fi
-ESTILO_VIDEO="${ESTILO_VIDEO:-2d}"
+if [ "$ESTILO_VIDEO" = alterna ]; then ESTILO_VIDEO=$([ $(( ( $(date -u -d "$FECHA" +%s) / 86400 + ${SLOT:-0} ) % 2 )) -eq 1 ] && echo 3d || echo 2d); fi
 echo "$ESTILO_VIDEO" > "$PROYECTO/estilo.txt"   # lo recoge subir.mjs para la reseña
-if [ "$ESTILO_VIDEO" = "2d" ]; then
-  cp -r "$SKILL/plantilla2d/." "$PROYECTO/"
-  rm -f "$PROYECTO/motor/estilo3d.js"      # nada del motor 3D en un vídeo 2D
-else
-  # Los modelos 3D (Kenney, CC0) que carga mundo.modelo(): ./modelos/<pack>/<nombre>.glb
-  cp -r "$SKILL/modelos" "$PROYECTO/modelos"
-fi
+case "$ESTILO_VIDEO" in
+  muneco)
+    cp -r "$SKILL/plantilla-muneco/." "$PROYECTO/"
+    rm -f "$PROYECTO/motor/estilo3d.js"
+    PROMPT="$AQUI/prompt-muneco.md" ;;
+  2d)
+    cp -r "$SKILL/plantilla2d/." "$PROYECTO/"
+    rm -f "$PROYECTO/motor/estilo3d.js"      # nada del motor 3D en un vídeo 2D
+    PROMPT="$AQUI/prompt2d.md" ;;
+  *)
+    # Los modelos 3D (Kenney, CC0) que carga mundo.modelo(): ./modelos/<pack>/<nombre>.glb
+    cp -r "$SKILL/modelos" "$PROYECTO/modelos"
+    PROMPT="$AQUI/prompt.md" ;;
+esac
 [ -f "$PROYECTO/escena.js" ] || morir "La plantilla no se ha copiado bien en $PROYECTO."
 
 # --- 2. El encargo -----------------------------------------------------------
@@ -140,7 +148,7 @@ Es la prueba semanal de vídeo largo. **Ignora lo de «30-35 s», «85-100 palab
 - **Guion de 150 a 175 palabras**, **voz de 55 a 65 s** (voz.sh avisará de «entre 29 y 36»: ignóralo, vale entre 55 y 65) y **vídeo de 56 a 68 s**.
 - **Forma B de 5 actos** del brief, con un **protagonista con nombre, algo en juego, un rival o una burla y un giro** que lo resuelve la ciencia
   o un dato real. Los datos, reales y comprobados; los personajes y la apuesta pueden ser inventados y se dice en la descripción.
-- **De 28 a 36 planos** (un corte cada ~2 s), en **el estilo de hoy (el del otro documento: 2D plano o 3D)**, con objetos propios en cada plano
+- **De 28 a 36 planos** (un corte cada ~2 s), en **2D plano**, con objetos propios en cada plano
   (cartel, termómetro, periódico, calendario, bocadillos de texto, flechas con la cifra, un número grande en pantalla).
 - **El primer plano ya engancha** con la contradicción (como «Hizo su puente 15 CM más corto… a propósito») y el final cierra el bucle.
 - Cuida el tiempo: **no te compliques con deformaciones físicas** (puentes que se arquean, etc.); cuéntalo con planos y cortes.
@@ -155,7 +163,7 @@ ADENDALARGO
       -e "s|{{PILAR}}|$PILAR|g" \
       -e "s|{{HISTORIAL}}|$HISTORIAL|g" \
       -e "s|{{AUTO}}|$AQUI|g" \
-      "$([ "$ESTILO_VIDEO" = "2d" ] && echo "$AQUI/prompt2d.md" || echo "$AQUI/prompt.md")"
+      "$PROMPT"
   echo
   echo "---"
   echo
