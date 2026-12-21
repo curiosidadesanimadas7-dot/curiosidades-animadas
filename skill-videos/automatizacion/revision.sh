@@ -18,8 +18,9 @@ I=$(echo "$R" | grep -E "^\s+I:" | head -1 | awk '{print $2}'); P=$(echo "$R" | 
 [ -n "$P" ] && { awk -v p="$P" 'BEGIN{exit !(p<=-1)}' && ok "Pico real ${P} dBFS (<= -1)" || mal "Pico real ${P} dBFS (debe ser <= -1)"; }
 # subtítulos que duran menos de 0,4 s
 if [ -f "$DIR/index.html" ]; then
-  N=$(grep -o 'class="clip sub"[^>]*' "$DIR/index.html" | sed -n 's/.*data-duration="\([0-9.]*\)".*/\1/p' | awk '$1<0.4' | wc -l)
-  [ "$N" -eq 0 ] && ok "Ningún subtítulo dura menos de 0,4 s" || mal "$N subtítulos duran menos de 0,4 s"
+  MIN=0.4; [ "$(cat "$DIR/estilo.txt" 2>/dev/null)" = muneco ] && MIN=0.1   # una palabra cada vez
+  N=$(grep -o 'class="clip sub"[^>]*' "$DIR/index.html" | sed -n 's/.*data-duration="\([0-9.]*\)".*/\1/p' | awk -v m="$MIN" '$1<m' | wc -l)
+  [ "$N" -eq 0 ] && ok "Ningún subtítulo dura menos de $MIN s" || mal "$N subtítulos duran menos de $MIN s"
 fi
 [ -f "$DIR/portada.jpg" ] && ok "Hay portada (portada.jpg)" || mal "No hay portada.jpg"
 [ -f "$DIR/resumen.json" ] && ok "Hay resumen.json (título, descripción, hashtags)" || mal "Falta resumen.json"

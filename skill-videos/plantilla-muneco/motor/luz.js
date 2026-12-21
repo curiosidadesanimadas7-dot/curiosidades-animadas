@@ -5,7 +5,7 @@ const MOMENTOS = {
   tarde: { arriba: "#34397a", abajo: "#ffac8a", niebla: "#e6abac", sol: "#ffb47a", i: 2.3, cielo: "#bcc4ff", suelo: "#7a5670", amb: 1.15, noche: .45 },
   interior: { arriba: "#2a2433", abajo: "#4a3f52", niebla: "#4a3f52", sol: "#ffe6c4", i: 1.9, cielo: "#f0e2ff", suelo: "#6a5668", amb: 1.35, noche: .3 },
   espacio: { arriba: "#02030f", abajo: "#10143a", niebla: "#10143a", sol: "#ffffff", i: 2.2, cielo: "#8fa0e0", suelo: "#20203a", amb: .9, noche: 1 },
-  noche: { arriba: "#0b1033", abajo: "#35427a", niebla: "#2b3566", sol: "#9fb4ff", i: 1.1, cielo: "#6f82d0", suelo: "#2a2448", amb: 1.0, noche: 1 },
+  noche: { arriba: "#0b1033", abajo: "#35427a", niebla: "#2b3566", sol: "#b6c6ff", i: 1.5, cielo: "#93a4ea", suelo: "#3d3666", amb: 1.35, noche: 1 },
 };
 export function crearLuz(escena, claves) {
   const sol = new THREE.DirectionalLight(0xffffff, 2); sol.position.set(-14, 18, 12); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);

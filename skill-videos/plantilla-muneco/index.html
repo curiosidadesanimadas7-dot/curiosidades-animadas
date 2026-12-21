@@ -20,7 +20,7 @@
 
       /* Palabras clave: grandes, de vez en cuando, por la pantalla. La clave en amarillo. */
       .clave { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; z-index: 30; }
-      .clave .clave-in { display: inline-block; font: 900 112px/1.02 "Archivo Black", "Montserrat", sans-serif;
+      .clave .clave-in { display: inline-block; font: 900 128px/1.02 "Archivo Black", "Montserrat", sans-serif;
                          color: #fff; text-transform: uppercase; text-align: center; max-width: 820px;
                          -webkit-text-stroke: 18px #241726; paint-order: stroke fill; }
       .clave em { font-style: normal; color: #ffd23f; }
@@ -122,7 +122,7 @@
           const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
           const inner = el.querySelector(".clave-in");
           const giro = i % 2 ? 3 : -3;
-          tl.fromTo(inner, { scale: 0.35, opacity: 0, rotation: giro * 2.5 }, { scale: 1, opacity: 1, rotation: giro, duration: 0.2, ease: "back.out(2.6)" }, s);
+          tl.fromTo(inner, { scale: s < 0.05 ? 1.12 : 0.35, opacity: s < 0.05 ? 1 : 0, rotation: giro * 2.5 }, { scale: 1, opacity: 1, rotation: giro, duration: 0.2, ease: "back.out(2.6)" }, s);
           tl.fromTo(inner, { scale: 1 }, { scale: 1.05, duration: Math.max(0.05, d - 0.34), ease: "none" }, s + 0.2);
           tl.to(inner, { scale: 0.86, opacity: 0, duration: 0.12, ease: "power2.in" }, s + d - 0.13);
         });

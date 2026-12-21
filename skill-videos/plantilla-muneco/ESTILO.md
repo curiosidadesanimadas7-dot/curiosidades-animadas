@@ -25,6 +25,8 @@ export async function crearEscena(cont) { const mundo = crearMundo(cont); /* lug
 - `p.lugar = L` (obligatorio), `p.camino = [[t, x, z, y], …]` (anda entre puntos), `p.visible = [[desde, hasta], …]`.
 - `p.caras = [[t, "feliz"|"risa"|"serio"|"pillo"|"susto"|"enfado"|"triste"], …]`
 - `p.poses = [[t, "abajo"|"saludo"|"arriba"|"senalar"|"pensar"|"caderas"], …]`, `p.habla = [[desde, hasta], …]`.
+- **Grupos:** el encuadre es estrecho. Si hay 2 o 3 muñecos juntos, ponlos entre x=-1.3 y 1.3 y usa `general` (no `medio` ni `cara`, que los cortan).
+- Los carteles, enteros en pantalla: en tomas cercanas ponlos cerca de x=0 o déjalos fuera del todo.
 - El protagonista lleva el mismo aspecto en todo el vídeo (si sale en varios lugares, un muñeco por lugar con las mismas opciones).
 
 ## Cámara: `mundo.camara([{ t, lugar, de, a, sobre, tiembla }, …])`
@@ -38,5 +40,5 @@ Cada toma dura hasta la siguiente y **viaja** de `de` a `a`. Planos: `detalle` (
 `"dia"`, `"tarde"`, `"noche"`, `"interior"`, `"espacio"`. Cámbiala para contar que pasa el tiempo.
 
 ## Pantalla
-Las palabras de la voz salen solas abajo, de una en una (`node subtitulos.mjs`). Palabras clave (`.clave`) arriba. Pegatinas (`.pegatina`) como explica el encargo.
+Las palabras de la voz salen solas abajo, de una en una (`node subtitulos.mjs`). Palabras clave (`.clave`) arriba. **La primera, con `data-start="0"`**: sale entera desde el primer fotograma. Pegatinas (`.pegatina`) como explica el encargo.
 **Mira los fotogramas** (`npx hyperframes snapshot`) de cada toma, al empezar y antes del cambio: que se vea lo que se dice, que ningún muñeco salga cortado y que la cámara no atraviese nada.
