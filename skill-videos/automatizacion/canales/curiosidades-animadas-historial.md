@@ -38,3 +38,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-20 — Mars Climate Orbiter: sonda de 125 M$ perdida en 1999 por mezclar libras y newtons (llegó a 57 km en vez de 226; espacio, forma A) — Esta sonda de 125 millones se perdió por una UNIDAD
 - 2026-12-21 — Apolo 11: Armstrong aterriza en la Luna con alarmas del ordenador, rocas y unos 30 s de combustible (espacio, forma A) — Aterrizó en la Luna con 30 segundos de combustible y una ALARMA
 - 2026-12-21 — Ahogarse no se parece a las películas: no grita ni patalea (Mario Vittone, respuesta instintiva de ahogamiento; peligro, forma A) — Si ves a alguien AHOGARSE no vas a oír ni un grito: 60 segundos
+- 2026-12-21 — Apolo 12: dos rayos en el despegue (14/11/1969) y el interruptor SCE a AUX que salvó la misión (espacio, forma A) — Dos RAYOS golpearon un cohete con 3 astronautas: lo salvó un interruptor
