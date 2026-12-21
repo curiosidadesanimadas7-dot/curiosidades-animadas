@@ -36,3 +36,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-19 — James Howells: tira un disco duro con 8.000 bitcoins al vertedero de Newport en 2013; en 2025 la justicia le impide excavar (dinero, forma B, vídeo largo) — Tiró un disco duro a la BASURA: hoy valdría 600 millones de libras
 - 2026-12-20 — Nick D'Aloisio vende con 17 años su app de resúmenes a Yahoo por unos 30 M$ (2013) y Yahoo la retira de la tienda (dinero, forma A) — A los 17 vendió su app por 30 millones y Yahoo la BORRÓ de la tienda
 - 2026-12-20 — Mars Climate Orbiter: sonda de 125 M$ perdida en 1999 por mezclar libras y newtons (llegó a 57 km en vez de 226; espacio, forma A) — Esta sonda de 125 millones se perdió por una UNIDAD
+- 2026-12-21 — Apolo 11: Armstrong aterriza en la Luna con alarmas del ordenador, rocas y unos 30 s de combustible (espacio, forma A) — Aterrizó en la Luna con 30 segundos de combustible y una ALARMA
