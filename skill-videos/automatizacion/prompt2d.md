@@ -124,6 +124,18 @@ Escribe y dibuja para alguien de 12 años que no sabe nada del tema. **Manda sob
 - **La última frase es completa y responde lo que prometió el principio.** PROHIBIDO dejarla a medias para enlazar con la primera («Yahoo no quería su app, quería…»): el que mira no se entera y siente que le han cortado. Si el final puede enlazar con el principio siendo una frase entera y clara, bien; si no, no hay bucle.
 - **Di el nombre de la persona protagonista** una vez, con naturalidad, después del gancho («Se llama Nick y tiene 17 años»). Es parte de que la historia sea real; lo que sobra es la biografía, no el nombre.
 
+## Contar como los que funcionan (21/12, Rubén; MANDA sobre lo anterior si chocan)
+Siempre **curiosidades o historias reales**. Lo aprendido de los canales de dibujos con millones de visitas:
+- **La primera frase es una acción rara y concreta de una persona real** («Este hombre aserró huecos en la vía cada 12 metros»), con la cifra si la hay. Nunca empieces por «tú», «¿Sabías…?» ni «cómo funciona…».
+- **Protagonista contra alguien o algo:** quien se ríe, quien lo prohíbe, quien compite. Que se entienda qué se juega. Si el tema es «cómo funciona X», cuéntalo a través de la persona que lo sufrió o lo descubrió. No inventes rivales ni diálogos: tiene que ser verdad.
+- **Cámara que viaja:** dentro de un mismo lugar, vuela de un punto a otro (sin `corte`) en vez de cortar siempre; alterna muy lejos (el sitio entero) y muy cerca (la cara o el objeto llenando la pantalla, dentro de los límites de zoom). El corte seco, sobre todo al cambiar de lugar.
+- **La luz cuenta el tiempo:** si pasan horas o años, cambia cielo y luz (día, atardecer, noche) o el color del decorado.
+- **Escenarios: un sitio distinto para cada parte de la historia, mínimo 4 por vídeo**, y el que de verdad toca (si pasa en una cárcel, se ve la cárcel; no un despacho).
+- **Pegatinas 2D cuando haga falta** (cuando no hay decorado, modelo ni dibujo bueno de algo, o para señalar): capa `.pegatina` de `index.html`, dentro de `.peg-in`:
+  `<div class="tarjeta"><span class="emo">💰</span><b>30 MILLONES</b></div>` (objeto con nombre), `<div class="globo">¡Estás loco!</div>` (lo que alguien dijo de verdad),
+  `<div class="cifra">600 M$</div>`, `<div class="flecha" style="--giro: 40deg">➜</div>`. Nunca tapan caras ni los subtítulos, y como mucho dos a la vez.
+- **Decorados 2D nuevos:** `salon`, `dormitorio`, `cocina`, `aula`, `fabrica`, `tienda`, `carcel`, `tribunal`, `puerto`, `desierto`, `bosque`, `nieve`, `mina`, `aeropuerto`, `estadio` (opciones en `ESTILO2D.md`).
+
 ## El principio y el final (lo que más cuenta en YouTube)
 
 - **Fotograma 0:** ya se mueve y ya engancha. **La primera frase es una acción o situación rara que no se entiende (NO un dato, ni un saludo, ni la conclusión)** y deja una pregunta

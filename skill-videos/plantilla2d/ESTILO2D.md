@@ -105,3 +105,7 @@ salta. `empuje` (0,03 por defecto) es el acercamiento lento dentro del plano.
   Las caras tienen ojos más grandes y cejas más gruesas. Cabeza redonda (círculo) con orejas, un 16 % más pequeña; `cabello: "#color"` pone un peinado con flequillo si no hay sombrero.
 - **Subtítulos y tamaño (18/12, fijado por código):** los subtítulos van ahora en y ≈ 1170–1246, por encima de las cabezas. El motor **limita** a cada personaje a `escala` ≤ 0.85 y pies en y ≥ 1740, así que da igual lo que pongas: no tapan el subtítulo. Para ver más grande a alguien, acerca la cámara (zoom ≤ 1,6), no subas su `escala`.
 - **Movimiento constante (17/12):** el motor mueve solo los brazos y la cabeza un poco siempre, y más si el personaje `habla`. Aun así, **cambia `poses` en cada plano**, usa `habla` en quien habla, y pon siempre algo en movimiento en el decorado (atrezo que entra, cosas que se mueven, personajes que andan o saltan). Una imagen quieta más de 1,5 s no vale.
+
+## Lugares nuevos (21/12)
+`salon`, `dormitorio`, `cocina`, `aula` ({ pizarra }), `fabrica` ({ nombre }), `tienda` ({ nombre }), `carcel`, `tribunal`, `puerto` ({ nombre del barco }),
+`desierto`, `bosque` ({ noche }), `nieve`, `mina`, `aeropuerto` ({ puerta }), `estadio` ({ marcador }). Usa el lugar que de verdad toca; mínimo 4 distintos por vídeo.

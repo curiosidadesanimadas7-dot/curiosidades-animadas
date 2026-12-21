@@ -47,6 +47,15 @@
       .pegatina .prohibido { width: var(--tam, 300px); height: var(--tam, 300px); border-radius: 50%;
                              border: calc(var(--tam, 300px) * .09) solid #e53935; box-shadow: 0 0 0 6px #241726, inset 0 0 0 6px #241726;
                              background: linear-gradient(135deg, transparent 45.5%, #241726 45.5%, #241726 46.5%, #e53935 46.5%, #e53935 53.5%, #241726 53.5%, #241726 54.5%, transparent 54.5%); }
+      /* Pegatinas troqueladas (21/12): cuando no hay dibujo o modelo de algo, o para señalar y contar. */
+      .pegatina .tarjeta { display: flex; flex-direction: column; align-items: center; gap: 8px; background: #fff; border: 9px solid #241726; border-radius: 44px; padding: 26px 34px 18px; box-shadow: 10px 14px 0 rgba(36,23,38,.35); }
+      .pegatina .tarjeta .emo { filter: none; font-size: var(--tam, 190px); }
+      .pegatina .tarjeta b, .pegatina .globo, .pegatina .cifra { font-family: "Archivo Black", "Montserrat", sans-serif; font-weight: 900; color: #241726; white-space: nowrap; }
+      .pegatina .tarjeta b { font-size: 46px; }
+      .pegatina .globo { position: relative; background: #fff; border: 9px solid #241726; border-radius: 60px; padding: 28px 44px; font-size: var(--tam, 58px); }
+      .pegatina .globo::after { content: ""; position: absolute; left: 25%; bottom: -34px; width: 46px; height: 46px; background: #fff; border-right: 9px solid #241726; border-bottom: 9px solid #241726; transform: rotate(45deg) skew(12deg, 12deg); }
+      .pegatina .cifra { font-size: var(--tam, 130px); background: #f6d34a; border: 9px solid #241726; border-radius: 28px; padding: 12px 36px; box-shadow: 10px 14px 0 rgba(36,23,38,.35); }
+      .pegatina .flecha { font: 900 var(--tam, 230px)/1 "Archivo Black", sans-serif; color: #e53935; -webkit-text-stroke: 16px #241726; paint-order: stroke fill; transform: rotate(var(--giro, 0deg)); }
     </style>
   </head>
   <body>

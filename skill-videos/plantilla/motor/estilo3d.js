@@ -1333,6 +1333,35 @@ function volcan(mundo, op = {}) {
  *   "volcan"   → volcán con lava y chispas (luz: volcan)
  * op.centro: dónde pasa la acción (por defecto [0,0,0]).
  */
+/* Más lugares para historias reales (21/12): una habitación o un suelo + muebles de cajas. El centro (0,0,0 del lugar)
+   queda libre para los personajes; lo alto va pegado a la pared del fondo. */
+const LUGARES3D = ["cocina", "aula", "oficina", "hospital", "tienda", "fabrica", "carcel", "tribunal", "banco", "puerto", "dormitorio"];
+function lugar3d(mundo, nombre, op = {}) {
+  const C = op.centro ?? [0, 0, 0];
+  const c = (x, z, tam, color, y = 0) => caja(mundo, { pos: [C[0] + x * 0.74, y, C[2] + z], tam, color, tipo: null }); // x encogida: el encuadre vertical es estrecho
+  const rot = (texto, x = -0.8, y = 2.7, ancho = 2.6) => cartel(mundo, { pos: [C[0] + x, y, C[2] - 3.82], texto, ancho, alto: 0.6, palo: false });
+  if (nombre === "puerto") {
+    suelo(mundo, { tipo: "madera", color: "#b98a5a", metrosPorTextura: 3 });
+    c(0, -9, [40, 0.04, 9], "#2b93b8", 0.01);
+    for (const x of [-4.5, -1.5, 1.5, 4.5]) c(x, -4.2, [0.3, 1, 0.3], "#5f3b22");
+    c(-2, -8, [5, 1.3, 2], "#2a2f3c"); c(-2.4, -8, [2.6, 1, 1.4], "#f4f1e6", 1.3); c(-2, -8, [0.6, 1.2, 0.6], "#c9302c", 2.3);
+    c(3.4, -2, [1.2, 1.2, 1.2], "#c99a5c"); c(3.5, -2, [0.8, 0.8, 0.8], "#a8743e", 1.2); c(-3.6, -1.5, [0.9, 1.1, 0.9], "#9a5b34");
+    cartel(mundo, { pos: [C[0] + 1.7, 2.3, C[2] - 4], texto: op.rotulo ?? "PUERTO", ancho: 2.2, alto: 0.7 });
+    return;
+  }
+  const color = { cocina: "#bfe0d0", aula: "#e6cf9a", oficina: "#b9c6d8", hospital: "#cfeaf0", tienda: "#f0d9b5", fabrica: "#9aa3b0", carcel: "#8b8f96", tribunal: "#9a6a4a", banco: "#a8936a", dormitorio: "#7f8fc0" }[nombre];
+  habitacion(mundo, { ...op, color: op.color ?? color, alfombra: nombre === "dormitorio" || nombre === "oficina" });
+  if (nombre === "cocina") { for (const x of [-3.4, -2.1, -0.8]) c(x, -3.5, [1.2, 0.95, 0.8], "#e8a85a"); c(-2.1, -3.5, [3.9, 0.1, 0.9], "#6b4a2a", 0.95); for (const x of [-3.4, -2.1, -0.8]) c(x, -3.7, [1.2, 0.8, 0.45], "#e8a85a", 2); c(3.6, -3.4, [1.1, 2.3, 0.9], "#e8ecf0"); c(-3.3, -3.5, [0.5, 0.4, 0.5], "#c9302c", 1.05); }
+  if (nombre === "aula") { c(-1.4, -3.85, [4.2, 1.7, 0.08], "#2f6b4f", 0.9); rot(op.rotulo ?? "2 + 2 = 5", -1.4, 1.8, 2.6); for (const x of [-3, 3]) for (const z of [-1.8, 0.6]) { c(x, z, [1.3, 0.1, 0.7], "#c9944f", 0.7); c(x, z, [1.1, 0.7, 0.1], "#59627a"); } }
+  if (nombre === "oficina") { for (const x of [-3, 3]) { c(x, -2.6, [1.8, 0.1, 0.9], "#8a5a33", 0.75); c(x, -2.6, [1.6, 0.75, 0.1], "#5f3b22"); c(x, -2.8, [0.8, 0.55, 0.08], "#2a2530", 0.9); } for (const x of [-1.1, 0]) c(x, -3.7, [0.9, 1.9, 0.5], "#7d808c"); rot(op.rotulo ?? "OFICINA"); }
+  if (nombre === "hospital") { c(-3, -2.4, [1.3, 0.55, 2.4], "#f4f6f8"); c(-3, -3.3, [1.1, 0.2, 0.5], "#8fc1e8", 0.55); c(3.2, -3.4, [0.9, 1.2, 0.6], "#c8d4dc"); c(3.2, -3.4, [0.8, 0.6, 0.1], "#2c3342", 1.3); c(3.2, -3.33, [0.6, 0.06, 0.05], "#6ad08c", 1.6); c(1.6, -3.85, [0.25, 0.8, 0.06], "#c9302c", 2.1); c(1.6, -3.85, [0.8, 0.25, 0.06], "#c9302c", 2.38); rot(op.rotulo ?? "URGENCIAS"); }
+  if (nombre === "tienda") { const cols = ["#c9302c", "#f6d34a", "#3f7fb5", "#5fae6a", "#e8506a", "#e9a23b"]; let i = 0; for (const y of [0.3, 1.05, 1.8]) { c(0, -3.6, [8.6, 0.1, 0.55], "#8a5a33", y); for (let x = -4; x < 4.1; x += 0.55) c(x, -3.6, [0.36, 0.36 + (i % 3) * 0.1, 0.36], cols[i++ % 6], y + 0.1); } c(3, -0.8, [1.6, 0.9, 0.8], "#59627a"); c(3.3, -0.8, [0.5, 0.35, 0.3], "#2a2530", 0.9); rot(op.rotulo ?? "SUPERMERCADO"); }
+  if (nombre === "fabrica") { c(0, -2.8, [8.4, 0.25, 0.9], "#2a2530", 0.6); for (const x of [-3.8, -1.3, 1.3, 3.8]) c(x, -2.8, [0.2, 0.6, 0.6], "#59627a"); const paq = [-3, -1, 1, 3].map((x) => c(x, -2.8, [0.6, 0.5, 0.6], "#c99a5c", 0.85)); mundo.animaciones.push((t) => paq.forEach((m, k) => { m.position.x = C[0] - 4 + ((k * 2 + t * 0.8) % 8); })); for (const x of [-3.6, 3.6]) c(x, -3.7, [0.6, 3, 0.4], "#c9302c"); rot(op.rotulo ?? "FÁBRICA", 0); }
+  if (nombre === "carcel") { c(-3.2, -2.6, [1.4, 0.5, 2.4], "#59627a"); c(-3.2, -2.6, [1.3, 0.18, 2.2], "#e8e2d0", 0.5); for (let x = -4.2; x <= 4.3; x += 0.7) if (Math.abs(x) > 2) c(x, 1.2, [0.09, 3.2, 0.09], "#2a2530"); }
+  if (nombre === "tribunal") { c(0, -3, [3.4, 1.35, 0.9], "#6b3f2a"); c(0, -3, [3.7, 0.15, 1.1], "#5a3320", 1.35); c(1.2, -2.8, [0.45, 0.2, 0.25], "#8a5a33", 1.5); for (const x of [-4, -3, 3, 4]) c(x, -3.7, [0.45, 3.2, 0.45], "#e8e2d0"); rot(op.rotulo ?? "JUSTICIA", 0); }
+  if (nombre === "banco") { const puerta = malla(new THREE.CylinderGeometry(1.35, 1.35, 0.25, 40), pintura("#a9b3c2"), [C[0] - 1.2, 1.5, C[2] - 3.8], [Math.PI / 2, 0, 0]); const eje = malla(new THREE.CylinderGeometry(0.35, 0.35, 0.4, 24), pintura("#d9b73a"), [C[0] - 1.2, 1.5, C[2] - 3.7], [Math.PI / 2, 0, 0]); for (const m of [puerta, eje]) { marcar(m); mundo.escena.add(m); } for (let f = 0; f < 4; f++) for (let k = 0; k < 4 - f; k++) c(2 + k * 0.62 + f * 0.31, -3.1, [0.56, 0.26, 0.5], "#f2c81c", f * 0.26); rot(op.rotulo ?? "BANCO", 0.9); }
+  if (nombre === "dormitorio") { c(-2.9, -2.6, [1.9, 0.5, 2.6], "#6b3f2a"); c(-2.9, -2.4, [1.8, 0.25, 2], "#c9302c", 0.5); c(-2.9, -3.5, [1.4, 0.25, 0.6], "#ffffff", 0.5); c(-2.9, -3.85, [2, 1.3, 0.15], "#6b3f2a"); c(3.4, -3.4, [1.4, 2.2, 0.8], "#8a5a33"); c(-1.2, -3.5, [0.6, 0.6, 0.5], "#8a5a33"); c(-1.2, -3.5, [0.35, 0.4, 0.35], "#f6d34a", 0.6); }
+}
 function escenario(mundo, nombre, op = {}) {
   mundo._esc = op.centro ?? [0, 0, 0];
   try { escenario0(mundo, nombre, op); } finally { mundo._esc = null; }
@@ -1404,7 +1433,8 @@ function escenario0(mundo, nombre, op = {}) {
   if (nombre === "playa") { playa(mundo, op); return; }
   if (nombre === "montana") { montana(mundo, op); return; }
   if (nombre === "volcan") { volcan(mundo, op); return; }
-  throw new Error(`No hay escenario «${nombre}». Hay: espacio, mar, cuerpo, nieve, desierto, habitacion, ciudad, bosque, playa, montana, volcan.`);
+  if (LUGARES3D.includes(nombre)) { lugar3d(mundo, nombre, op); return; }
+  throw new Error(`No hay escenario «${nombre}». Hay: espacio, mar, cuerpo, nieve, desierto, habitacion, ciudad, bosque, playa, montana, volcan, ${LUGARES3D.join(", ")}.`);
 }
 
 /** Cartel con texto (la cara del texto no se apaga con la sombra, para que se lea). */
