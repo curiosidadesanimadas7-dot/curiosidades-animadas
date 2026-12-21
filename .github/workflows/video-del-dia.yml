@@ -121,7 +121,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IDEA: ${{ github.event.inputs.idea }}
-          SIN_SUBIR: ${{ github.event.inputs.sin_subir }}
+          SIN_SUBIR: ${{ github.ref_name != 'main' && '1' || github.event.inputs.sin_subir }}   # desde una rama de pruebas nunca se sube
           SALIDA: ${{ github.workspace }}/salida
         run: |
           mkdir -p logs

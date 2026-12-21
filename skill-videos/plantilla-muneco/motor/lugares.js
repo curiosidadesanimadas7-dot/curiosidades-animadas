@@ -20,7 +20,7 @@ export function herramientas(animaciones) {
     cartel(texto, x, y, z, ancho = 2.6, alto = 0.65, fondo = "#f6e7c1", letra = "#1c1420") {
       const cv = document.createElement("canvas"); cv.width = 1024; cv.height = Math.round(1024 * alto / ancho); const k = cv.getContext("2d");
       k.fillStyle = fondo; k.fillRect(0, 0, cv.width, cv.height); k.strokeStyle = "#1c1420"; k.lineWidth = 22; k.strokeRect(0, 0, cv.width, cv.height);
-      k.fillStyle = letra; k.textAlign = "center"; k.textBaseline = "middle"; k.font = `900 ${Math.round(cv.height * 0.58)}px "Arial Black", Arial`; k.fillText(texto, cv.width / 2, cv.height * 0.54, cv.width * 0.9);
+      k.fillStyle = letra; k.textAlign = "center"; k.textBaseline = "middle"; k.font = `900 ${Math.round(cv.height * 0.58)}px "Archivo Black", "Arial Black", Arial`; k.fillText(texto, cv.width / 2, cv.height * 0.54, cv.width * 0.9);
       const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(ancho, alto), new THREE.MeshBasicMaterial({ map: t, toneMapped: false, fog: false })); m.position.set(x, y, z); g.add(m); return m;
     },
