@@ -39,3 +39,4 @@ No lo borres: es la memoria del canal.
 - 2026-12-21 — Apolo 11: Armstrong aterriza en la Luna con alarmas del ordenador, rocas y unos 30 s de combustible (espacio, forma A) — Aterrizó en la Luna con 30 segundos de combustible y una ALARMA
 - 2026-12-21 — Ahogarse no se parece a las películas: no grita ni patalea (Mario Vittone, respuesta instintiva de ahogamiento; peligro, forma A) — Si ves a alguien AHOGARSE no vas a oír ni un grito: 60 segundos
 - 2026-12-22 — Anatoli Bugorski: físico soviético al que un rayo de protones le atravesó la cabeza en 1978 (acelerador U-70, Protvino); sobrevivió y acabó el doctorado (peligro, forma A) — Un rayo le atravesó la cabeza en 1978 y no sintió NADA
+- 2026-12-22 — Alex Tew (21 años) vende un millón de píxeles a 1 $ en la Million Dollar Homepage (2005) y gana 1.037.100 $ (dinero, forma B) — Vendió 1.000.000 de píxeles a 1 dólar cada uno… de una página VACÍA
