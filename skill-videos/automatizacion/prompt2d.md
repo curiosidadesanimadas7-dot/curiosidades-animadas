@@ -40,7 +40,7 @@ hacen que suene a documental y no a robot, se comen segundos.
 Así que para este canal el guion es de **85 a 100 palabras** (vídeos de ~32 s desde el 15/12: la gente se quedaba unos 21 s de 48). Con 110 se queda corto y con 155
 pasa de 50; las dos cosas obligan a rehacer la voz, que a las 4:30 de la mañana es tiempo tirado.
 
-Si aun así el script avisa de que la voz no dura entre 24 y 30 segundos, ajusta el guion y vuelve a
+Si aun así el script avisa de que la voz no dura entre 24 y 40 segundos, ajusta el guion y vuelve a
 lanzarlo, igual que dice el paso 2 de la skill.
 
 Dos cosas del guion, por cómo funciona esta voz:
@@ -65,7 +65,7 @@ sigue roto, para y di claramente en el último mensaje qué ha fallado.
 - **El estilo no se toca.** `motor/estilo2d.js` se queda como está. Solo cambias `escena.js` y las
   zonas marcadas de `index.html`.
 - **Nada de `Math.random()` ni de la hora del reloj** en el código del vídeo.
-- **1080×1920 a 60 fps**, y la voz entre 24 y 30 segundos (~27 s; manda el apartado RETENCIÓN).
+- **1080×1920 a 60 fps**, y la voz entre 24 y 40 segundos (~28 s; manda el apartado RETENCIÓN, salvo la regla del final de abajo).
 - **Ninguna coma en pantalla.** Los subtítulos se escriben SIEMPRE con `node subtitulos.mjs`, nunca
   a mano: ya quita las comas solo. Y las palabras clave (`.clave`) tampoco llevan comas.
 - Los avisos de `npx hyperframes check` que la skill llama normales (`outside_safe_zone` y
@@ -108,6 +108,7 @@ La gente desliza al principio. Los vídeos del 19/12 fallaban así: una chica SO
 - **Sin biografía ni trámites:** prohibido dedicar frases a presentar a la persona («se llama…, es informático en…»), permisos, ayuntamientos, sentencias o listas de fechas. Como mucho UNA fecha; el nombre del protagonista se dice una vez, pasado el gancho. Cada frase es un peligro, una pérdida o una sorpresa.
 - **Sin planos de relleno:** nada de calendarios, mapas, pizarras o laboratorios quietos como plano propio; si hace falta el dato, ponlo encima de la acción.
 - **Corto: 25-30 s** (guion de unas 70-80 palabras). Mejor corto e intenso que completo.
+- **Excepción (23/12, Rubén): el final cuenta la resolución.** Si la historia es un peligro, un rescate o un misterio, la última parte dice **cómo se resolvió** (qué hicieron y que funcionó: «pusieron el filtro y pudieron volver a respirar»), aunque el vídeo llegue a **40 s** (guion de hasta ~115 palabras, voz hasta 40 s). Un buen vídeo de 38 s es mejor que uno de 28 con el final cortado. Antes de alargar el final, quita datos del medio; nunca dejes al espectador sin saber cómo acabó.
 
 ## Que no parezca hecho por una IA (20/12, Rubén)
 - **Guion como lo contaría una persona a un amigo:** frases de largo distinto, alguna reacción u opinión propia («y aquí viene lo absurdo», «yo me habría ido a casa»), una broma. **Prohibidas las muletillas:** «Nadie sabe…», «Hasta que…», «Y entonces…», «Lo que pasó después…», «Esto cambió todo», y las tres frases seguidas con la misma forma.

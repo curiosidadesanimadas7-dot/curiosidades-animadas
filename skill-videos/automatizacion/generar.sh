@@ -270,6 +270,9 @@ else
   awk -v d="$D" 'BEGIN{ exit !(d >= 21 && d <= 46) }' || morir "Dura $(printf '%.1f' "$D") s y tiene que durar entre 21 y 46."
 fi
 
+# La voz tiene que sonar de verdad (23/12 salió un vídeo sin voz). Si no se puede arreglar, el vídeo falla y no se sube.
+bash "$AQUI/comprobar_voz.sh" "$PROYECTO" || morir "El vídeo no tiene voz y no se ha podido arreglar. Mira comprobar_voz en el registro."
+
 # Audio a -14 LUFS (desde el 16/12). Si falla, se queda el vídeo tal cual. Y una revisión final que solo informa (revision.txt).
 bash "$AQUI/sfx_auto.sh" "$PROYECTO" || true
 bash "$AQUI/musica.sh" "$PROYECTO" || true
