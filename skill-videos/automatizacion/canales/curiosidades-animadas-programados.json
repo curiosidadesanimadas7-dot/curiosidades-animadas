@@ -289,20 +289,20 @@
     "largo": false
   },
   {
-    "publishAt": "2026-12-23T20:30:00+01:00",
-    "videoId": "SY5RK9KvMNE",
-    "titulo": "El jefe de seguridad de un concurso se quedó con 24 millones: los premios NUNCA te tocaban",
-    "forma": "A",
-    "pilar": "dinero",
-    "estilo": "muneco",
-    "largo": false
-  },
-  {
     "publishAt": "2026-12-23T15:30:00+01:00",
     "videoId": "SmN56AMw0-I",
     "titulo": "Tres astronautas se ahogaban con aire de SOBRA: los salvaron 4 cosas de casa",
     "forma": "A",
     "pilar": "espacio",
+    "estilo": "muneco",
+    "largo": false
+  },
+  {
+    "publishAt": "2026-12-23T20:30:00+01:00",
+    "videoId": "g0LDxIPcoLs",
+    "titulo": "El jefe de seguridad de un concurso se quedó con 24 millones: los premios NUNCA te tocaban",
+    "forma": "A",
+    "pilar": "dinero",
     "estilo": "muneco",
     "largo": false
   }
