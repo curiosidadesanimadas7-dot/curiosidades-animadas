@@ -12,15 +12,16 @@
 name: Vídeo del día
 
 on:
-  schedule:
-    # Dos vídeos al día desde el 16/12 (Rubén): cada uno en su ventana de 5 h del plan Pro.
-    #   Vídeo 1: 00:00 Madrid  = 23:00 UTC en invierno / 22:00 UTC en verano
-    #   Vídeo 2: 05:15 Madrid  = 04:15 UTC en invierno / 03:15 UTC en verano
-    # Se ponen las cuatro y el primer paso deja pasar solo la que coincide con la hora de Madrid.
-    - cron: "0 22 * * *"
-    - cron: "0 23 * * *"
-    - cron: "15 3 * * *"
-    - cron: "15 4 * * *"
+  # PARADO el 24/12 a petición de Rubén. Para reactivarlo, quita el "#" de estas líneas.
+  #schedule:
+  #  # Dos vídeos al día desde el 16/12 (Rubén): cada uno en su ventana de 5 h del plan Pro.
+  #  #   Vídeo 1: 00:00 Madrid  = 23:00 UTC en invierno / 22:00 UTC en verano
+  #  #   Vídeo 2: 05:15 Madrid  = 04:15 UTC en invierno / 03:15 UTC en verano
+  #  # Se ponen las cuatro y el primer paso deja pasar solo la que coincide con la hora de Madrid.
+  #  - cron: "0 22 * * *"
+  #  - cron: "0 23 * * *"
+  #  - cron: "15 3 * * *"
+  #  - cron: "15 4 * * *"
   workflow_dispatch:
     inputs:
       idea:
