@@ -17,3 +17,6 @@
 - Aplicado al canal lo estudiado en Ricks Clips (reglas en prompt.md y prompt2d.md): primera frase = acción rara de persona real, protagonista contra alguien, cámara que viaja, luz que marca el tiempo, mínimo 4 lugares, pegatinas 2D. Duración y texto gigante inicial sin cambios. Siguen siendo curiosidades e historias reales.
 - Nuevos: 15 decorados 2D, 11 escenarios 3D (cocina, aula, cárcel, banco, puerto…) y pegatinas .tarjeta/.globo/.cifra/.flecha. Probados en local en fotogramas, todavía no en un vídeo real.
 - El experimento del muñeco Bruno (cuento inventado) queda solo en el PC de Rubén (prueba-ricks/); no está en el canal.
+
+## 24/12: subida automática PARADA
+Rubén pidió detenerla. El horario (`schedule`) de `.github/workflows/video-del-dia.yml` está comentado; para reactivar, quitar los `#`. El lanzamiento manual sigue funcionando (en main SÍ sube). La reseña del domingo sigue activa.
